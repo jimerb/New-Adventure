@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152126"><title>Adventure · The Continuous Kingdom</title><link rel="icon" href="data:,"></head>
+<body>
+  <canvas id="world" aria-label="First-person Adventure world" tabindex="0"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <header id="hud" hidden><div class="wordmark">A<span>ADVENTURE</span></div><div id="location">Yellow approach</div><button id="pause-button" class="small">Pause <kbd>Esc</kbd></button></header>
+  <div id="crosshair" hidden aria-hidden="true">+</div>
+  <div id="prompt" role="status"></div>
+  <footer id="play-help" hidden><span><kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Run &nbsp; <kbd>Space</kbd> Hop</span><span><kbd>E</kbd> Inspect &nbsp; <kbd>L</kbd> Lantern &nbsp; <kbd>M</kbd> Map</span></footer>
+  <main id="menu" class="overlay">
+    <section class="menu-card">
+      <p class="eyebrow">THE CONTINUOUS KINGDOM</p><h1>Adventure<span>A familiar world.<br>A different perspective.</span></h1>
+      <p id="menu-description">Walk the yellow castle and blue labyrinth in one continuous world. This first playable study is ready for a review of movement, scale and light.</p>
+      <div class="actions"><button id="new-game" class="primary">New Adventure <span>↗</span></button><button id="continue-game" hidden>Continue exploration</button><button id="classic">Classic Adventure</button><button id="settings-button">Settings <span>⚙</span></button></div>
+      <p class="build-note">MOVEMENT STUDY · MILESTONE 1<br><span>Keyboard & mouse · puzzle items and creatures follow later</span></p>
+      <p id="status" role="status">Preparing the kingdom…</p>
+    </section>
+    <aside class="review-card"><span class="eyebrow">FIRST FOOTSTEPS</span><h2>Enter the gate.<br>Take the long way.</h2><p>The gate stands open for this review. Explore the hall, follow the road west, and step inside the blue maze.</p><div class="rule"></div><p>Look for the test stair in the gatehouse. Use the review map to revisit a place quickly.</p><button id="menu-map" class="text-button">Review map & entry points →</button><button id="tour-button" class="text-button">Watch a short guided walk →</button></aside>
+  </main>
+  <section id="pause" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TAKE A BREATH</p><h2>Adventure paused</h2><p id="pause-reason">Your exploration is saved at safe footing.</p><button id="resume" class="primary">Resume exploration</button><button id="pause-map">Review map & entry points</button><button id="pause-settings">Settings</button><button id="main-menu">Main menu</button></div></section>
+  <section id="settings" class="overlay centered" hidden><div class="panel"><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2>Settings</h2><label>Mouse sensitivity <output id="sensitivity-value">1.0</output><input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label><label>Field of view <output id="fov-value">65°</output><input id="fov" type="range" min="50" max="85" step="1" value="65"></label><label class="check"><input id="invert" type="checkbox"> Invert vertical look</label><label class="check"><input id="lantern" type="checkbox" checked> Lantern on</label><p class="muted">Steady camera: no head bob or automatic roll.<br>Mouse capture or window focus loss pauses play.</p><button id="settings-back" class="primary">Done</button></div></section>
+  <section id="map-panel" class="overlay centered" hidden><div class="map-card"><div class="map-title"><div><p class="eyebrow">DEVELOPER OVERHEAD</p><h2>The first playable region</h2></div><button id="map-back" class="small">Back <kbd>M</kbd></button></div><canvas id="overhead" aria-label="Overhead source rooms and collision outlines"></canvas><div class="map-controls"><label>Review entry <select id="entry"></select></label><button id="visit" class="primary">Visit this place</button></div><p id="coordinates" class="muted"></p><p class="muted">Yellow: YG / Y12 · Blue: L04 / L07 / L06 / L05 / L08 · orange: ladder wall · gold: hop ledge. Entry jumps are review tools; walking has no scene transitions.</p></div></section>
+  <section id="classic-panel" hidden><header><button id="classic-back">← Main menu</button><span>CLASSIC ADVENTURE · ORIGINAL ENGINE</span></header><div id="classic-host"></div></section>
+  <section id="tour-panel" hidden><p>GUIDED MOVEMENT REVIEW <span id="tour-label"></span></p><button id="tour-stop">End walkthrough</button></section>
+  <script type="module" src="/src/main.js"></script>
+</body></html>

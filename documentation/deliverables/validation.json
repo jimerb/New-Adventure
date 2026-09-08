@@ -1,0 +1,208 @@
+{
+  "scope": "2D planning-grid connectivity and requirement tests. Stair endpoints are graph edges representing physical 8m stair flights. Not a 3D playtest or dynamic bat simulation. Ladder tests assume correct deployment with local recovery; see design notes for one-item transport.",
+  "tests": [
+    {
+      "check": "Yellow key accessible at start",
+      "passed": true
+    },
+    {
+      "check": "White key accessible in outside catacombs before any castle unlock",
+      "passed": true
+    },
+    {
+      "check": "Y12 cannot be entered with its gate shut, even using ladder",
+      "passed": true
+    },
+    {
+      "check": "W1A cannot be entered with its gate shut, even using ladder",
+      "passed": true
+    },
+    {
+      "check": "BH cannot be entered with its gate shut, even using ladder",
+      "passed": true
+    },
+    {
+      "check": "Black key unreachable without ladder even with all gates open",
+      "passed": true
+    },
+    {
+      "check": "Black key reachable with white gate open and ladder",
+      "passed": true
+    },
+    {
+      "check": "Chalice reachable with black gate open",
+      "passed": true
+    },
+    {
+      "check": "Dot needs ladder",
+      "passed": true
+    },
+    {
+      "check": "Dot can be recovered after black unlock with ladder",
+      "passed": true
+    },
+    {
+      "check": "Secret chamber sealed even with keys and ladder",
+      "passed": true
+    },
+    {
+      "check": "Secret chamber opens with Dot",
+      "passed": true
+    },
+    {
+      "check": "Every stair landing exists on a walkable tile",
+      "passed": true
+    },
+    {
+      "check": "All authored floor cells join the complete kingdom",
+      "passed": true
+    },
+    {
+      "check": "Full-height geometry never marked ladder-crossable",
+      "passed": true
+    },
+    {
+      "check": "Carry black key out with the single ladder left at L-WK",
+      "passed": true
+    },
+    {
+      "check": "Carry Dot out with the single ladder left at L-BD",
+      "passed": true
+    },
+    {
+      "check": "Chalice returns home with no ladder deployed",
+      "passed": true
+    },
+    {
+      "check": "Underground ceiling leaves 1m of structure below surface",
+      "passed": true
+    },
+    {
+      "check": "Route start-key",
+      "passed": true
+    },
+    {
+      "check": "Route home-sword",
+      "passed": true
+    },
+    {
+      "check": "Route find-ladder",
+      "passed": true
+    },
+    {
+      "check": "Route find-white-key",
+      "passed": true
+    },
+    {
+      "check": "Route find-black-key",
+      "passed": true
+    },
+    {
+      "check": "Route find-chalice",
+      "passed": true
+    },
+    {
+      "check": "Route return-home",
+      "passed": true
+    },
+    {
+      "check": "Route find-dot",
+      "passed": true
+    }
+  ],
+  "floor_cells": 17217,
+  "reachable_with_all_tools": 17217,
+  "routes": [
+    {
+      "id": "start-key",
+      "from": "start",
+      "to": "yellow-key",
+      "approx_length_m": 15,
+      "requires_open_gates": [],
+      "deployed_ladder_at": []
+    },
+    {
+      "id": "home-sword",
+      "from": "yellow-key",
+      "to": "sword",
+      "approx_length_m": 73,
+      "requires_open_gates": [
+        "yellow-key"
+      ],
+      "deployed_ladder_at": []
+    },
+    {
+      "id": "find-ladder",
+      "from": "sword",
+      "to": "ladder",
+      "approx_length_m": 244,
+      "requires_open_gates": [
+        "yellow-key"
+      ],
+      "deployed_ladder_at": []
+    },
+    {
+      "id": "find-white-key",
+      "from": "ladder",
+      "to": "white-key",
+      "approx_length_m": 362.5,
+      "requires_open_gates": [
+        "yellow-key"
+      ],
+      "deployed_ladder_at": []
+    },
+    {
+      "id": "find-black-key",
+      "from": "white-key",
+      "to": "black-key",
+      "approx_length_m": 373.5,
+      "requires_open_gates": [
+        "yellow-key",
+        "white-key"
+      ],
+      "deployed_ladder_at": [
+        "L-WK"
+      ]
+    },
+    {
+      "id": "find-chalice",
+      "from": "black-key",
+      "to": "chalice",
+      "approx_length_m": 693,
+      "requires_open_gates": [
+        "yellow-key",
+        "white-key",
+        "black-key"
+      ],
+      "deployed_ladder_at": [
+        "L-WK"
+      ]
+    },
+    {
+      "id": "return-home",
+      "from": "chalice",
+      "to": "home",
+      "approx_length_m": 455,
+      "requires_open_gates": [
+        "yellow-key",
+        "white-key",
+        "black-key"
+      ],
+      "deployed_ladder_at": []
+    },
+    {
+      "id": "find-dot",
+      "from": "ladder",
+      "to": "magic-dot",
+      "approx_length_m": 251,
+      "requires_open_gates": [
+        "yellow-key",
+        "white-key",
+        "black-key"
+      ],
+      "deployed_ladder_at": [
+        "L-BD"
+      ]
+    }
+  ]
+}

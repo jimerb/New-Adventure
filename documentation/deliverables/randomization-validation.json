@@ -1,0 +1,483 @@
+{
+  "version": "1.1",
+  "scope": "Condensed floor-connectivity dependency solver; generated from the actual map geometry. Permanent gate unlocks, reversible stairs and a retrievable two-sided ladder. No combat, 3D collision or bat simulation.",
+  "seed_count": 1000,
+  "spawn_socket_count": 375,
+  "rejected_candidate_count": 585,
+  "max_attempts": 7,
+  "checks": [
+    {
+      "check": "yellow-key inside own locked castle is rejected",
+      "passed": true
+    },
+    {
+      "check": "white-key inside own locked castle is rejected",
+      "passed": true
+    },
+    {
+      "check": "black-key inside own locked castle is rejected",
+      "passed": true
+    },
+    {
+      "check": "White and black key dependency cycle is rejected",
+      "passed": true
+    },
+    {
+      "check": "Ladder behind its own half wall is rejected",
+      "passed": true
+    },
+    {
+      "check": "Key and ladder mixed dependency cycle is rejected",
+      "passed": true
+    },
+    {
+      "check": "All 1000 seeded placements pass dependency validation",
+      "passed": true
+    },
+    {
+      "check": "Every item uses a distinct clear-floor socket",
+      "passed": true
+    },
+    {
+      "check": "No random socket occupies secret chamber or fixed Dot recess",
+      "passed": true
+    },
+    {
+      "check": "West ladder alcove accepts five objects but rejects its own castle key and ladder",
+      "passed": true
+    },
+    {
+      "check": "Castle unlock discovery order varies between seeds",
+      "passed": true
+    },
+    {
+      "check": "Original walls geometry is preserved",
+      "passed": true
+    },
+    {
+      "check": "Original floor_rects geometry is preserved",
+      "passed": true
+    },
+    {
+      "check": "Original stairs geometry is preserved",
+      "passed": true
+    },
+    {
+      "check": "Every compulsory ladder crossing leads to a terminal pocket, permitting one-ladder item delivery",
+      "passed": true
+    },
+    {
+      "check": "All gates, half walls, low ledges and Dot seal preserve their original geometry",
+      "passed": true
+    }
+  ],
+  "alcove_item_eligibility_proven": {
+    "yellow-key": true,
+    "white-key": false,
+    "black-key": true,
+    "ladder": false,
+    "sword": true,
+    "magnet": true,
+    "chalice": true
+  },
+  "examples": [
+    {
+      "seed": 0,
+      "attempts": 3,
+      "items": {
+        "yellow-key": "P-145",
+        "white-key": "P-072",
+        "black-key": "P-049",
+        "ladder": "P-317",
+        "sword": "P-129",
+        "magnet": "P-273",
+        "chalice": "P-362"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "black-key",
+            "ladder",
+            "sword"
+          ],
+          [
+            "white-key",
+            "magnet",
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 1,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-069",
+        "white-key": "P-292",
+        "black-key": "P-033",
+        "ladder": "P-131",
+        "sword": "P-061",
+        "magnet": "P-254",
+        "chalice": "P-231"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "ladder",
+            "sword",
+            "magnet"
+          ],
+          [
+            "black-key"
+          ],
+          [
+            "white-key",
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 2,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-029",
+        "white-key": "P-047",
+        "black-key": "P-044",
+        "ladder": "P-185",
+        "sword": "P-087",
+        "magnet": "P-343",
+        "chalice": "P-158"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "ladder",
+            "chalice"
+          ],
+          [
+            "black-key"
+          ],
+          [
+            "white-key",
+            "sword",
+            "magnet"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 3,
+      "attempts": 2,
+      "items": {
+        "yellow-key": "P-321",
+        "white-key": "P-298",
+        "black-key": "P-034",
+        "ladder": "P-311",
+        "sword": "P-007",
+        "magnet": "P-241",
+        "chalice": "P-133"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "black-key",
+            "ladder",
+            "sword",
+            "magnet",
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 4,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-121",
+        "white-key": "P-156",
+        "black-key": "P-053",
+        "ladder": "P-370",
+        "sword": "P-203",
+        "magnet": "P-246",
+        "chalice": "P-080"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "black-key",
+            "ladder",
+            "chalice"
+          ],
+          [
+            "sword",
+            "magnet"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 5,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-319",
+        "white-key": "P-131",
+        "black-key": "P-184",
+        "ladder": "P-354",
+        "sword": "P-334",
+        "magnet": "P-272",
+        "chalice": "P-015"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "black-key",
+            "ladder",
+            "magnet",
+            "chalice"
+          ],
+          [
+            "sword"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 6,
+      "attempts": 2,
+      "items": {
+        "yellow-key": "P-340",
+        "white-key": "P-301",
+        "black-key": "P-241",
+        "ladder": "P-192",
+        "sword": "P-164",
+        "magnet": "P-012",
+        "chalice": "P-140"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "white-key",
+            "black-key",
+            "sword",
+            "chalice"
+          ],
+          [
+            "yellow-key",
+            "ladder",
+            "magnet"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 7,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-166",
+        "white-key": "P-078",
+        "black-key": "P-203",
+        "ladder": "P-334",
+        "sword": "P-025",
+        "magnet": "P-038",
+        "chalice": "P-275"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "magnet"
+          ],
+          [
+            "black-key",
+            "ladder",
+            "sword",
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 8,
+      "attempts": 7,
+      "items": {
+        "yellow-key": "P-056",
+        "white-key": "P-339",
+        "black-key": "P-030",
+        "ladder": "P-174",
+        "sword": "P-121",
+        "magnet": "P-354",
+        "chalice": "P-045"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "black-key",
+            "ladder",
+            "sword",
+            "magnet"
+          ],
+          [
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 9,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-238",
+        "white-key": "P-314",
+        "black-key": "P-192",
+        "ladder": "P-137",
+        "sword": "P-071",
+        "magnet": "P-096",
+        "chalice": "P-347"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "ladder"
+          ],
+          [
+            "black-key",
+            "sword",
+            "magnet"
+          ],
+          [
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 10,
+      "attempts": 2,
+      "items": {
+        "yellow-key": "P-237",
+        "white-key": "P-252",
+        "black-key": "P-143",
+        "ladder": "P-335",
+        "sword": "P-083",
+        "magnet": "P-018",
+        "chalice": "P-267"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "yellow-key",
+            "white-key",
+            "black-key",
+            "ladder",
+            "sword",
+            "magnet",
+            "chalice"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    },
+    {
+      "seed": 11,
+      "attempts": 1,
+      "items": {
+        "yellow-key": "P-232",
+        "white-key": "P-287",
+        "black-key": "P-239",
+        "ladder": "P-261",
+        "sword": "P-301",
+        "magnet": "P-098",
+        "chalice": "P-095"
+      },
+      "proof": {
+        "valid": true,
+        "discovery_rounds": [
+          [
+            "white-key",
+            "black-key",
+            "ladder",
+            "sword",
+            "magnet",
+            "chalice"
+          ],
+          [
+            "yellow-key"
+          ]
+        ],
+        "unreachable_items": [],
+        "dot_reachable": true,
+        "secret_reachable": true,
+        "yellow_return_reachable": true
+      }
+    }
+  ]
+}

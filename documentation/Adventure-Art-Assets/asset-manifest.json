@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "source": "Adventure Redesign conversation 6a9f682a-80a8-83ea-a79e-3f9f05b3937d and supplied Adventure-Art-Assets.zip",
+  "note": "Exact original PNGs retained. These are references, not runtime meshes. Blender production has not begun.",
+  "assets": [
+    {
+      "reference_file": "Castles/black-castle-reference.png",
+      "production_reference_filename": "black-castle-reference.png",
+      "sha256": "1c1f879e7ddc4b3995b31fde5fd13585f0be2db2dc98424793a3b22dfba639f8",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Castles/white-castle-reference.png",
+      "production_reference_filename": "white-castle-reference.png",
+      "sha256": "144c2e26905e97d230226720a07d5f2258affd7e09ddebc01740211f5c51fce1",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Castles/yellow-castle-enclosed-reference.png",
+      "production_reference_filename": "yellow-castle-enclosed-reference.png",
+      "sha256": "09c9c55db52a1bde65a9b638754a6a5bbcad8a690ecd002e19f96f86c3a65311",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Characters/bat-reference.png",
+      "production_reference_filename": "bat-reference.png",
+      "sha256": "e11d05e99fce035680ff53b895c4a3657434d65dbf2e8a11d400ced38820234d",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Characters/dragon-reference.png",
+      "production_reference_filename": "dragon-reference.png",
+      "sha256": "0f15f640868f1b20dbd21823351fa597e9e7e9b86b4e88156ed4340580399299",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Earlier-Variants/yellow-castle-open-courtyard-variant-01.png",
+      "production_reference_filename": "yellow-castle-open-courtyard-variant-01.png",
+      "sha256": "a9d1feadd186f0edfe56a68bf68bd1de0e2f6ee8a43037aefec0247a5f6df7d0",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "superseded-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Earlier-Variants/yellow-castle-open-courtyard-variant-02.png",
+      "production_reference_filename": "yellow-castle-open-courtyard-variant-02.png",
+      "sha256": "61034551265b918fb6b235ab02c6afc0e2ed07186978d4f9e5ecefe5239c5f4e",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "superseded-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Environments/blue-labyrinth-reference.png",
+      "production_reference_filename": "blue-labyrinth-reference.png",
+      "sha256": "f3faebdacf34baccbad1547cb01964f9e77b8f3bd2d232b778861e40dbf9c818",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Environments/dark-labyrinth-reference.png",
+      "production_reference_filename": "dark-labyrinth-reference.png",
+      "sha256": "34e7c42cbc085048a07e688c3db59911d3f107f3d808a8fcb0762450a81ed03a",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Environments/dragon-encounter-reference.png",
+      "production_reference_filename": "dragon-encounter-reference.png",
+      "sha256": "822ebaed80251bedd483395e6f5adfd0b45c3d3520ea0eb079495e200b1fd97e",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Environments/environment-kit-reference.png",
+      "production_reference_filename": "environment-kit-reference.png",
+      "sha256": "37326391f5210dbd2593becaec28f189abcba7612d71d1ff892d54f9c77c56b6",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Environments/white-interior-reference.png",
+      "production_reference_filename": "white-interior-reference.png",
+      "sha256": "aeac7f73b3771bedab9a7cfe52966d7cb15a76b4fa8d9dae93858fa4a4e1df31",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Interactions/ladder-sequence-reference.png",
+      "production_reference_filename": "ladder-sequence-reference.png",
+      "sha256": "45ff1486b8e3353d7c29933b3bc8a373aabc8411e85d0a4c1275b11da3cf8390",
+      "width": 1672,
+      "height": 941,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/chalice-reference.png",
+      "production_reference_filename": "chalice-reference.png",
+      "sha256": "17c9234dd6ebd31cace2bfaeaaede02dc8c193fe12113f1d9972fa87bf1e9086",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/keys-reference.png",
+      "production_reference_filename": "keys-reference.png",
+      "sha256": "182bbf584f16399217cac6599352c7f140afee4741b4203faba7a41eceb9ec90",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/ladder-reference.png",
+      "production_reference_filename": "ladder-reference.png",
+      "sha256": "aa5c9a8555f734a3f4a6b970ff96fb2a0278c3d68af24de36574fc4ceee4fcee",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/lantern-reference.png",
+      "production_reference_filename": "lantern-reference.png",
+      "sha256": "0d634a89cbc56974c1917473633ed4c5253b7a12ac491abf2a93017c80a2cdb0",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/magic-dot-reference.png",
+      "production_reference_filename": "magic-dot-reference.png",
+      "sha256": "9471c3016072b4fffb7ac16f6076014f420048b0b31d88ae6e2a8d84c6059e38",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/magnet-reference.png",
+      "production_reference_filename": "magnet-reference.png",
+      "sha256": "0dd9a46ba66059740824e096ec052fe9190a12efa5dd16e9e15145f8d7d2555a",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    },
+    {
+      "reference_file": "Items/sword-reference.png",
+      "production_reference_filename": "sword-reference.png",
+      "sha256": "3bd2c2a39de9a3e6ea3774ec75fa06fe1b4460f8c922b0bf85e43c68a37b6c3b",
+      "width": 1536,
+      "height": 1024,
+      "matches_original_archive": true,
+      "status": "approved-reference",
+      "runtime_model": null
+    }
+  ]
+}
