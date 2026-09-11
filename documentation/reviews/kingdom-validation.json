@@ -1,0 +1,3797 @@
+{
+  "version": "kingdom-blockout-3",
+  "source": "map 1.1 plus src/modern/kingdom.js",
+  "walkableCells": 18470,
+  "reachableCells": 18470,
+  "lockedComponents": 10,
+  "stairs": 3,
+  "rooms": 29,
+  "clearance": {
+    "playerWidth": 0.6,
+    "playerHeight": 1.75,
+    "dragonProxyWidth": 1.4,
+    "dragonProxyHeight": 2.4,
+    "dragonClearCells": 10480,
+    "playerOnlyCells": 7990,
+    "note": "Conservative stationary body-clearance proxy. Narrow retained lanes are player refuges. Creature turning, pursuit and animation remain Milestone 5."
+  },
+  "travelFromL02": {
+    "Yellow gate": {
+      "metres": 233,
+      "walkSeconds": 67,
+      "runSeconds": 42
+    },
+    "Black gate": {
+      "metres": 90,
+      "walkSeconds": 26,
+      "runSeconds": 16
+    },
+    "White gate": {
+      "metres": 439,
+      "walkSeconds": 126,
+      "runSeconds": 80
+    },
+    "North catacomb entrance": {
+      "metres": 276,
+      "walkSeconds": 79,
+      "runSeconds": 50
+    },
+    "Magnet vault": {
+      "metres": 453,
+      "walkSeconds": 130,
+      "runSeconds": 82
+    }
+  },
+  "sockets": [
+    {
+      "id": "P-001",
+      "level": 1,
+      "x": 66.5,
+      "y": -5.2,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-002",
+      "level": 0,
+      "x": 285.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-003",
+      "level": 1,
+      "x": 175.5,
+      "y": -5.2,
+      "z": 295.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-004",
+      "level": 1,
+      "x": 171.5,
+      "y": -5.2,
+      "z": 332.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-005",
+      "level": 1,
+      "x": 217.5,
+      "y": -5.2,
+      "z": 354.5,
+      "room": "WG",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-006",
+      "level": 0,
+      "x": 88.5,
+      "y": 0,
+      "z": 227.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-007",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 348.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-008",
+      "level": 0,
+      "x": 106.5,
+      "y": 0,
+      "z": 154.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-009",
+      "level": 0,
+      "x": 225.5,
+      "y": 0,
+      "z": 444.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-010",
+      "level": 0,
+      "x": 273.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-011",
+      "level": 1,
+      "x": 40.5,
+      "y": -5.2,
+      "z": 43.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-012",
+      "level": 0,
+      "x": 36.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-013",
+      "level": 0,
+      "x": 152.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-014",
+      "level": 0,
+      "x": 180.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-015",
+      "level": 0,
+      "x": 231.5,
+      "y": 0,
+      "z": 437.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-016",
+      "level": 0,
+      "x": 297.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-017",
+      "level": 1,
+      "x": 225.5,
+      "y": -5.2,
+      "z": 357.5,
+      "room": "WG",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-018",
+      "level": 0,
+      "x": 268.5,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-019",
+      "level": 0,
+      "x": 80.5,
+      "y": 0,
+      "z": 99.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-020",
+      "level": 1,
+      "x": 271.5,
+      "y": -5.2,
+      "z": 345.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-021",
+      "level": 0,
+      "x": 22.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-022",
+      "level": 0,
+      "x": 250.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-023",
+      "level": 0,
+      "x": 187.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-024",
+      "level": 0,
+      "x": 217.5,
+      "y": 0,
+      "z": 443.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-025",
+      "level": 0,
+      "x": 217.5,
+      "y": 0,
+      "z": 204.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-026",
+      "level": 1,
+      "x": 164.5,
+      "y": -5.2,
+      "z": 327.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-027",
+      "level": 0,
+      "x": 96.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-028",
+      "level": 0,
+      "x": 102.5,
+      "y": 0,
+      "z": 94.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-029",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-030",
+      "level": 0,
+      "x": 168.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-031",
+      "level": 1,
+      "x": 182.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-032",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 52.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-033",
+      "level": 0,
+      "x": 204.5,
+      "y": 0,
+      "z": 207.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-034",
+      "level": 0,
+      "x": 236.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-035",
+      "level": 1,
+      "x": 265.5,
+      "y": -5.2,
+      "z": 381.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-036",
+      "level": 0,
+      "x": 139.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-037",
+      "level": 1,
+      "x": 284.5,
+      "y": -5.2,
+      "z": 343.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-038",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 394.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-039",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-040",
+      "level": 0,
+      "x": 100.5,
+      "y": 0,
+      "z": 105.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-041",
+      "level": 0,
+      "x": 209.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-042",
+      "level": 0,
+      "x": 23.5,
+      "y": 0,
+      "z": 60.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-043",
+      "level": 0,
+      "x": 81.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-044",
+      "level": 0,
+      "x": 191.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-045",
+      "level": 0,
+      "x": 91.5,
+      "y": 0,
+      "z": 96.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-046",
+      "level": 0,
+      "x": 91.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-047",
+      "level": 0,
+      "x": 107.5,
+      "y": 0,
+      "z": 30.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-048",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-049",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 200.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-050",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 40.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-051",
+      "level": 0,
+      "x": 96.5,
+      "y": 0,
+      "z": 113.5,
+      "room": "BG",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-052",
+      "level": 0,
+      "x": 101.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-053",
+      "level": 0,
+      "x": 210.5,
+      "y": 0,
+      "z": 438.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-054",
+      "level": 0,
+      "x": 88.5,
+      "y": 0,
+      "z": 104.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-055",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 278.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-056",
+      "level": 0,
+      "x": 69.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-057",
+      "level": 1,
+      "x": 223.5,
+      "y": -5.2,
+      "z": 330.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-058",
+      "level": 0,
+      "x": 231.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-059",
+      "level": 0,
+      "x": 136.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-060",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": false,
+      "component": 3
+    },
+    {
+      "id": "P-061",
+      "level": 1,
+      "x": 287.5,
+      "y": -5.2,
+      "z": 375.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-062",
+      "level": 0,
+      "x": 24.5,
+      "y": 0,
+      "z": 32.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-063",
+      "level": 0,
+      "x": 165.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-064",
+      "level": 1,
+      "x": 254.5,
+      "y": -5.2,
+      "z": 376.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-065",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 166.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-066",
+      "level": 0,
+      "x": 57.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-067",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-068",
+      "level": 0,
+      "x": 52.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-069",
+      "level": 0,
+      "x": 218.5,
+      "y": 0,
+      "z": 436.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-070",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 394.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-071",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 329.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-072",
+      "level": 0,
+      "x": 48.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-073",
+      "level": 0,
+      "x": 223.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-074",
+      "level": 1,
+      "x": 235.5,
+      "y": -5.2,
+      "z": 334.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-075",
+      "level": 0,
+      "x": 126.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-076",
+      "level": 0,
+      "x": 8.5,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-077",
+      "level": 0,
+      "x": 199.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-078",
+      "level": 0,
+      "x": 61.5,
+      "y": 0,
+      "z": 160.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-079",
+      "level": 0,
+      "x": 203.5,
+      "y": 0,
+      "z": 222.5,
+      "room": "YG",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-080",
+      "level": 1,
+      "x": 260.5,
+      "y": -5.2,
+      "z": 386.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-081",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-082",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-083",
+      "level": 1,
+      "x": 273.5,
+      "y": -5.2,
+      "z": 310.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-084",
+      "level": 0,
+      "x": 76.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-085",
+      "level": 0,
+      "x": 121.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-086",
+      "level": 0,
+      "x": 72.5,
+      "y": 0,
+      "z": 189.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-087",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 56.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-088",
+      "level": 0,
+      "x": 285.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-089",
+      "level": 0,
+      "x": 165.5,
+      "y": 0,
+      "z": 334.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-090",
+      "level": 0,
+      "x": 156.5,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-091",
+      "level": 0,
+      "x": 47.5,
+      "y": 0,
+      "z": 160.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-092",
+      "level": 0,
+      "x": 48.5,
+      "y": 0,
+      "z": 59.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-093",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 256.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-094",
+      "level": 0,
+      "x": 105.5,
+      "y": 0,
+      "z": 189.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-095",
+      "level": 0,
+      "x": 64.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-096",
+      "level": 1,
+      "x": 241.5,
+      "y": -5.2,
+      "z": 294.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-097",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 235.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-098",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-099",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 115.5,
+      "room": "BG",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-100",
+      "level": 0,
+      "x": 214.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-101",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 339.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-102",
+      "level": 0,
+      "x": 50.5,
+      "y": 0,
+      "z": 66.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-103",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 72.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-104",
+      "level": 0,
+      "x": 161.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-105",
+      "level": 0,
+      "x": 172.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-106",
+      "level": 0,
+      "x": 191.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-107",
+      "level": 0,
+      "x": 81.5,
+      "y": 0,
+      "z": 59.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-108",
+      "level": 0,
+      "x": 23.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-109",
+      "level": 1,
+      "x": 58.5,
+      "y": -5.2,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-110",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-111",
+      "level": 0,
+      "x": 25.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-112",
+      "level": 0,
+      "x": 183.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-113",
+      "level": 0,
+      "x": 96.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-114",
+      "level": 1,
+      "x": 298.5,
+      "y": -5.2,
+      "z": 310.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-115",
+      "level": 0,
+      "x": 43.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-116",
+      "level": 0,
+      "x": 195.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-117",
+      "level": 0,
+      "x": 129.5,
+      "y": 0,
+      "z": 402.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-118",
+      "level": 0,
+      "x": 96.5,
+      "y": 0,
+      "z": 32.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-119",
+      "level": 0,
+      "x": 10.5,
+      "y": 0,
+      "z": 23.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-120",
+      "level": 0,
+      "x": 50.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-121",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 188.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-122",
+      "level": 0,
+      "x": 77.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-123",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 316.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-124",
+      "level": 1,
+      "x": 237.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-125",
+      "level": 0,
+      "x": 251.5,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-126",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 218.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-127",
+      "level": 0,
+      "x": 75.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-128",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 367.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-129",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 242.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-130",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 162.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-131",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 241.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-132",
+      "level": 0,
+      "x": 122.5,
+      "y": 0,
+      "z": 189.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-133",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 377.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-134",
+      "level": 1,
+      "x": 272.5,
+      "y": -5.2,
+      "z": 371.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-135",
+      "level": 1,
+      "x": 210.5,
+      "y": -5.2,
+      "z": 323.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-136",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 259.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-137",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-138",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 363.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-139",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": false,
+      "component": 3
+    },
+    {
+      "id": "P-140",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 227.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-141",
+      "level": 0,
+      "x": 143.5,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-142",
+      "level": 1,
+      "x": 277.5,
+      "y": -5.2,
+      "z": 304.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-143",
+      "level": 1,
+      "x": 268.5,
+      "y": -5.2,
+      "z": 304.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-144",
+      "level": 1,
+      "x": 219.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-145",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 331.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-146",
+      "level": 0,
+      "x": 221.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-147",
+      "level": 0,
+      "x": 31.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-148",
+      "level": 0,
+      "x": 192.5,
+      "y": 0,
+      "z": 345.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-149",
+      "level": 0,
+      "x": 34.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-150",
+      "level": 0,
+      "x": 196.5,
+      "y": 0,
+      "z": 206.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-151",
+      "level": 0,
+      "x": 190.5,
+      "y": 0,
+      "z": 310.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-152",
+      "level": 0,
+      "x": 258.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-153",
+      "level": 0,
+      "x": 266.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-154",
+      "level": 0,
+      "x": 199.5,
+      "y": 0,
+      "z": 215.5,
+      "room": "YG",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-155",
+      "level": 0,
+      "x": 31.5,
+      "y": 0,
+      "z": 59.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-156",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-157",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 160.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-158",
+      "level": 1,
+      "x": 263.5,
+      "y": -5.2,
+      "z": 315.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-159",
+      "level": 1,
+      "x": 211.5,
+      "y": -5.2,
+      "z": 294.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-160",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": false,
+      "component": 3
+    },
+    {
+      "id": "P-161",
+      "level": 0,
+      "x": 42.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-162",
+      "level": 0,
+      "x": 222.5,
+      "y": 0,
+      "z": 416.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-163",
+      "level": 1,
+      "x": 149.5,
+      "y": -5.2,
+      "z": 293.5,
+      "room": "WK",
+      "valid": true,
+      "component": 8
+    },
+    {
+      "id": "P-164",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 243.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-165",
+      "level": 1,
+      "x": 254.5,
+      "y": -5.2,
+      "z": 304.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-166",
+      "level": 0,
+      "x": 243.5,
+      "y": 0,
+      "z": 270.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-167",
+      "level": 1,
+      "x": 224.5,
+      "y": -5.2,
+      "z": 301.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-168",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 285.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-169",
+      "level": 0,
+      "x": 10.5,
+      "y": 0,
+      "z": 56.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-170",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 306.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-171",
+      "level": 1,
+      "x": 192.5,
+      "y": -5.2,
+      "z": 329.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-172",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 202.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-173",
+      "level": 0,
+      "x": 106.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-174",
+      "level": 0,
+      "x": 277.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-175",
+      "level": 0,
+      "x": 106.5,
+      "y": 0,
+      "z": 71.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-176",
+      "level": 1,
+      "x": 270.5,
+      "y": -5.2,
+      "z": 359.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-177",
+      "level": 0,
+      "x": 48.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-178",
+      "level": 0,
+      "x": 78.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-179",
+      "level": 0,
+      "x": 61.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-180",
+      "level": 0,
+      "x": 87.5,
+      "y": 0,
+      "z": 154.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-181",
+      "level": 0,
+      "x": 210.5,
+      "y": 0,
+      "z": 445.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-182",
+      "level": 1,
+      "x": 279.5,
+      "y": -5.2,
+      "z": 374.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-183",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-184",
+      "level": 1,
+      "x": 300.5,
+      "y": -5.2,
+      "z": 333.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-185",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 251.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-186",
+      "level": 0,
+      "x": 207.5,
+      "y": 0,
+      "z": 215.5,
+      "room": "YG",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-187",
+      "level": 1,
+      "x": 74.5,
+      "y": -5.2,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-188",
+      "level": 1,
+      "x": 274.5,
+      "y": -5.2,
+      "z": 385.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-189",
+      "level": 0,
+      "x": 131.5,
+      "y": 0,
+      "z": 293.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-190",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 79.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-191",
+      "level": 0,
+      "x": 53.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B13",
+      "valid": true,
+      "component": 1
+    },
+    {
+      "id": "P-192",
+      "level": 1,
+      "x": 222.5,
+      "y": -5.2,
+      "z": 322.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-193",
+      "level": 1,
+      "x": 162.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-194",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-195",
+      "level": 0,
+      "x": 97.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-196",
+      "level": 1,
+      "x": 183.5,
+      "y": -5.2,
+      "z": 323.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-197",
+      "level": 0,
+      "x": 37.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-198",
+      "level": 0,
+      "x": 130.5,
+      "y": 0,
+      "z": 355.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-199",
+      "level": 0,
+      "x": 232.5,
+      "y": 0,
+      "z": 444.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-200",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 211.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-201",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 206.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-202",
+      "level": 1,
+      "x": 300.5,
+      "y": -5.2,
+      "z": 318.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-203",
+      "level": 1,
+      "x": 179.5,
+      "y": -5.2,
+      "z": 333.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-204",
+      "level": 0,
+      "x": 45.5,
+      "y": 0,
+      "z": 71.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-205",
+      "level": 1,
+      "x": 187.5,
+      "y": -5.2,
+      "z": 300.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-206",
+      "level": 0,
+      "x": 42.5,
+      "y": 0,
+      "z": 25.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-207",
+      "level": 1,
+      "x": 231.5,
+      "y": -5.2,
+      "z": 300.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-208",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 242.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-209",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 86.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-210",
+      "level": 1,
+      "x": 264.5,
+      "y": -5.2,
+      "z": 345.5,
+      "room": "D09",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-211",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 217.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-212",
+      "level": 1,
+      "x": 270.5,
+      "y": -5.2,
+      "z": 294.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-213",
+      "level": 0,
+      "x": 98.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-214",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-215",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 272.5,
+      "room": "passage",
+      "valid": false,
+      "component": 3
+    },
+    {
+      "id": "P-216",
+      "level": 1,
+      "x": 256.5,
+      "y": -5.2,
+      "z": 345.5,
+      "room": "D09",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-217",
+      "level": 0,
+      "x": 35.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-218",
+      "level": 0,
+      "x": 129.5,
+      "y": 0,
+      "z": 324.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-219",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-220",
+      "level": 0,
+      "x": 149.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-221",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 210.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-222",
+      "level": 1,
+      "x": 270.5,
+      "y": -5.2,
+      "z": 394.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-223",
+      "level": 1,
+      "x": 232.5,
+      "y": -5.2,
+      "z": 352.5,
+      "room": "WG",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-224",
+      "level": 0,
+      "x": 165.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-225",
+      "level": 0,
+      "x": 65.5,
+      "y": 0,
+      "z": 30.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-226",
+      "level": 0,
+      "x": 216.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-227",
+      "level": 0,
+      "x": 240,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": false,
+      "component": 3
+    },
+    {
+      "id": "P-228",
+      "level": 0,
+      "x": 111.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-229",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 98.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-230",
+      "level": 0,
+      "x": 10.5,
+      "y": 0,
+      "z": 12.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-231",
+      "level": 0,
+      "x": 10.5,
+      "y": 0,
+      "z": 36.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-232",
+      "level": 0,
+      "x": 83.5,
+      "y": 0,
+      "z": 36.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-233",
+      "level": 0,
+      "x": 57.5,
+      "y": 0,
+      "z": 71.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-234",
+      "level": 0,
+      "x": 81.5,
+      "y": 0,
+      "z": 166.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-235",
+      "level": 0,
+      "x": 16.5,
+      "y": 0,
+      "z": 269.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-236",
+      "level": 1,
+      "x": 270.5,
+      "y": -5.2,
+      "z": 331.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-237",
+      "level": 1,
+      "x": 300.5,
+      "y": -5.2,
+      "z": 344.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-238",
+      "level": 0,
+      "x": 114.5,
+      "y": 0,
+      "z": 268.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-239",
+      "level": 0,
+      "x": 25.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-240",
+      "level": 0,
+      "x": 29.5,
+      "y": 0,
+      "z": 72.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-241",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 401.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-242",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 173.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-243",
+      "level": 0,
+      "x": 205.5,
+      "y": 0,
+      "z": 235.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-244",
+      "level": 0,
+      "x": 30.5,
+      "y": 0,
+      "z": 37.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-245",
+      "level": 1,
+      "x": 241.5,
+      "y": -5.2,
+      "z": 329.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-246",
+      "level": 0,
+      "x": 10.5,
+      "y": 0,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-247",
+      "level": 1,
+      "x": 235.5,
+      "y": -5.2,
+      "z": 323.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 9
+    },
+    {
+      "id": "P-248",
+      "level": 0,
+      "x": 220.5,
+      "y": 0,
+      "z": 428.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-249",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 42.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-250",
+      "level": 0,
+      "x": 81.5,
+      "y": 0,
+      "z": 71.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-251",
+      "level": 1,
+      "x": 229.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-252",
+      "level": 0,
+      "x": 143.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-253",
+      "level": 1,
+      "x": 272.5,
+      "y": -5.2,
+      "z": 352.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-254",
+      "level": 0,
+      "x": 118.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-255",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 193.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-256",
+      "level": 1,
+      "x": 161.5,
+      "y": -5.2,
+      "z": 300.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-257",
+      "level": 0,
+      "x": 243.5,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-258",
+      "level": 0,
+      "x": 105.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-259",
+      "level": 0,
+      "x": 66.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-260",
+      "level": 0,
+      "x": 110.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-261",
+      "level": 0,
+      "x": 22.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-262",
+      "level": 0,
+      "x": 127.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-263",
+      "level": 0,
+      "x": 61.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-264",
+      "level": 0,
+      "x": 89.5,
+      "y": 0,
+      "z": 115.5,
+      "room": "BG",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-265",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 180.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-266",
+      "level": 1,
+      "x": 177.5,
+      "y": -5.2,
+      "z": 303.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-267",
+      "level": 0,
+      "x": 292.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-268",
+      "level": 1,
+      "x": 164.5,
+      "y": -5.2,
+      "z": 335.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-269",
+      "level": 0,
+      "x": 205.5,
+      "y": 0,
+      "z": 249.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-270",
+      "level": 1,
+      "x": 270.5,
+      "y": -5.2,
+      "z": 322.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-271",
+      "level": 1,
+      "x": 47.5,
+      "y": -5.2,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-272",
+      "level": 0,
+      "x": 29.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-273",
+      "level": 0,
+      "x": 79.5,
+      "y": 0,
+      "z": 106.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-274",
+      "level": 1,
+      "x": 254.5,
+      "y": -5.2,
+      "z": 316.5,
+      "room": "D0A",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-275",
+      "level": 0,
+      "x": 192.5,
+      "y": 0,
+      "z": 194.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-276",
+      "level": 0,
+      "x": 55.5,
+      "y": 0,
+      "z": 36.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-277",
+      "level": 1,
+      "x": 214.5,
+      "y": -5.2,
+      "z": 335.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-278",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 126.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-279",
+      "level": 1,
+      "x": 81.5,
+      "y": -5.2,
+      "z": 48.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-280",
+      "level": 0,
+      "x": 104.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-281",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 138.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-282",
+      "level": 0,
+      "x": 105.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-283",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 215.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-284",
+      "level": 0,
+      "x": 43.5,
+      "y": 0,
+      "z": 64.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-285",
+      "level": 0,
+      "x": 204.5,
+      "y": 0,
+      "z": 415.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-286",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 235.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-287",
+      "level": 1,
+      "x": 286.5,
+      "y": -5.2,
+      "z": 304.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-288",
+      "level": 1,
+      "x": 193.5,
+      "y": -5.2,
+      "z": 294.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-289",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-290",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 248.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-291",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 145.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-292",
+      "level": 0,
+      "x": 56.5,
+      "y": 0,
+      "z": 59.5,
+      "room": "B15",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-293",
+      "level": 0,
+      "x": 57.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-294",
+      "level": 1,
+      "x": 285.5,
+      "y": -5.2,
+      "z": 383.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-295",
+      "level": 0,
+      "x": 211.5,
+      "y": 0,
+      "z": 222.5,
+      "room": "YG",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-296",
+      "level": 0,
+      "x": 100.5,
+      "y": 0,
+      "z": 166.5,
+      "room": "L04",
+      "valid": true,
+      "component": 4
+    },
+    {
+      "id": "P-297",
+      "level": 0,
+      "x": 56.5,
+      "y": 0,
+      "z": 271.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-298",
+      "level": 1,
+      "x": 287.5,
+      "y": -5.2,
+      "z": 351.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-299",
+      "level": 1,
+      "x": 90.5,
+      "y": -5.2,
+      "z": 50.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-300",
+      "level": 1,
+      "x": 187.5,
+      "y": -5.2,
+      "z": 335.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-301",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 220.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-302",
+      "level": 0,
+      "x": 152.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-303",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 170.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-304",
+      "level": 0,
+      "x": 129.5,
+      "y": 0,
+      "z": 409.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-305",
+      "level": 0,
+      "x": 46.5,
+      "y": 0,
+      "z": 36.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-306",
+      "level": 0,
+      "x": 55.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L05",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-307",
+      "level": 1,
+      "x": 252.5,
+      "y": -5.2,
+      "z": 384.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-308",
+      "level": 0,
+      "x": 69.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-309",
+      "level": 0,
+      "x": 17.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-310",
+      "level": 0,
+      "x": 129.5,
+      "y": 0,
+      "z": 387.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-311",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 382.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-312",
+      "level": 0,
+      "x": 101.5,
+      "y": 0,
+      "z": 24.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-313",
+      "level": 0,
+      "x": 97.5,
+      "y": 0,
+      "z": 159.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-314",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 207.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-315",
+      "level": 1,
+      "x": 261.5,
+      "y": -5.2,
+      "z": 374.5,
+      "room": "D0B",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-316",
+      "level": 1,
+      "x": 284.5,
+      "y": -5.2,
+      "z": 316.5,
+      "room": "D0A",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-317",
+      "level": 0,
+      "x": 157.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L08",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-318",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-319",
+      "level": 0,
+      "x": 105.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-320",
+      "level": 0,
+      "x": 62.5,
+      "y": 0,
+      "z": 230.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-321",
+      "level": 0,
+      "x": 140.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-322",
+      "level": 0,
+      "x": 76.5,
+      "y": 0,
+      "z": 33.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-323",
+      "level": 0,
+      "x": 102.5,
+      "y": 0,
+      "z": 59.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-324",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 159.5,
+      "room": "L04",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-325",
+      "level": 0,
+      "x": 106.5,
+      "y": 0,
+      "z": 100.5,
+      "room": "BH",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-326",
+      "level": 1,
+      "x": 290.5,
+      "y": -5.2,
+      "z": 310.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-327",
+      "level": 0,
+      "x": 77.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-328",
+      "level": 0,
+      "x": 103.5,
+      "y": 0,
+      "z": 36.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-329",
+      "level": 1,
+      "x": 252.5,
+      "y": -5.2,
+      "z": 351.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-330",
+      "level": 1,
+      "x": 170.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-331",
+      "level": 0,
+      "x": 97.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-332",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-333",
+      "level": 0,
+      "x": 214.5,
+      "y": 0,
+      "z": 196.5,
+      "room": "Y12",
+      "valid": true,
+      "component": 5
+    },
+    {
+      "id": "P-334",
+      "level": 1,
+      "x": 225.5,
+      "y": -5.2,
+      "z": 339.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-335",
+      "level": 0,
+      "x": 259.5,
+      "y": 0,
+      "z": 414.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-336",
+      "level": 0,
+      "x": 85.5,
+      "y": 0,
+      "z": 65.5,
+      "room": "B16",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-337",
+      "level": 0,
+      "x": 215.5,
+      "y": 0,
+      "z": 408.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-338",
+      "level": 0,
+      "x": 101.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-339",
+      "level": 1,
+      "x": 277.5,
+      "y": -5.2,
+      "z": 339.5,
+      "room": "D09",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-340",
+      "level": 0,
+      "x": 165.5,
+      "y": 0,
+      "z": 326.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-341",
+      "level": 1,
+      "x": 259.5,
+      "y": -5.2,
+      "z": 309.5,
+      "room": "D0A",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-342",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 17.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-343",
+      "level": 0,
+      "x": 31.5,
+      "y": 0,
+      "z": 30.5,
+      "room": "B13",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-344",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 183.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-345",
+      "level": 1,
+      "x": 300.5,
+      "y": -5.2,
+      "z": 326.5,
+      "room": "passage",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-346",
+      "level": 1,
+      "x": 166.5,
+      "y": -5.2,
+      "z": 294.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-347",
+      "level": 0,
+      "x": 40.5,
+      "y": 0,
+      "z": 49.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-348",
+      "level": 1,
+      "x": 293.5,
+      "y": -5.2,
+      "z": 345.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-349",
+      "level": 0,
+      "x": 118.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-350",
+      "level": 1,
+      "x": 232.5,
+      "y": -5.2,
+      "z": 359.5,
+      "room": "WG",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-351",
+      "level": 0,
+      "x": 72.5,
+      "y": 0,
+      "z": 201.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-352",
+      "level": 0,
+      "x": 205.5,
+      "y": 0,
+      "z": 242.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-353",
+      "level": 0,
+      "x": 73.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-354",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 236.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-355",
+      "level": 0,
+      "x": 97.5,
+      "y": 0,
+      "z": 189.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-356",
+      "level": 0,
+      "x": 226.5,
+      "y": 0,
+      "z": 432.5,
+      "room": "MAG",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-357",
+      "level": 0,
+      "x": 90.5,
+      "y": 0,
+      "z": 195.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-358",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 189.5,
+      "room": "L07",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-359",
+      "level": 1,
+      "x": 157.5,
+      "y": -5.2,
+      "z": 329.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-360",
+      "level": 0,
+      "x": 54.5,
+      "y": 0,
+      "z": 160.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-361",
+      "level": 1,
+      "x": 230.5,
+      "y": -5.2,
+      "z": 329.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-362",
+      "level": 0,
+      "x": 87.5,
+      "y": 0,
+      "z": 30.5,
+      "room": "B14",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-363",
+      "level": 0,
+      "x": 205.5,
+      "y": 0,
+      "z": 265.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-364",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 263.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-365",
+      "level": 1,
+      "x": 170.5,
+      "y": -5.2,
+      "z": 323.5,
+      "room": "W19",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-366",
+      "level": 0,
+      "x": 81.5,
+      "y": 0,
+      "z": 224.5,
+      "room": "L06",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-367",
+      "level": 1,
+      "x": 207.5,
+      "y": -5.2,
+      "z": 335.5,
+      "room": "W1A",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-368",
+      "level": 0,
+      "x": 107.5,
+      "y": 0,
+      "z": 166.5,
+      "room": "L04",
+      "valid": true,
+      "component": 4
+    },
+    {
+      "id": "P-369",
+      "level": 0,
+      "x": 82.5,
+      "y": 0,
+      "z": 10.5,
+      "room": "passage",
+      "valid": true,
+      "component": 0
+    },
+    {
+      "id": "P-370",
+      "level": 0,
+      "x": 133.5,
+      "y": 0,
+      "z": 255.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-371",
+      "level": 0,
+      "x": 175.5,
+      "y": 0,
+      "z": 234.5,
+      "room": "passage",
+      "valid": true,
+      "component": 3
+    },
+    {
+      "id": "P-372",
+      "level": 1,
+      "x": 260.5,
+      "y": -5.2,
+      "z": 339.5,
+      "room": "D09",
+      "valid": false,
+      "component": null
+    },
+    {
+      "id": "P-373",
+      "level": 1,
+      "x": 189.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W17",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-374",
+      "level": 1,
+      "x": 207.5,
+      "y": -5.2,
+      "z": 288.5,
+      "room": "W18",
+      "valid": true,
+      "component": 7
+    },
+    {
+      "id": "P-375",
+      "level": 1,
+      "x": 252.5,
+      "y": -5.2,
+      "z": 339.5,
+      "room": "D09",
+      "valid": false,
+      "component": null
+    }
+  ]
+}

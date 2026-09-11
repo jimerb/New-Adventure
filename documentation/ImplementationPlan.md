@@ -4,11 +4,13 @@ Version 1.0 · 8 September 2026 · Based on Continuous Kingdom map 1.1
 
 ## Goal and approach
 
+**Accepted review adjustment:** Jim confirmed the Milestone 2 ladder crossing/recovery, key unlocking and chalice return. Yellow castle and its approach have moved 25 m west toward L08, keeping right-angle junctions and room sizes. The full kingdom applies this adjustment through [kingdom.js](../src/modern/kingdom.js), without compressing the southern regions. The original map 1.1 atlas shows the earlier placement; the [current drawing](reviews/kingdom-overhead.svg) reflects the running game. See the [review log](reviews/Milestone-2.md).
+
 Build a browser-based, true first-person Adventure that feels like walking inside the familiar kingdom. Keep three colored castles, recognizable labyrinth walls, one-item carrying, dragons, the thief bat and the chalice’s return to yellow. Use the existing artwork for the visual direction: simple, readable environments with believable creatures and tactile objects.
 
 Start with a playable blockout made from plain geometry. Prove movement, physical connections, ladder use, item recovery and randomized completion before producing the finished world. Use Blender to author reusable models and animation, while the game assembles and controls the kingdom from map data.
 
-This document is the primary implementation plan. **8 September 2026 status:** Milestone 0 is implemented and Milestone 1 is built as a runnable movement review. Automated movement checks and browser rendering checks have been performed; direct mouse capture/comfort and normal foreground performance still require Jim's review. Milestones 2–8 remain pending. See [Milestone 1 review and development log](reviews/Milestone-1.md), [launch instructions](../README.md), and [recorded walkthrough](reviews/index.html).
+This document is the primary implementation plan. **9 September 2026 status:** Jim approved Milestones 1 and 2. Milestone 3 is implemented as the complete connected blockout and is the next review checkpoint. Milestones 4–8 remain pending. See [Milestone 3 notes and validation](reviews/Milestone-3.md). See [Milestone 2 review and development log](reviews/Milestone-2.md), [launch instructions](../README.md), and the [illustrated review guide](reviews/index.html). The earlier [Milestone 1 log](reviews/Milestone-1.md) and [recording](reviews/milestone-1.html) remain available.
 
 ## 1. Which documents govern implementation
 
@@ -45,7 +47,7 @@ We have design documents, a continuous map, identified wall classes, a planning 
 
 The reference images are concept art. They are not rigged dragons, animated bats, textured game meshes or finished collision models. Existing 3D code was a work in progress and can be reused, replaced or discarded after inspection. No Blender source models are established by this handoff.
 
-The main remaining work is a modern simulation and renderer, a real 3D blockout, interactions, randomized runtime placement, enemies, persistence, production assets and browser delivery.
+The modern simulation, representative blockout, core item/ladder interactions and fixture persistence are implemented. The complete kingdom is now built and awaiting review. Remaining work includes randomized runtime placement, creatures, expanded persistence, production assets and release qualification.
 
 ## 3. Technical direction
 
@@ -97,6 +99,16 @@ Build save/load for these few states now, rather than postponing state correctne
 
 ### Milestone 3: Assemble the complete kingdom as a blockout
 
+**Accuracy-audit update:** For the gold exterior maze, original ROM room data now takes precedence over map 1.1's sealed/repaired templates. Three 40×24 m cores match all source wall footprints; two side ascents replace the invented center exit. Preserve the documented A–F screen-wrap limitation: shared physical return galleries differ from exact original pairing. See [Lower-Region-Accuracy-Audit.md](reviews/Lower-Region-Accuracy-Audit.md). Do not treat core bitmap agreement as complete topology equivalence.
+
+**Lower-region completeness:** Added the missing purple/orange rooms and broad green/blue passages around the existing blue magnet room. A combined lower-region map now shows these surface spaces together with the full underground maze and stair links, excluding castle interiors. The western road dead end is trimmed and M works with focused map dropdowns. These corrections remain within the Milestone 3 review.
+
+**Travel and map readability follow-up:** The eastern labyrinth/stair complex moved 50 m west to shorten empty travel while preserving internal geometry. Maps now fill the window, offer zoom/pan, and default to a blue-maze surface view without black interiors. Save migration, full walking connectivity and fixed trail traversal remain covered by tests.
+
+**Lower-region topology correction:** The gold exterior labyrinth is now the required white-castle approach. Removed the western surface bypass, made white-castle breadcrumbs a fixed complete trail, and added castle close-up map views. See the updated review log and regenerated geometry validation; placement must reject candidates left on the removed corridor.
+
+**10 September navigation review:** The white entrance now has staggered dividers and an optional half-wall shortcut. The road-wall gap above W18 is sealed. B toggles lantern-lit floor breadcrumbs with selectable destinations; the compass keeps north at the top. The lower-maze exit route is verified with continuous physical movement. See [the review log](reviews/Milestone-3.md) for checks and controls.
+
 Generate the remaining floor and wall geometry from map 1.1. Preserve the white four-section loop, black six-connection structure, blue spine and side wings, outside dark labyrinth, surface causeway and secret chamber. Implement the black crossing as a real lower tunnel, with stairwells and a solid separation from the surface route.
 
 Create floors, ceilings, full-height castle shells, door apertures and stair flights explicitly. Do not treat the plan’s stairs as teleports or assume that ceilingless overview geometry is the finished architecture. Start with 3.6m exterior barriers, 4.2m indoor clearance, 1.8m ladder walls, 0.45m hop ledges and castle exterior silhouettes at least 6.5m high, following the map notes.
@@ -130,6 +142,8 @@ Use the earlier simple sword design: a raised guard and short thrust, with one c
 **Complete when:** warning and attack timing are readable, dodging works, walls block attacks, the dragon can navigate its intended space, and capture never traps the player behind a locked yellow gate. A player can still recover a dropped quest object.
 
 ### Milestone 6: Add the bat, magnet and complete persistence
+
+**10 September review adjustment:** Magnet attraction was brought forward at Jim's request during Milestone 3 review. It draws loose objects ahead, visibly lifts them over half walls when clearance permits, and blocks full walls/gates/seals. Safe interrupted-pull persistence is implemented. A play-screen compass and G / Give item testing tool were also added. Milestone 6 still needs integration with bat ownership and the remaining full-game persistence work. See [the feedback log](reviews/Milestone-3.md).
 
 Add the thief bat with visible cargo, readable approach and theft cooldown. Choose a safe destination before completing a theft and recheck it when necessary. Bat drops must be on clear floor reachable through currently open gates without requiring a ladder crossing. Never steal the Magic Dot, a deployed ladder or an item during committed climbing.
 
@@ -204,6 +218,11 @@ Keep Classic, the modern simulation and presentation clearly separated. Version 
 
 ## 8. First implementation assignment
 
-Begin with Milestones 0 and 1: inspect the current repository, establish the modern/Classic split, import the yellow approach and a representative blue-maze section, and make them walkable with a roofed gatehouse, collision and a simple lantern. Include the overhead comparison view and browser start/pause behavior.
+Milestones 0–1 have been implemented and Milestone 1 approved. Milestone 2 is now the review checkpoint: one-item handling, deliberate gate and chalice interactions, and the reversible two-sided ladder circuit with save/load.
 
-Deliver a runnable build, clear launch instructions and a short recording of the walk. Report the exact changes and any geometry adjustments. The next assignment is the complete two-sided ladder circuit. Do not wait for finished Blender art before producing this first playable result.
+Review Milestone 2 before expanding the kingdom in Milestone 3. Keep the current collision scale unless review identifies a concrete comfort or clearance problem. Remove or relocate the temporary indoor test divider when the full authored interiors are assembled. Production Blender art still waits for the later asset milestone.
+
+
+### September 10 lower-region correction
+
+All lower rooms, passages and white castle are now underground at −5.2 m. Removed ST-D2/ST-D3; only ST-D1 connects this region to the road. The five colored spaces use 40 × 24 m source proportions, including equally sized purple room and blue passage. Rooms have 3.2 m ceilings; white castle has 6.5 m ceilings. Floors and ceilings are checked for every walkable lower-room cell. Updated maps, saved-position migration and fixed breadcrumb destinations. Validation: 52 automated tests, six inspected room views, production browser navigation and production build. See [accuracy audit](reviews/Lower-Region-Accuracy-Audit.md) in documentation/reviews for the remaining screen-wrap adaptation.

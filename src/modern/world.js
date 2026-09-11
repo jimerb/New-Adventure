@@ -1,5 +1,6 @@
 // Single source: map 1.1. Renderer and physics consume these same boxes.
 // Coordinates: map x -> X, map y -> Z; metres throughout.
+import { compactLayout, layoutPosition } from './layout.js';
 export const SLICE = { x: 15, z: 145, w: 243, d: 130 };
 export const ENTRIES = {
   approach: { title: 'Yellow approach', x: 230.5, y: 0.03, z: 247, yaw: 0 },
@@ -9,7 +10,10 @@ export const ENTRIES = {
   stair: { title: 'Stair test · YG', x: 224, y: 0.03, z: 225, yaw: 0 },
   ledge: { title: 'Hop ledge · H-01', x: 237, y: 0.03, z: 270.5, yaw: -Math.PI / 2 },
   dark: { title: 'Lantern test · Y12', x: 215.5, y: 0.03, z: 205, yaw: 0 },
+  ladder: { title: 'Outdoor ladder circuit · L-02', x: 79, y: 0.03, z: 197.5, yaw: -Math.PI/2 },
+  indoor: { title: 'Indoor ladder clearance · test divider', x: 233, y: 0.03, z: 218.5, yaw: -Math.PI/2 },
 };
+for(const [id,p] of Object.entries(ENTRIES))ENTRIES[id]=layoutPosition(p);
 const cellKey = (x, z) => `${x},${z}`;
 function clip(r) {
   const x = Math.max(r.x, SLICE.x), z = Math.max(r.y, SLICE.z);
@@ -17,7 +21,7 @@ function clip(r) {
   const d = Math.min(r.y + r.h, SLICE.z + SLICE.d) - z;
   return w > 0 && d > 0 ? { x, z, w, d } : null;
 }
-export function buildWorld(map) {
+export function buildReviewSlice(map) {
   const boxes = [], floors = [], floorCells = new Set(), solidCells = new Set();
   const add = (id, r, y, height, material, extra = {}) => {
     const b = { id, ...r, y, height, material, ...extra }; boxes.push(b); return b;
@@ -47,8 +51,7 @@ export function buildWorld(map) {
     }
     const xs = cs.map(c => c[1]), zs = cs.map(c => c[2]);
     const r = { x: Math.min(...xs), z: Math.min(...zs), w: Math.max(...xs)-Math.min(...xs)+1, d: Math.max(...zs)-Math.min(...zs)+1 };
-    // The gate is held open in this movement fixture. Key logic belongs to M2.
-    if (o.id === 'G-Y') add(o.id, r, 4.35, 2.1, 'iron', { kind: 'G', title: 'Yellow gate · raised for movement review' });
+    if (o.id === 'G-Y') add(o.id, r, 0, 4.2, 'iron', { kind: 'G', dynamic: true, title: 'Yellow gate', requires: 'yellow-key' });
     else add(o.id, r, 0, o.height_m, o.kind === 'H' ? 'ledge' : 'ladderWall', { kind: o.kind, title: o.title });
   }
   // Seal omitted-region exits and exposed floor edges. No invisible boundaries.
@@ -72,6 +75,8 @@ export function buildWorld(map) {
   add('light-bay-east',{x:218.5,z:194,w:0.5,d:13},0,4.2,'yellow',{reviewOnly:true});
   add('light-bay-south',{x:212,z:207,w:7,d:0.5},0,4.2,'yellow',{reviewOnly:true});
   // North entrance into this bay is open at z193; entry point is for quick light comparisons.
-  add('home-pedestal',{x:230,z:196,w:1,d:1},0,0.85,'pedestal',{title:'Return pedestal · chalice interaction follows in Milestone 2'});
-  return { version: 'map-1.1-movement-1', boxes, floors, rooms, floorCells, bounds: SLICE };
+  add('home-pedestal',{x:230,z:196,w:1,d:1},0,0.85,'pedestal',{title:'Return pedestal'});
+  add('L-review-indoor',{x:235,z:217,w:1,d:3},0,1.8,'ladderWall',{kind:'L',reviewOnly:true,title:'Indoor test divider'});
+  return compactLayout({ version: 'map-1.1-interactions-2-short-road', boxes, floors, rooms, floorCells, bounds: SLICE });
 }
+export { buildWorld } from './kingdom.js';

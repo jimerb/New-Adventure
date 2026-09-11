@@ -1,0 +1,173 @@
+{
+  "romSha256": "b0326b45e5cab066b2d03f1e683708d82de3ffe60b2e968bf88c5494237f0a96",
+  "baseline": "Games 2/3; direct ROM tables, not repaired map 1.1",
+  "rowHeightsMetres": [
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    2
+  ],
+  "rooms": [
+    {
+      "room": "0A",
+      "romBitmapVerified": true,
+      "romExitTableVerified": true,
+      "exits": {
+        "up": "03",
+        "right": "09",
+        "down": "09",
+        "left": "09"
+      },
+      "oldSize": [
+        40,
+        21
+      ],
+      "newSize": [
+        40,
+        24
+      ],
+      "oldAddedWallCells": 26,
+      "oldRemovedWallCells": 13,
+      "checkedCells": 960,
+      "footprintMismatches": [],
+      "heightAdaptationCells": 0
+    },
+    {
+      "room": "09",
+      "romBitmapVerified": true,
+      "romExitTableVerified": true,
+      "exits": {
+        "up": "0A",
+        "right": "0A",
+        "down": "0B",
+        "left": "0A"
+      },
+      "oldSize": [
+        40,
+        21
+      ],
+      "newSize": [
+        40,
+        24
+      ],
+      "oldAddedWallCells": 37,
+      "oldRemovedWallCells": 34,
+      "checkedCells": 960,
+      "footprintMismatches": [],
+      "heightAdaptationCells": 0
+    },
+    {
+      "room": "0B",
+      "romBitmapVerified": true,
+      "romExitTableVerified": true,
+      "exits": {
+        "up": "09",
+        "right": "0C",
+        "down": "1C",
+        "left": "0D"
+      },
+      "oldSize": [
+        40,
+        21
+      ],
+      "newSize": [
+        40,
+        24
+      ],
+      "oldAddedWallCells": 44,
+      "oldRemovedWallCells": 34,
+      "checkedCells": 960,
+      "footprintMismatches": [],
+      "heightAdaptationCells": 16
+    }
+  ],
+  "originalSideReturns": [
+    {
+      "label": "A",
+      "from": [
+        "0A",
+        "W",
+        1
+      ],
+      "to": [
+        "09",
+        "E",
+        1
+      ]
+    },
+    {
+      "label": "B",
+      "from": [
+        "0A",
+        "W",
+        3
+      ],
+      "to": [
+        "09",
+        "E",
+        3
+      ]
+    },
+    {
+      "label": "C",
+      "from": [
+        "0A",
+        "W",
+        5
+      ],
+      "to": [
+        "09",
+        "E",
+        5
+      ]
+    },
+    {
+      "label": "D",
+      "from": [
+        "0A",
+        "E",
+        1
+      ],
+      "to": [
+        "09",
+        "W",
+        1
+      ]
+    },
+    {
+      "label": "E",
+      "from": [
+        "0A",
+        "E",
+        3
+      ],
+      "to": [
+        "09",
+        "W",
+        3
+      ]
+    },
+    {
+      "label": "F",
+      "from": [
+        "0A",
+        "E",
+        5
+      ],
+      "to": [
+        "09",
+        "W",
+        5
+      ]
+    }
+  ],
+  "adaptations": [
+    "Six opposite-edge screen returns become two shared physical exterior galleries. All twelve openings remain; original A-F pairing is documented but is not a one-to-one physical link. Extra junction choices remain.",
+    "0B left/right exits connect directly to underground passages 0D/0C at the same elevation. Its fully solid bottom is restored; the non-original center exit is removed.",
+    "A 4 by 4 metre section of the original 0B center divider is 1.8 m high for the folding ladder, substituting for the original bridge without changing its footprint.",
+    "Enclosed lower rooms do not retain unreachable exit-table entries through solid walls, screen wraps, or variant-specific links to distant rooms."
+  ]
+}

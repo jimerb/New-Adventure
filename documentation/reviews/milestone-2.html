@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adventure · Milestone 2 review</title><style>
+:root{color-scheme:dark}body{margin:48px auto;padding:0 24px;max-width:1040px;background:#142228;color:#e9e1d0;font:16px/1.7 Segoe UI,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:48px;line-height:1.1}h2{font-size:30px}p,li{color:#c4cfcd}a{color:#f0d193}img{width:100%;border-radius:6px}figure{margin:30px 0}figcaption{font-size:13px;color:#a8bab7}.tag{font-size:12px;letter-spacing:3px;color:#d9ba7e}.play{display:inline-block;padding:12px 24px;background:#e3c484;color:#18272c;text-decoration:none;border-radius:4px;font-weight:600}kbd{padding:2px 6px;background:#293b40;border:1px solid #526363;border-radius:3px}footer{margin:40px 0;border-top:1px solid #526363;padding-top:20px}
+</style></head><body>
+<p class="tag">MILESTONE 2 · INTERACTION REVIEW</p><h1>Carry, climb<br>and bring it home.</h1>
+<p>Milestone 1 is approved. The next playable checkpoint adds one-item carrying, the two-sided ladder, a working yellow gate and the chalice's return. Review these interactions before we build the rest of the kingdom.</p>
+<p><a class="play" href="../../index.html">Play Milestone 2 →</a></p>
+<h2>Try the circuit</h2><ol>
+<li>Choose <strong>New Adventure</strong>. Press <kbd>E</kbd> to pick up the ladder in view. Turn right toward the low orange wall; aim for the green preview and press <kbd>E</kbd> to deploy.</li>
+<li>Walk toward the deployed ladder with <kbd>W</kbd> to automatically climb, cross and descend. Stop midway and hold <kbd>S</kbd> to reverse. You can look independently.</li>
+<li>Carry the yellow key back over the ladder. Leave the ladder deployed while carrying other objects. <kbd>Q</kbd> puts an item on clear floor.</li>
+<li>Walk south out of the blue maze, then east along the road and north to yellow castle. Use the matching key with <kbd>E</kbd>. Return for the chalice and place it on the hall's pedestal.</li>
+<li>Return for the ladder. With an empty hand, <kbd>R</kbd> recovers it from either foot. Test pausing and reloading during a climb.</li>
+</ol>
+<figure><img src="milestone-2-ladder.png" alt="A deployed ladder on the approved low wall, with climb and recovery prompts"><figcaption>The same continuous collision controller moves up, over and down. Models are placeholders; folding and deployment currently snap between poses.</figcaption></figure>
+<h2>A shorter indoor check</h2><p>Recover the ladder, then use <kbd>M</kbd> → <strong>Indoor ladder clearance · test divider</strong>. Carrying and item ownership survive entry jumps. Test the crossing under the gatehouse roof. These named entries are review shortcuts; the complete route also passes a test using ordinary walking throughout.</p>
+<h2>What matters at this checkpoint</h2><p>Does aiming feel clear? Is one-item carrying understandable? Is the climb speed comfortable, and does reversing work as expected? Can you recover the ladder naturally from either side? Is the walk to the castle worth shortening?</p>
+<figure><img src="milestone-2-return.png" alt="The golden chalice deliberately placed on the yellow castle return pedestal"><figcaption>The matching key stays seated, the gate stays open, and the chalice must be deliberately placed. Continue exploration afterward.</figcaption></figure>
+<p>20 automated tests pass. Browser interaction checks and the production build also pass. Randomization, the rest of the kingdom, creatures and finished Blender assets come in later milestones.</p>
+<footer><a href="Milestone-2.md">Implementation notes</a> · <a href="../ImplementationPlan.md">Primary plan</a> · <a href="milestone-1.html">Approved Milestone 1 recording</a></footer>
+</body></html>
