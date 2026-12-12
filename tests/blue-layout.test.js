@@ -31,7 +31,7 @@ test('L06 south edge has no phantom exit and main bridge occupies the reference 
   assert.equal(s.game.wall('L-BLUE-ROUTE'),undefined);
   assert.equal(s.geometry.rooms.find(r=>r.id==='BG').y+s.geometry.rooms.find(r=>r.id==='BG').h,150);
   assert.equal(s.geometry.blueTrail.start[2],243);
-  for(let x=60;x<304;x++)if(!s.geometry.floorCells.has(`${x},242`))assert.ok(!s.canOccupy({x:x+.5,y:.03,z:243.5}),`Obsolete road mouth at ${x}`);
+  for(let x=119;x<226;x++)if(!s.geometry.floorCells.has(`${x},242`))assert.ok(!s.canOccupy({x:x+.5,y:.03,z:243.5}),`Obsolete road mouth at ${x}`);
 }));
 
 test('blue rooms directly adjoin and discarded side routes are closed',withSim(s=>{
@@ -40,7 +40,7 @@ test('blue rooms directly adjoin and discarded side routes are closed',withSim(s
   assert.equal(room('L07').y+room('L07').h,room('L06').y);
   assert.equal(room('L07').x+room('L07').w,room('L08').x);
   assert.equal(room('L05').x+room('L05').w,room('L06').x);
-  for(const [x,z] of [[40,190],[40,240],[90,240],[175,240]])assert.ok(!s.geometry.floorCells.has(`${x},${z}`),`Removed corridor ${x},${z}`);
+  for(const [x,z] of [[40,190],[40,240],[90,240],[150,240],[180,240]])assert.ok(!s.geometry.floorCells.has(`${x},${z}`),`Removed corridor ${x},${z}`);
   for(const [x,z] of [[90,184],[90,208],[109,197],[69,213]])assert.ok(s.canRestore({x:x+.5,y:.03,z:z+.5,yaw:0,pitch:0}),`Joined doorway ${x},${z}`);
 }));
 
@@ -51,7 +51,8 @@ test('blue walking trail stays fixed and can be followed using physical movement
     for(let i=0;i<150&&Math.hypot(s.position.x-p.x,s.position.z-p.z)>.06;i++){s.yaw=Math.atan2(s.position.x-p.x,s.position.z-p.z);s.step({forward:true});}
     assert.ok(Math.hypot(s.position.x-p.x,s.position.z-p.z)<.1,`Trail blocked at ${JSON.stringify(p)}`);
   }
-  assert.ok(Math.abs(s.position.z-160.5)<.1);
+  const gate=s.geometry.boxes.find(b=>b.id==='G-B');
+  assert.ok(Math.abs(s.position.z-(gate.z+gate.d+1.5))<.1);
 }));
 
 test('blue ladder trail uses a recoverable crossing and shortens the walk',withSim(s=>{

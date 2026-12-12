@@ -1,3797 +1,3940 @@
 {
   "version": "kingdom-blockout-3",
-  "source": "map 1.1 plus src/modern/kingdom.js",
-  "walkableCells": 17455,
-  "reachableCells": 17455,
+  "layout": "gallery-12",
+  "generator": "wayfarer-1",
+  "source": "map 1.1 plus src/modern/kingdom.js and the runtime placement pool",
+  "walkableCells": 16333,
+  "reachableCells": 16333,
   "lockedComponents": 9,
   "stairs": 3,
   "rooms": 29,
+  "eligibleSockets": 221,
   "clearance": {
     "playerWidth": 0.6,
     "playerHeight": 1.75,
-    "dragonProxyWidth": 1.4,
-    "dragonProxyHeight": 2.4,
-    "dragonClearCells": 10246,
-    "playerOnlyCells": 7209,
-    "note": "Conservative stationary body-clearance proxy. Narrow retained lanes are player refuges. Creature turning, pursuit and animation remain Milestone 5."
+    "dragonProxyWidth": 2.24,
+    "dragonProxyHeight": 2.65,
+    "dragonClearCells": 9559,
+    "playerOnlyCells": 6774,
+    "note": "Stationary body clearance. Dragon patrols occupy only a subset of the wider lanes."
   },
-  "travelFromL02": {
+  "travelNote": "Shortest grid walks from Yellow forecourt without ladders or encounters. Times use steady walk and base run speeds. Straight sprint can be faster.",
+  "travelFromStart": {
     "Yellow gate": {
-      "metres": 229,
-      "walkSeconds": 65,
-      "runSeconds": 42
+      "metres": 18,
+      "walkSeconds": 5,
+      "runSeconds": 3
     },
     "Black gate": {
-      "metres": 69,
-      "walkSeconds": 20,
-      "runSeconds": 13
+      "metres": 222,
+      "walkSeconds": 63,
+      "runSeconds": 40
     },
     "White gate": {
-      "metres": 458,
-      "walkSeconds": 131,
-      "runSeconds": 83
+      "metres": 212,
+      "walkSeconds": 61,
+      "runSeconds": 39
     },
-    "North catacomb entrance": {
-      "metres": 295,
-      "walkSeconds": 84,
-      "runSeconds": 54
+    "Lower stair entrance": {
+      "metres": 49,
+      "walkSeconds": 14,
+      "runSeconds": 9
     },
-    "Magnet vault": {
-      "metres": 472,
-      "walkSeconds": 135,
-      "runSeconds": 86
+    "Blue maze entrance": {
+      "metres": 80,
+      "walkSeconds": 23,
+      "runSeconds": 15
+    },
+    "Blue room": {
+      "metres": 226,
+      "walkSeconds": 65,
+      "runSeconds": 41
+    },
+    "Eastern seal": {
+      "metres": 58,
+      "walkSeconds": 17,
+      "runSeconds": 11
+    }
+  },
+  "timingNote": "Independent straight sprints from rest in Adventure seed 1 with active dragons. Each leg must reach its junction within eight seconds.",
+  "measuredRuns": {
+    "Yellow gate": {
+      "from": [
+        171.5,
+        247.5
+      ],
+      "to": [
+        171.5,
+        229.5
+      ],
+      "metres": 18,
+      "seconds": 2.68
+    },
+    "West junction": {
+      "from": [
+        171.5,
+        245.3
+      ],
+      "to": [
+        130.5,
+        245.3
+      ],
+      "metres": 41,
+      "seconds": 7.37
+    },
+    "East junction": {
+      "from": [
+        171.5,
+        245.3
+      ],
+      "to": [
+        208.5,
+        245.3
+      ],
+      "metres": 37,
+      "seconds": 4.98
+    },
+    "West junction to Blue maze": {
+      "from": [
+        130.5,
+        244
+      ],
+      "to": [
+        130.5,
+        209
+      ],
+      "metres": 35,
+      "seconds": 4.73
+    },
+    "L04 to Black gate": {
+      "from": [
+        90.5,
+        160.5
+      ],
+      "to": [
+        90.5,
+        147.5
+      ],
+      "metres": 13,
+      "seconds": 2.07
+    },
+    "East junction to stairs": {
+      "from": [
+        208.5,
+        247.5
+      ],
+      "to": [
+        208.5,
+        259.5
+      ],
+      "metres": 12,
+      "seconds": 2.03
+    },
+    "East junction to seal": {
+      "from": [
+        208.5,
+        247.5
+      ],
+      "to": [
+        225.5,
+        247.5
+      ],
+      "metres": 17,
+      "seconds": 2.55
     }
   },
   "sockets": [
     {
       "id": "P-001",
-      "level": 1,
-      "x": 66.5,
-      "y": -5.2,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-002",
-      "level": 0,
-      "x": 285.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-003",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 175.5,
+      "x": 113.5,
       "y": -5.2,
       "z": 272.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-004",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 171.5,
+      "x": 109.5,
       "y": -5.2,
       "z": 309.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-005",
+      "room": "WG",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 217.5,
+      "x": 155.5,
       "y": -5.2,
       "z": 331.5,
-      "room": "WG",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-006",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 88.5,
       "y": 0,
-      "z": 216.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 217.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-007",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 325.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-008",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 106.5,
       "y": 0,
-      "z": 165.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 166.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-009",
-      "level": 0,
-      "x": 225.5,
-      "y": 0,
-      "z": 421.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 170.5,
+      "y": -5.2,
+      "z": 383.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-010",
-      "level": 0,
-      "x": 273.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-011",
-      "level": 1,
-      "x": 40.5,
-      "y": -5.2,
-      "z": 70.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-012",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 36.5,
       "y": 0,
       "z": 92.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-013",
-      "level": 0,
-      "x": 152.5,
-      "y": 0,
-      "z": 393.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-014",
-      "level": 0,
-      "x": 180.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-015",
-      "level": 0,
-      "x": 231.5,
-      "y": 0,
-      "z": 414.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 178.5,
+      "y": -5.2,
+      "z": 375.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-016",
-      "level": 0,
-      "x": 297.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-017",
+      "room": "WG",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 225.5,
+      "x": 163.5,
       "y": -5.2,
       "z": 334.5,
-      "room": "WG",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-018",
-      "level": 0,
-      "x": 268.5,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-019",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 80.5,
       "y": 0,
       "z": 126.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-020",
-      "level": 1,
-      "x": 271.5,
-      "y": -5.2,
-      "z": 322.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 209.5,
+      "y": -5.2,
+      "z": 313.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-021",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 22.5,
       "y": 0,
       "z": 51.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-022",
-      "level": 0,
-      "x": 250.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-023",
-      "level": 0,
-      "x": 187.5,
-      "y": 0,
-      "z": 393.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-024",
-      "level": 0,
-      "x": 217.5,
-      "y": 0,
-      "z": 420.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 159.5,
+      "y": -5.2,
+      "z": 382.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-025",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 217.5,
+      "x": 183.5,
       "y": 0,
       "z": 204.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-026",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 164.5,
+      "x": 102.5,
       "y": -5.2,
       "z": 304.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-027",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 96.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-028",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 102.5,
       "y": 0,
       "z": 121.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-029",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-030",
-      "level": 0,
-      "x": 168.5,
-      "y": 0,
-      "z": 393.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-031",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 182.5,
+      "x": 120.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-032",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 79.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-033",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 204.5,
+      "x": 170.5,
       "y": 0,
       "z": 207.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-034",
-      "level": 0,
-      "x": 236.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-035",
-      "level": 1,
-      "x": 265.5,
-      "y": -5.2,
-      "z": 358.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 203.5,
+      "y": -5.2,
+      "z": 338.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-036",
-      "level": 0,
-      "x": 139.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-037",
-      "level": 1,
-      "x": 284.5,
-      "y": -5.2,
-      "z": 320.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 222.5,
+      "y": -5.2,
+      "z": 310.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-038",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 371.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-039",
-      "level": 0,
-      "x": 89.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-040",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 100.5,
       "y": 0,
       "z": 132.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-041",
-      "level": 0,
-      "x": 209.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-042",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 23.5,
       "y": 0,
       "z": 87.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-043",
-      "level": 0,
-      "x": 81.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-044",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 191.5,
+      "x": 157.5,
       "y": 0,
       "z": 201.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-045",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 91.5,
       "y": 0,
       "z": 123.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-046",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 91.5,
       "y": 0,
       "z": 51.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-047",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 107.5,
       "y": 0,
       "z": 57.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-048",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 393.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-049",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 200.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-050",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 90.5,
       "y": 0,
       "z": 67.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-051",
+      "room": "BG",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 96.5,
       "y": 0,
       "z": 140.5,
-      "room": "BG",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-052",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 101.5,
       "y": 0,
-      "z": 219.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 221.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-053",
-      "level": 0,
-      "x": 210.5,
-      "y": 0,
-      "z": 415.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 150.5,
+      "y": -5.2,
+      "z": 376.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-054",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 88.5,
       "y": 0,
       "z": 131.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-055",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 255.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-056",
-      "level": 0,
-      "x": 69.5,
-      "y": 0,
-      "z": 230.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-057",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 223.5,
+      "x": 161.5,
       "y": -5.2,
       "z": 307.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-058",
-      "level": 0,
-      "x": 231.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-059",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 126.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L08",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-060",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": false,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-061",
-      "level": 1,
-      "x": 287.5,
-      "y": -5.2,
-      "z": 352.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 225.5,
+      "y": -5.2,
+      "z": 331.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-062",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 24.5,
       "y": 0,
       "z": 59.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-063",
-      "level": 0,
-      "x": 165.5,
-      "y": 0,
-      "z": 195.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-064",
-      "level": 1,
-      "x": 254.5,
-      "y": -5.2,
-      "z": 353.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 192.5,
+      "y": -5.2,
+      "z": 332.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-065",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 166.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-066",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 67.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-067",
-      "level": 0,
-      "x": 73.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-068",
-      "level": 0,
-      "x": 52.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-069",
-      "level": 0,
-      "x": 218.5,
-      "y": 0,
-      "z": 413.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 161.5,
+      "y": -5.2,
+      "z": 373.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-070",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 371.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-071",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 306.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-072",
-      "level": 0,
-      "x": 48.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-073",
-      "level": 0,
-      "x": 223.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-074",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 235.5,
+      "x": 173.5,
       "y": -5.2,
       "z": 311.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-075",
-      "level": 0,
-      "x": 126.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-076",
-      "level": 0,
-      "x": 8.5,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-077",
-      "level": 0,
-      "x": 199.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-078",
-      "level": 0,
-      "x": 61.5,
-      "y": 0,
-      "z": 160.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-079",
+      "room": "YG",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 203.5,
+      "x": 169.5,
       "y": 0,
       "z": 222.5,
-      "room": "YG",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-080",
-      "level": 1,
-      "x": 260.5,
-      "y": -5.2,
-      "z": 363.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 198.5,
+      "y": -5.2,
+      "z": 343.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-081",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-082",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-083",
-      "level": 1,
-      "x": 273.5,
-      "y": -5.2,
-      "z": 287.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 211.5,
+      "y": -5.2,
+      "z": 289.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-084",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 76.5,
       "y": 0,
       "z": 92.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-085",
-      "level": 0,
-      "x": 121.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-086",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 72.5,
       "y": 0,
-      "z": 189.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 190.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-087",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 40.5,
       "y": 0,
       "z": 83.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-088",
-      "level": 0,
-      "x": 285.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-089",
-      "level": 0,
-      "x": 165.5,
-      "y": 0,
-      "z": 311.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-090",
-      "level": 0,
-      "x": 156.5,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-091",
-      "level": 0,
-      "x": 47.5,
-      "y": 0,
-      "z": 160.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-092",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 48.5,
       "y": 0,
       "z": 86.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-093",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-094",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 189.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 190.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-095",
-      "level": 0,
-      "x": 64.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-096",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 241.5,
+      "x": 179.5,
       "y": -5.2,
       "z": 271.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-097",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 224.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 226.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-098",
-      "level": 0,
-      "x": 73.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-099",
+      "room": "BG",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 82.5,
       "y": 0,
       "z": 142.5,
-      "room": "BG",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-100",
-      "level": 0,
-      "x": 214.5,
-      "y": 0,
-      "z": 393.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-101",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 316.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-102",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 50.5,
       "y": 0,
       "z": 93.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-103",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 89.5,
       "y": 0,
       "z": 99.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-104",
-      "level": 0,
-      "x": 161.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-105",
-      "level": 0,
-      "x": 172.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-106",
-      "level": 0,
-      "x": 191.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-107",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 81.5,
       "y": 0,
       "z": 86.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-108",
-      "level": 0,
-      "x": 23.5,
-      "y": 0,
-      "z": 247.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-109",
-      "level": 1,
-      "x": 58.5,
-      "y": -5.2,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-110",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-111",
-      "level": 0,
-      "x": 25.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-112",
-      "level": 0,
-      "x": 183.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-113",
-      "level": 0,
-      "x": 96.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-114",
-      "level": 1,
-      "x": 298.5,
-      "y": -5.2,
-      "z": 287.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-115",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 53.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-116",
-      "level": 0,
-      "x": 195.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-117",
-      "level": 0,
-      "x": 129.5,
-      "y": 0,
-      "z": 379.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-118",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 96.5,
       "y": 0,
       "z": 59.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-119",
-      "level": 0,
-      "x": 10.5,
-      "y": 0,
-      "z": 50.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-120",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 60.5,
       "y": 0,
-      "z": 219.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 221.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-121",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 188.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 189.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-122",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 77.5,
       "y": 0,
-      "z": 219.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 221.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-123",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 293.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-124",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 237.5,
+      "x": 175.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-125",
-      "level": 0,
-      "x": 251.5,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-126",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 218.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-127",
-      "level": 0,
-      "x": 75.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-128",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 344.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-129",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-130",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 173.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 175.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-131",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 241.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-132",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 112.5,
       "y": 0,
-      "z": 189.5,
-      "room": "L08",
-      "valid": true,
-      "component": 3
+      "z": 190.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-133",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 354.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-134",
-      "level": 1,
-      "x": 272.5,
-      "y": -5.2,
-      "z": 348.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-135",
+      "source": "map",
+      "valid": true,
       "level": 1,
       "x": 210.5,
       "y": -5.2,
-      "z": 300.5,
+      "z": 326.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "P-135",
       "room": "W1A",
+      "source": "map",
       "valid": true,
-      "component": 6
+      "level": 1,
+      "x": 148.5,
+      "y": -5.2,
+      "z": 300.5,
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-136",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-137",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-138",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 340.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-139",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": false,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-140",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 227.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-141",
-      "level": 0,
-      "x": 143.5,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-142",
-      "level": 1,
-      "x": 277.5,
-      "y": -5.2,
-      "z": 281.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 215.5,
+      "y": -5.2,
+      "z": 282.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-143",
-      "level": 1,
-      "x": 268.5,
-      "y": -5.2,
-      "z": 281.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 206.5,
+      "y": -5.2,
+      "z": 282.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-144",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 219.5,
+      "x": 157.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-145",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 308.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-146",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 221.5,
+      "x": 187.5,
       "y": 0,
       "z": 195.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-147",
-      "level": 0,
-      "x": 31.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-148",
-      "level": 0,
-      "x": 192.5,
-      "y": 0,
-      "z": 322.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-149",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 44.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-150",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 196.5,
+      "x": 162.5,
       "y": 0,
       "z": 206.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-151",
-      "level": 0,
-      "x": 190.5,
-      "y": 0,
-      "z": 287.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-152",
-      "level": 0,
-      "x": 258.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-153",
-      "level": 0,
-      "x": 266.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-154",
+      "room": "YG",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 199.5,
+      "x": 165.5,
       "y": 0,
       "z": 215.5,
-      "room": "YG",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-155",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 31.5,
       "y": 0,
       "z": 86.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-156",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-157",
-      "level": 0,
-      "x": 73.5,
-      "y": 0,
-      "z": 171.5,
       "room": "L04",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-158",
-      "level": 1,
-      "x": 263.5,
-      "y": -5.2,
-      "z": 292.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 201.5,
+      "y": -5.2,
+      "z": 294.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-159",
-      "level": 1,
-      "x": 211.5,
-      "y": -5.2,
-      "z": 271.5,
       "room": "W18",
+      "source": "map",
       "valid": true,
-      "component": 6
-    },
-    {
-      "id": "P-160",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 247.5,
-      "room": "passage",
-      "valid": false,
-      "component": 3
-    },
-    {
-      "id": "P-161",
-      "level": 0,
-      "x": 42.5,
-      "y": 0,
-      "z": 242.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-162",
-      "level": 0,
-      "x": 222.5,
-      "y": 0,
-      "z": 393.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-163",
       "level": 1,
       "x": 149.5,
       "y": -5.2,
-      "z": 270.5,
+      "z": 271.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "P-160",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-161",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-162",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-163",
       "room": "WK",
+      "source": "map",
       "valid": true,
-      "component": 7
+      "level": 1,
+      "x": 87.5,
+      "y": -5.2,
+      "z": 270.5,
+      "component": 7,
+      "lock": "L-WK"
     },
     {
       "id": "P-164",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-165",
-      "level": 1,
-      "x": 254.5,
-      "y": -5.2,
-      "z": 281.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
-    },
-    {
-      "id": "P-166",
-      "level": 0,
-      "x": 243.5,
-      "y": 0,
-      "z": 247.5,
-      "room": "passage",
-      "valid": true,
-      "component": 3
-    },
-    {
-      "id": "P-167",
-      "level": 1,
-      "x": 224.5,
-      "y": -5.2,
-      "z": 278.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
-    },
-    {
-      "id": "P-168",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 262.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-169",
-      "level": 0,
-      "x": 10.5,
-      "y": 0,
-      "z": 83.5,
-      "room": "passage",
-      "valid": true,
-      "component": 0
-    },
-    {
-      "id": "P-170",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 283.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-171",
       "level": 1,
       "x": 192.5,
       "y": -5.2,
-      "z": 306.5,
-      "room": "W19",
+      "z": 282.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "P-166",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-167",
+      "room": "W18",
+      "source": "map",
       "valid": true,
-      "component": 6
+      "level": 1,
+      "x": 162.5,
+      "y": -5.2,
+      "z": 278.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "P-168",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-169",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-170",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-171",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 130.5,
+      "y": -5.2,
+      "z": 306.5,
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-172",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 202.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 205.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-173",
-      "level": 0,
-      "x": 106.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-174",
-      "level": 0,
-      "x": 277.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-175",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 106.5,
       "y": 0,
       "z": 98.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-176",
-      "level": 1,
-      "x": 270.5,
-      "y": -5.2,
-      "z": 336.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-177",
-      "level": 0,
-      "x": 48.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-178",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 78.5,
       "y": 0,
       "z": 51.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-179",
-      "level": 0,
-      "x": 61.5,
-      "y": 0,
-      "z": 92.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-180",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 87.5,
       "y": 0,
-      "z": 165.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 166.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-181",
-      "level": 0,
-      "x": 210.5,
-      "y": 0,
-      "z": 422.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 150.5,
+      "y": -5.2,
+      "z": 384.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-182",
-      "level": 1,
-      "x": 279.5,
-      "y": -5.2,
-      "z": 351.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 217.5,
+      "y": -5.2,
+      "z": 330.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-183",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-184",
-      "level": 1,
-      "x": 300.5,
-      "y": -5.2,
-      "z": 310.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-185",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-186",
+      "room": "YG",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 207.5,
+      "x": 173.5,
       "y": 0,
       "z": 215.5,
-      "room": "YG",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-187",
-      "level": 1,
-      "x": 74.5,
-      "y": -5.2,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-188",
-      "level": 1,
-      "x": 274.5,
-      "y": -5.2,
-      "z": 362.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 212.5,
+      "y": -5.2,
+      "z": 342.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-189",
-      "level": 0,
-      "x": 131.5,
-      "y": 0,
-      "z": 270.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-190",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 106.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-191",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 53.5,
       "y": 0,
       "z": 51.5,
-      "room": "B13",
-      "valid": true,
-      "component": 1
+      "component": 1,
+      "lock": "L-05"
     },
     {
       "id": "P-192",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 222.5,
+      "x": 160.5,
       "y": -5.2,
       "z": 299.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-193",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 162.5,
+      "x": 100.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-194",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-195",
-      "level": 0,
-      "x": 97.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-196",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 183.5,
+      "x": 121.5,
       "y": -5.2,
       "z": 300.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-197",
-      "level": 0,
-      "x": 37.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-198",
-      "level": 0,
-      "x": 130.5,
-      "y": 0,
-      "z": 332.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-199",
-      "level": 0,
-      "x": 232.5,
-      "y": 0,
-      "z": 421.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-200",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 211.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-201",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 206.5,
-      "room": "passage",
+      "source": "map",
       "valid": true,
-      "component": 3
-    },
-    {
-      "id": "P-202",
-      "level": 1,
-      "x": 300.5,
-      "y": -5.2,
-      "z": 295.5,
-      "room": "passage",
-      "valid": false,
-      "component": null
-    },
-    {
-      "id": "P-203",
       "level": 1,
       "x": 179.5,
       "y": -5.2,
-      "z": 310.5,
+      "z": 383.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "P-200",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-201",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-202",
+      "room": "passage",
+      "source": "map",
+      "valid": false
+    },
+    {
+      "id": "P-203",
       "room": "W19",
+      "source": "map",
       "valid": true,
-      "component": 6
+      "level": 1,
+      "x": 117.5,
+      "y": -5.2,
+      "z": 310.5,
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-204",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 45.5,
       "y": 0,
       "z": 98.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-205",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 187.5,
+      "x": 125.5,
       "y": -5.2,
       "z": 277.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-206",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 42.5,
       "y": 0,
       "z": 52.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-207",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 231.5,
+      "x": 169.5,
       "y": -5.2,
       "z": 277.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-208",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-209",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 113.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-210",
-      "level": 1,
-      "x": 264.5,
-      "y": -5.2,
-      "z": 322.5,
       "room": "D09",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 202.5,
+      "y": -5.2,
+      "z": 313.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-211",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 217.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-212",
-      "level": 1,
-      "x": 270.5,
-      "y": -5.2,
-      "z": 271.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-213",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 98.5,
       "y": 0,
       "z": 92.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-214",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-215",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 249.5,
       "room": "passage",
-      "valid": false,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-216",
-      "level": 1,
-      "x": 256.5,
-      "y": -5.2,
-      "z": 322.5,
       "room": "D09",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 194.5,
+      "y": -5.2,
+      "z": 313.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-217",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 35.5,
       "y": 0,
       "z": 51.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-218",
-      "level": 0,
-      "x": 129.5,
-      "y": 0,
-      "z": 301.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-219",
-      "level": 0,
-      "x": 89.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-220",
-      "level": 0,
-      "x": 149.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-221",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 210.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-222",
-      "level": 1,
-      "x": 270.5,
-      "y": -5.2,
-      "z": 371.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-223",
+      "room": "WG",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 232.5,
+      "x": 170.5,
       "y": -5.2,
       "z": 329.5,
-      "room": "WG",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-224",
-      "level": 0,
-      "x": 165.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-225",
-      "level": 0,
-      "x": 65.5,
-      "y": 0,
-      "z": 57.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-226",
-      "level": 0,
-      "x": 216.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-227",
-      "level": 0,
-      "x": 240,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": false,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-228",
-      "level": 0,
-      "x": 111.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-229",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 73.5,
       "y": 0,
       "z": 125.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-230",
-      "level": 0,
-      "x": 10.5,
-      "y": 0,
-      "z": 39.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-231",
-      "level": 0,
-      "x": 10.5,
-      "y": 0,
-      "z": 63.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-232",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 83.5,
       "y": 0,
       "z": 63.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-233",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 57.5,
       "y": 0,
       "z": 98.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-234",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 177.5,
-      "room": "L04",
-      "valid": false,
-      "component": null
+      "z": 179.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-235",
-      "level": 0,
-      "x": 16.5,
-      "y": 0,
-      "z": 246.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-236",
-      "level": 1,
-      "x": 270.5,
-      "y": -5.2,
-      "z": 308.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-237",
-      "level": 1,
-      "x": 300.5,
-      "y": -5.2,
-      "z": 321.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-238",
-      "level": 0,
-      "x": 114.5,
-      "y": 0,
-      "z": 245.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-239",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 35.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-240",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 29.5,
       "y": 0,
       "z": 99.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-241",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 378.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-242",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 173.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-243",
-      "level": 0,
-      "x": 205.5,
-      "y": 0,
-      "z": 235.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-244",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 30.5,
       "y": 0,
       "z": 64.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-245",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 241.5,
+      "x": 179.5,
       "y": -5.2,
       "z": 306.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-246",
-      "level": 0,
-      "x": 10.5,
-      "y": 0,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-247",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 235.5,
+      "x": 173.5,
       "y": -5.2,
       "z": 300.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 8
+      "component": 8,
+      "lock": "L-04"
     },
     {
       "id": "P-248",
-      "level": 0,
-      "x": 220.5,
-      "y": 0,
-      "z": 405.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-249",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 69.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-250",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 81.5,
       "y": 0,
       "z": 98.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-251",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 229.5,
+      "x": 167.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-252",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 133.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L08",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-253",
-      "level": 1,
-      "x": 272.5,
-      "y": -5.2,
-      "z": 329.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 210.5,
+      "y": -5.2,
+      "z": 321.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-254",
-      "level": 0,
-      "x": 118.5,
-      "y": 0,
-      "z": 195.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-255",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 193.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-256",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 161.5,
+      "x": 99.5,
       "y": -5.2,
       "z": 277.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-257",
-      "level": 0,
-      "x": 243.5,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-258",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-259",
-      "level": 0,
-      "x": 66.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-260",
-      "level": 0,
-      "x": 110.5,
-      "y": 0,
-      "z": 195.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-261",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 32.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L05",
-      "valid": false,
-      "component": null
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-262",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 117.5,
       "y": 0,
-      "z": 201.5,
-      "room": "L08",
-      "valid": false,
-      "component": null
+      "z": 203.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-263",
-      "level": 0,
-      "x": 61.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-264",
+      "room": "BG",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 89.5,
       "y": 0,
       "z": 142.5,
-      "room": "BG",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-265",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 180.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-266",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 177.5,
+      "x": 115.5,
       "y": -5.2,
       "z": 280.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-267",
-      "level": 0,
-      "x": 292.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-268",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 164.5,
+      "x": 102.5,
       "y": -5.2,
       "z": 312.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-269",
-      "level": 0,
-      "x": 205.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-270",
-      "level": 1,
-      "x": 270.5,
-      "y": -5.2,
-      "z": 299.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-271",
-      "level": 1,
-      "x": 47.5,
-      "y": -5.2,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-272",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 39.5,
       "y": 0,
-      "z": 219.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 221.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-273",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 79.5,
       "y": 0,
       "z": 133.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-274",
-      "level": 1,
-      "x": 254.5,
-      "y": -5.2,
-      "z": 293.5,
       "room": "D0A",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 192.5,
+      "y": -5.2,
+      "z": 295.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-275",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 192.5,
+      "x": 158.5,
       "y": 0,
       "z": 194.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-276",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 55.5,
       "y": 0,
       "z": 63.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-277",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 214.5,
+      "x": 152.5,
       "y": -5.2,
       "z": 312.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-278",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 151,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-279",
-      "level": 1,
-      "x": 81.5,
-      "y": -5.2,
-      "z": 75.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-280",
-      "level": 0,
-      "x": 104.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-281",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 151,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-282",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L06",
-      "valid": false,
-      "component": null
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-283",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 215.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-284",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 43.5,
       "y": 0,
       "z": 91.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-285",
-      "level": 0,
-      "x": 204.5,
-      "y": 0,
-      "z": 392.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-286",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 235.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-287",
-      "level": 1,
-      "x": 286.5,
-      "y": -5.2,
-      "z": 281.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 224.5,
+      "y": -5.2,
+      "z": 282.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-288",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 193.5,
+      "x": 131.5,
       "y": -5.2,
       "z": 271.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-289",
-      "level": 0,
-      "x": 82.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-290",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-291",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 151,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-292",
+      "room": "B15",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 56.5,
       "y": 0,
       "z": 86.5,
-      "room": "B15",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-293",
-      "level": 0,
-      "x": 57.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-294",
-      "level": 1,
-      "x": 285.5,
-      "y": -5.2,
-      "z": 360.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 223.5,
+      "y": -5.2,
+      "z": 340.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-295",
+      "room": "YG",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 211.5,
+      "x": 177.5,
       "y": 0,
       "z": 222.5,
-      "room": "YG",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-296",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 100.5,
       "y": 0,
-      "z": 177.5,
-      "room": "L04",
-      "valid": false,
-      "component": null
+      "z": 179.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-297",
-      "level": 0,
-      "x": 56.5,
-      "y": 0,
-      "z": 248.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-298",
-      "level": 1,
-      "x": 287.5,
-      "y": -5.2,
-      "z": 328.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 225.5,
+      "y": -5.2,
+      "z": 319.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-299",
-      "level": 1,
-      "x": 90.5,
-      "y": -5.2,
-      "z": 77.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-300",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 187.5,
+      "x": 125.5,
       "y": -5.2,
       "z": 312.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-301",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 220.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-302",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 142.5,
       "y": 0,
-      "z": 201.5,
-      "room": "L08",
-      "valid": false,
-      "component": null
+      "z": 203.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-303",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 181.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 184.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-304",
-      "level": 0,
-      "x": 129.5,
-      "y": 0,
-      "z": 386.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-305",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 46.5,
       "y": 0,
       "z": 63.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-306",
+      "room": "L05",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 65.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L05",
-      "valid": true,
-      "component": 3
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-307",
-      "level": 1,
-      "x": 252.5,
-      "y": -5.2,
-      "z": 361.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 190.5,
+      "y": -5.2,
+      "z": 341.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-308",
-      "level": 0,
-      "x": 69.5,
-      "y": 0,
-      "z": 92.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-309",
-      "level": 0,
-      "x": 17.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-310",
-      "level": 0,
-      "x": 129.5,
-      "y": 0,
-      "z": 364.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-311",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 359.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-312",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 101.5,
       "y": 0,
       "z": 51.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-313",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 170.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 171.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-314",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 207.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-315",
-      "level": 1,
-      "x": 261.5,
-      "y": -5.2,
-      "z": 351.5,
       "room": "D0B",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 199.5,
+      "y": -5.2,
+      "z": 330.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-316",
-      "level": 1,
-      "x": 284.5,
-      "y": -5.2,
-      "z": 293.5,
       "room": "D0A",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 222.5,
+      "y": -5.2,
+      "z": 295.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-317",
+      "room": "L08",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 147.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L08",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-318",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 201.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-319",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 201.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 203.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-320",
-      "level": 0,
-      "x": 62.5,
-      "y": 0,
-      "z": 230.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-321",
-      "level": 0,
-      "x": 140.5,
-      "y": 0,
-      "z": 224.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-322",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 76.5,
       "y": 0,
       "z": 60.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-323",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 102.5,
       "y": 0,
       "z": 86.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-324",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 170.5,
-      "room": "L04",
-      "valid": true,
-      "component": 3
+      "z": 171.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-325",
+      "room": "BH",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 106.5,
       "y": 0,
       "z": 127.5,
-      "room": "BH",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-326",
-      "level": 1,
-      "x": 290.5,
-      "y": -5.2,
-      "z": 287.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-327",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 77.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-328",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 103.5,
       "y": 0,
       "z": 63.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-329",
-      "level": 1,
-      "x": 252.5,
-      "y": -5.2,
-      "z": 328.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 190.5,
+      "y": -5.2,
+      "z": 319.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-330",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 170.5,
+      "x": 108.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-331",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-332",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L06",
-      "valid": false,
-      "component": null
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-333",
+      "room": "Y12",
+      "source": "map",
+      "valid": true,
       "level": 0,
-      "x": 214.5,
+      "x": 180.5,
       "y": 0,
       "z": 196.5,
-      "room": "Y12",
-      "valid": true,
-      "component": 4
+      "component": 4,
+      "lock": "G-Y"
     },
     {
       "id": "P-334",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 225.5,
+      "x": 163.5,
       "y": -5.2,
       "z": 316.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-335",
-      "level": 0,
-      "x": 259.5,
-      "y": 0,
-      "z": 391.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-336",
+      "room": "B16",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 85.5,
       "y": 0,
       "z": 92.5,
-      "room": "B16",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-337",
-      "level": 0,
-      "x": 215.5,
-      "y": 0,
-      "z": 385.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-338",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 101.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-339",
-      "level": 1,
-      "x": 277.5,
-      "y": -5.2,
-      "z": 316.5,
       "room": "D09",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 215.5,
+      "y": -5.2,
+      "z": 306.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-340",
-      "level": 0,
-      "x": 165.5,
-      "y": 0,
-      "z": 303.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-341",
-      "level": 1,
-      "x": 259.5,
-      "y": -5.2,
-      "z": 286.5,
       "room": "D0A",
+      "source": "map",
       "valid": true,
-      "component": 3
+      "level": 1,
+      "x": 197.5,
+      "y": -5.2,
+      "z": 287.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-342",
-      "level": 0,
-      "x": 90.5,
-      "y": 0,
-      "z": 44.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-343",
+      "room": "B13",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 31.5,
       "y": 0,
       "z": 57.5,
-      "room": "B13",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-344",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 183.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-345",
-      "level": 1,
-      "x": 300.5,
-      "y": -5.2,
-      "z": 303.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-346",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 166.5,
+      "x": 104.5,
       "y": -5.2,
       "z": 271.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-347",
-      "level": 0,
-      "x": 40.5,
-      "y": 0,
-      "z": 76.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-348",
-      "level": 1,
-      "x": 293.5,
-      "y": -5.2,
-      "z": 322.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-349",
-      "level": 0,
-      "x": 118.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-350",
+      "room": "WG",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 232.5,
+      "x": 170.5,
       "y": -5.2,
       "z": 336.5,
-      "room": "WG",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-351",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 72.5,
       "y": 0,
-      "z": 201.5,
-      "room": "L07",
-      "valid": false,
-      "component": null
+      "z": 203.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-352",
-      "level": 0,
-      "x": 205.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-353",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-354",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 225.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 227.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-355",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 189.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 190.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-356",
-      "level": 0,
-      "x": 226.5,
-      "y": 0,
-      "z": 409.5,
       "room": "MAG",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 171.5,
+      "y": -5.2,
+      "z": 369.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-357",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 195.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 197.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-358",
+      "room": "L07",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 189.5,
-      "room": "L07",
-      "valid": true,
-      "component": 3
+      "z": 190.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-359",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 157.5,
+      "x": 95.5,
       "y": -5.2,
       "z": 306.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-360",
-      "level": 0,
-      "x": 54.5,
-      "y": 0,
-      "z": 160.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-361",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 230.5,
+      "x": 168.5,
       "y": -5.2,
       "z": 306.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-362",
+      "room": "B14",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 87.5,
       "y": 0,
       "z": 57.5,
-      "room": "B14",
-      "valid": true,
-      "component": 0
+      "component": 0,
+      "lock": "G-B"
     },
     {
       "id": "P-363",
-      "level": 0,
-      "x": 205.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-364",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-365",
+      "room": "W19",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 170.5,
+      "x": 108.5,
       "y": -5.2,
       "z": 300.5,
-      "room": "W19",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-366",
+      "room": "L06",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 213.5,
-      "room": "L06",
-      "valid": true,
-      "component": 3
+      "z": 214.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-367",
+      "room": "W1A",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 207.5,
+      "x": 145.5,
       "y": -5.2,
       "z": 312.5,
-      "room": "W1A",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-368",
+      "room": "L04",
+      "source": "map",
+      "valid": true,
       "level": 0,
       "x": 107.5,
       "y": 0,
-      "z": 177.5,
-      "room": "L04",
-      "valid": false,
-      "component": null
+      "z": 179.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-369",
-      "level": 0,
-      "x": 82.5,
-      "y": 0,
-      "z": 37.5,
       "room": "passage",
-      "valid": true,
-      "component": 0
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-370",
-      "level": 0,
-      "x": 133.5,
-      "y": 0,
-      "z": 242.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-371",
-      "level": 0,
-      "x": 175.5,
-      "y": 0,
-      "z": 234.5,
       "room": "passage",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": false
     },
     {
       "id": "P-372",
-      "level": 1,
-      "x": 260.5,
-      "y": -5.2,
-      "z": 316.5,
       "room": "D09",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 198.5,
+      "y": -5.2,
+      "z": 306.5,
+      "component": 3,
+      "lock": null
     },
     {
       "id": "P-373",
+      "room": "W17",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 189.5,
+      "x": 127.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W17",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-374",
+      "room": "W18",
+      "source": "map",
+      "valid": true,
       "level": 1,
-      "x": 207.5,
+      "x": 145.5,
       "y": -5.2,
       "z": 265.5,
-      "room": "W18",
-      "valid": true,
-      "component": 6
+      "component": 6,
+      "lock": "G-W"
     },
     {
       "id": "P-375",
-      "level": 1,
-      "x": 252.5,
-      "y": -5.2,
-      "z": 316.5,
       "room": "D09",
-      "valid": false,
-      "component": null
+      "source": "map",
+      "valid": true,
+      "level": 1,
+      "x": 190.5,
+      "y": -5.2,
+      "z": 306.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road129",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 129.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road136",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 136.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road157",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 157.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road163",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 163.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road178",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 178.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road185",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 185.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road192",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 192.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road207",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 207.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "road216",
+      "room": "road",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 216.5,
+      "y": 0,
+      "z": 247.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "start239",
+      "room": "approach",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 171.5,
+      "y": 0,
+      "z": 239.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "start240",
+      "room": "approach",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 171.5,
+      "y": 0,
+      "z": 240.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "start241",
+      "room": "approach",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 171.5,
+      "y": 0,
+      "z": 241.5,
+      "component": 3,
+      "lock": null
+    },
+    {
+      "id": "L-050",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 50.65,
+      "y": 0,
+      "z": 51.5,
+      "component": 1,
+      "lock": "L-05"
+    },
+    {
+      "id": "L-05-1",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 50.65,
+      "y": 0,
+      "z": 50.5,
+      "component": 1,
+      "lock": "L-05"
+    },
+    {
+      "id": "L-051",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 50.65,
+      "y": 0,
+      "z": 52.5,
+      "component": 1,
+      "lock": "L-05"
+    },
+    {
+      "id": "landingL-050-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 44.5,
+      "y": 0,
+      "z": 51.5,
+      "component": 0,
+      "lock": "G-B"
+    },
+    {
+      "id": "landingL-050-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 43.5,
+      "y": 0,
+      "z": 51.5,
+      "component": 0,
+      "lock": "G-B"
+    },
+    {
+      "id": "landingL-052-1",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 45.5,
+      "y": 0,
+      "z": 53.5,
+      "component": 0,
+      "lock": "G-B"
+    },
+    {
+      "id": "landingL-052-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 44.5,
+      "y": 0,
+      "z": 53.5,
+      "component": 0,
+      "lock": "G-B"
+    },
+    {
+      "id": "landingL-052-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 0,
+      "x": 43.5,
+      "y": 0,
+      "z": 53.5,
+      "component": 0,
+      "lock": "G-B"
+    },
+    {
+      "id": "L-WK0",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 89.35,
+      "y": -5.2,
+      "z": 271.5,
+      "component": 7,
+      "lock": "L-WK"
+    },
+    {
+      "id": "L-WK-1",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 89.35,
+      "y": -5.2,
+      "z": 270.5,
+      "component": 7,
+      "lock": "L-WK"
+    },
+    {
+      "id": "L-WK1",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 89.35,
+      "y": -5.2,
+      "z": 272.5,
+      "component": 7,
+      "lock": "L-WK"
+    },
+    {
+      "id": "landingL-WK0-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 95.5,
+      "y": -5.2,
+      "z": 271.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-WK0-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 96.5,
+      "y": -5.2,
+      "z": 271.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "L-040",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 171.65,
+      "y": -5.2,
+      "z": 300.5,
+      "component": 8,
+      "lock": "L-04"
+    },
+    {
+      "id": "L-04-1",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 171.65,
+      "y": -5.2,
+      "z": 299.5,
+      "component": 8,
+      "lock": "L-04"
+    },
+    {
+      "id": "L-041",
+      "room": "vault",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 171.65,
+      "y": -5.2,
+      "z": 301.5,
+      "component": 8,
+      "lock": "L-04"
+    },
+    {
+      "id": "landingL-04-2-1",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 166.5,
+      "y": -5.2,
+      "z": 298.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-04-2-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 165.5,
+      "y": -5.2,
+      "z": 298.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-04-2-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 164.5,
+      "y": -5.2,
+      "z": 298.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-040-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 165.5,
+      "y": -5.2,
+      "z": 300.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-040-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 164.5,
+      "y": -5.2,
+      "z": 300.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-042-1",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 166.5,
+      "y": -5.2,
+      "z": 302.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-042-2",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 165.5,
+      "y": -5.2,
+      "z": 302.5,
+      "component": 6,
+      "lock": "G-W"
+    },
+    {
+      "id": "landingL-042-3",
+      "room": "landing",
+      "source": "runtime",
+      "valid": true,
+      "level": 1,
+      "x": 164.5,
+      "y": -5.2,
+      "z": 302.5,
+      "component": 6,
+      "lock": "G-W"
     }
   ]
 }

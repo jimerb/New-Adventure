@@ -1,7 +1,7 @@
 // Single source: map 1.1. Renderer and physics consume these same boxes.
 // Coordinates: map x -> X, map y -> Z; metres throughout.
 import { compactLayout, layoutPosition } from './layout.js';
-import {compactPoint} from './surface-spacing.js';
+import {compactPoint,roadPoint} from './surface-spacing.js';
 export const SLICE = { x: 15, z: 145, w: 243, d: 130 };
 export const ENTRIES = {
   approach: { title: 'Yellow approach', x: 230.5, y: 0.03, z: 247, yaw: 0 },
@@ -14,7 +14,7 @@ export const ENTRIES = {
   ladder: { title: 'Outdoor ladder circuit · L-02', x: 79, y: 0.03, z: 197.5, yaw: -Math.PI/2 },
   indoor: { title: 'Indoor ladder clearance · test divider', x: 233, y: 0.03, z: 218.5, yaw: -Math.PI/2 },
 };
-for(const [id,p] of Object.entries(ENTRIES))ENTRIES[id]=compactPoint(layoutPosition(p));
+for(const [id,p] of Object.entries(ENTRIES))ENTRIES[id]=roadPoint(compactPoint(layoutPosition(p)));
 const cellKey = (x, z) => `${x},${z}`;
 function clip(r) {
   const x = Math.max(r.x, SLICE.x), z = Math.max(r.y, SLICE.z);

@@ -24,9 +24,11 @@ test('held magnet animates loose objects over a half wall without intersecting i
 }));
 test('magnet pulls every loose object type on open floor, but ignores objects behind the viewer',withSim(s=>{
   for(const id of ['ladder','sword','yellow-key','white-key','black-key','chalice','magic-dot']){
-    s.game.reset();holdMagnet(s,{x:250,y:.03,z:247.5,yaw:-Math.PI/2,pitch:0});
-    const item=s.game.items[id];item.position={x:256,y:0,z:247.5};s.yaw=Math.PI/2;tick(s,20);assert.equal(s.game.magnet.flight,null,id);
-    s.yaw=-Math.PI/2;tick(s,150);assert.ok(item.position.x<252,id);assert.equal(item.state,'loose');
+    s.game.reset();holdMagnet(s,{x:191,y:.03,z:247.5,yaw:-Math.PI/2,pitch:0});
+    // The wider court exposes another loose item to the west. Isolate the target.
+    s.game.items['white-key'].position={x:171.5,y:0,z:235.5};
+    const item=s.game.items[id];item.position={x:197,y:0,z:247.5};s.yaw=Math.PI/2;tick(s,20);assert.equal(s.game.magnet.flight,null,id);
+    s.yaw=-Math.PI/2;tick(s,150);assert.ok(item.position.x<193,id);assert.equal(item.state,'loose');
   }
 }));
 test('full walls, closed gates, the secret seal and low ceilings reject magnetic routes',withSim(s=>{
@@ -46,7 +48,7 @@ test('full walls, closed gates, the secret seal and low ceilings reject magnetic
   assert.equal(s.game.magnet.plan({id:'sword',position:a},b),null,'Full walls are never treated as low dividers');
 }));
 test('interrupted magnetic flight returns safely and reload never saves an airborne item',withSim(s=>{
-  holdMagnet(s,{x:250,y:.03,z:247.5,yaw:-Math.PI/2,pitch:0});s.game.items.sword.position={x:256,y:0,z:247.5};tick(s,35);const f=s.game.magnet.flight;assert.ok(f);const id=f.id,original={...s.game.items[id].position};
+  holdMagnet(s,{x:191,y:.03,z:247.5,yaw:-Math.PI/2,pitch:0});s.game.items.sword.position={x:197,y:0,z:247.5};tick(s,35);const f=s.game.magnet.flight;assert.ok(f);const id=f.id,original={...s.game.items[id].position};
   const storage=store();assert.ok(savePosition(storage,s));const save=readSave(storage,s);assert.ok(save);assert.deepEqual(save.game.items[id].position,original);
   assert.match(s.game.drop(),/Put down/);tick(s,80);assert.equal(s.game.magnet.flight,null);assert.deepEqual(s.game.items[id].position,original);
   assert.ok(restoreSave(s,save));assert.equal(s.game.magnet.flight,null);assert.equal(s.game.held.id,'magnet');assert.deepEqual(s.game.items[id].position,original);
@@ -59,8 +61,8 @@ test('give item relocates a deployed ladder, drops the old item, and preserves u
   const storage=store();assert.ok(savePosition(storage,s));const save=readSave(storage,s);s.game.reset();assert.ok(restoreSave(s,save));assert.equal(s.game.held.id,'ladder');
 }));
 test('magnet works underground and never uproots seated keys, returned chalice or deployed ladder',withSim(s=>{
-  holdMagnet(s,{x:270.5,y:-5.17,z:272.5,yaw:Math.PI,pitch:0});
-  s.game.items.sword.position={x:270.5,y:-5.2,z:275.5};tick(s,100);
+  holdMagnet(s,{x:208.5,y:-5.17,z:272.5,yaw:Math.PI,pitch:0});
+  s.game.items.sword.position={x:208.5,y:-5.2,z:275.5};tick(s,100);
   assert.ok(s.game.items.sword.position.z<275);assert.equal(s.game.items.sword.position.y,-5.2);
   s.game.items['yellow-key']={id:'yellow-key',state:'seated',gateId:'G-Y'};s.game.gates['G-Y']=true;s.setGate('G-Y',true);
   s.game.items.chalice={id:'chalice',state:'returned'};s.game.won=true;

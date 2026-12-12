@@ -14,12 +14,12 @@ const cross=(s)=>{s.game.startClimb();assert.ok(s.game.climb);for(let i=0;i<650&
 const storage=()=>{const data=new Map();return {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};};
 
 test('shorter road keeps yellow rooms intact and migrates previous player and item positions',withSim(s=>{
-  const hall=s.geometry.rooms.find(r=>r.id==='Y12');assert.equal(hall.x,185);assert.equal(hall.w,40);
-  const gate=s.geometry.boxes.find(b=>b.id==='G-Y');assert.equal(gate.x+gate.w/2,205.5);
+  const hall=s.geometry.rooms.find(r=>r.id==='Y12');assert.equal(hall.x,151);assert.equal(hall.w,40);
+  const gate=s.geometry.boxes.find(b=>b.id==='G-Y');assert.equal(gate.x+gate.w/2,171.5);
   s.teleport(ENTRIES.approach);const store=storage();assert.ok(savePosition(store,s));
   const original=readSave(store,s),legacy=structuredClone(original);
-  legacy.version='map-1.1-interactions-2';legacy.player.x+=25;
-  for(const item of Object.values(legacy.game.items))if(item.position?.x>=185)item.position.x+=25;
+  legacy.layoutRevision='surface-audit-10';legacy.player.x+=34;
+  for(const item of Object.values(legacy.game.items))if(item.position?.x>=151)item.position.x+=item.position.y< -1?62:34;
   store.setItem(SAVE_KEY,JSON.stringify(legacy));const migrated=readSave(store,s);
   assert.ok(migrated);assert.deepEqual(migrated.player,original.player);assert.deepEqual(migrated.game,original.game);
   assert.ok(restoreSave(s,migrated));assert.ok(s.grounded);
@@ -73,20 +73,39 @@ function walkTo(s,goal) {
 test('complete fixture is completable by walking and ladder traversal without entry jumps',withSim(s=>{
   s.teleport(ENTRIES.ladder);useItem(s,'sword');s.yaw=Math.PI;s.game.drop();
   useItem(s,'ladder');s.game.deploy('L-02');cross(s);useItem(s,'yellow-key');assert.equal(s.game.held.id,'yellow-key');
-  cross(s);walkTo(s,{x:205.5,z:230});s.game.use(aim(s,{x:205.5,y:1.2,z:227.5}));assert.ok(s.game.gates['G-Y']);
+  cross(s);walkTo(s,{x:171.5,z:230});s.game.use(aim(s,{x:171.5,y:1.2,z:227.5}));assert.ok(s.game.gates['G-Y']);
   walkTo(s,{x:79.5,z:197.5});cross(s);useItem(s,'chalice');assert.equal(s.game.held.id,'chalice');cross(s);
-  walkTo(s,{x:205.5,z:198.5});s.game.use(aim(s,{x:205.5,y:.7,z:196.5}));assert.ok(s.game.won);
+  walkTo(s,{x:171.5,z:198.5});s.game.use(aim(s,{x:171.5,y:.7,z:196.5}));assert.ok(s.game.won);
   walkTo(s,{x:79.5,z:197.5});assert.match(s.game.recover(),/recovered/);assert.equal(s.game.held.id,'ladder');
 }));
 
-test('one item, aimed pickup, blocked sight lines, safe floor drop and no stacking',withSim(s=>{
+test('review pickups swap one item, respect blocked sight lines and drop safely',withSim(s=>{
   s.teleport(ENTRIES.ladder);useItem(s,'sword');assert.equal(s.game.held.id,'sword');
-  useItem(s,'ladder');assert.equal(s.game.items.ladder.state,'loose');
+  assert.match(useItem(s,'ladder'),/Sword dropped/);
+  assert.equal(s.game.held.id,'ladder');assert.equal(s.game.items.sword.state,'loose');
   s.game.pickup('yellow-key');assert.equal(s.game.items['yellow-key'].state,'loose');
   s.yaw=Math.PI;assert.match(s.game.drop(),/Put down/);assert.equal(s.game.held,null);
   assert.equal(s.game.validSnapshot(s.game.snapshot()),true);
   s.game.pickup('yellow-key');assert.equal(s.game.items['yellow-key'].state,'loose','wall blocks key pickup');
-  s.game.pickup('sword');s.step({jump:true});assert.match(s.game.drop(),/safe footing/);
+  assert.match(s.game.pickup('sword'),/Carrying/);s.step({jump:true});assert.match(s.game.drop(),/safe footing/);
+}));
+
+test('a failed recovery preserves both items, and Q works facing a deployed ladder',withSim(s=>{
+  deploy(s);useItem(s,'sword');
+  const foot=s.game.ladderPath('L-02')[0],before=s.game.snapshot();
+  assert.equal(s.game.held.id,'sword');
+  s.teleport(ENTRIES.approach);assert.match(s.game.recover(),/Stand at/);
+  assert.deepEqual(s.game.snapshot(),before);
+  s.teleport({...foot,yaw:-Math.PI/2});
+  const support=s.supportHeight;
+  s.supportHeight=()=>null;
+  try{assert.match(s.game.recover(),/No clear floor/);}
+  finally{s.supportHeight=support;}
+  assert.deepEqual(s.game.snapshot(),before);
+  assert.match(s.game.drop(),/Put down Sword/);
+  assert.equal(s.game.held,null);assert.equal(s.game.ladder.state,'deployed');
+  assert.ok(s.game.items.sword.position.x<80);
+  assert.ok(s.game.validSnapshot(s.game.snapshot()));
 }));
 
 test('ladder circuit: reverse, carry key across, unlock, return and recover from opposite foot',withSim(s=>{
@@ -96,7 +115,7 @@ test('ladder circuit: reverse, carry key across, unlock, return and recover from
   tick(s,110,{back:true});assert.equal(s.game.climb,null);tick(s,8);assert.ok(s.position.x<81);
   cross(s);assert.ok(s.position.x>82);useItem(s,'yellow-key');assert.equal(s.game.held.id,'yellow-key');
   cross(s);assert.ok(s.position.x<81);assert.equal(s.game.held.id,'yellow-key');assert.equal(s.game.ladder.state,'deployed');
-  s.teleport({...ENTRIES.approach,z:230});const gate=aim(s,{x:205.5,y:1.5,z:227.5});assert.equal(gate.id,'G-Y');
+  s.teleport({...ENTRIES.approach,z:230});const gate=aim(s,{x:171.5,y:1.5,z:227.5});assert.equal(gate.id,'G-Y');
   s.game.use(gate);assert.equal(s.game.items['yellow-key'].state,'seated');assert.equal(s.game.held,null);
   tick(s,130,{forward:true});assert.ok(s.position.z<224,'open gate has no collider');
   s.teleport({x:83,y:.03,z:197.5,yaw:Math.PI/2});assert.match(s.game.recover(),/recovered/);assert.equal(s.game.held.id,'ladder');
@@ -105,11 +124,11 @@ test('ladder circuit: reverse, carry key across, unlock, return and recover from
 
 test('locked gate blocks movement and wrong key; chalice requires deliberate placement',withSim(s=>{
   s.teleport({...ENTRIES.approach,z:244});useItem(s,'white-key');assert.equal(s.game.held.id,'white-key');
-  tick(s,360,{forward:true});assert.ok(s.position.z>228);const gate=aim(s,{x:205.5,y:1.3,z:227.5});
+  tick(s,360,{forward:true});assert.ok(s.position.z>228);const gate=aim(s,{x:171.5,y:1.3,z:227.5});
   s.game.use(gate);assert.equal(s.game.gates['G-Y'],false);
   s.game.reset();s.teleport({x:83,y:.03,z:199.8,yaw:0});useItem(s,'chalice');assert.equal(s.game.held.id,'chalice');
-  s.teleport({x:205.5,y:.03,z:198.5,yaw:0});assert.equal(s.game.won,false);
-  const pedestal=aim(s,{x:205.5,y:.7,z:196.5});assert.equal(pedestal.id,'home-pedestal');s.game.use(pedestal);
+  s.teleport({x:171.5,y:.03,z:198.5,yaw:0});assert.equal(s.game.won,false);
+  const pedestal=aim(s,{x:171.5,y:.7,z:196.5});assert.equal(pedestal.id,'home-pedestal');s.game.use(pedestal);
   assert.equal(s.game.won,true);assert.equal(s.game.items.chalice.state,'returned');assert.equal(s.game.held,null);
 }));
 
@@ -135,8 +154,8 @@ test('save/load preserves carrying, deployed ladder, interrupted climb, seated k
   assert.ok(s.game.climb);assert.ok(savePosition(store,s));const save=readSave(store,s);assert.ok(save);
   assert.ok(save.player.x>82,'interrupted return climb restarts at east foot');
   s.game.reset();assert.ok(restoreSave(s,save));assert.equal(s.game.climb,null);assert.equal(s.game.held.id,'yellow-key');assert.equal(s.game.ladder.state,'deployed');
-  cross(s);s.teleport({...ENTRIES.approach,z:230});s.game.use(aim(s,{x:205.5,y:1.2,z:227.5}));
-  s.teleport({x:83,y:.03,z:199.8,yaw:0});useItem(s,'chalice');s.teleport({x:205.5,y:.03,z:198.5,yaw:0});s.game.use(aim(s,{x:205.5,y:.7,z:196.5}));
+  cross(s);s.teleport({...ENTRIES.approach,z:230});s.game.use(aim(s,{x:171.5,y:1.2,z:227.5}));
+  s.teleport({x:83,y:.03,z:199.8,yaw:0});useItem(s,'chalice');s.teleport({x:171.5,y:.03,z:198.5,yaw:0});s.game.use(aim(s,{x:171.5,y:.7,z:196.5}));
   assert.ok(savePosition(store,s));const won=readSave(store,s);assert.ok(won);s.game.reset();assert.ok(restoreSave(s,won));assert.equal(s.game.won,true);assert.equal(s.game.gates['G-Y'],true);
   for(const mutate of [a=>a.game.items.sword.state='held',a=>a.game.gates['G-Y']=true,a=>a.game.items.ladder.wallId='G-Y',a=>a.game.items.chalice.state='held']) {
     const bad=structuredClone(save);mutate(bad);store.setItem(SAVE_KEY,JSON.stringify(bad));assert.equal(readSave(store,s),null);

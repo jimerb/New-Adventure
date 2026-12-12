@@ -4,7 +4,7 @@ import { buildReviewSlice } from './world.js';
 import {compactEasternWorld} from './eastern-layout.js';
 import {authorGoldMaze} from './lower-audit-layout.js';
 import {rebuildUndergroundRegion} from './underground-region.js';
-import {joinBlueMaze,bluePosition} from './blue-layout.js';
+import {joinBlueMaze} from './blue-layout.js';
 import {compactSurfaceSpacing} from './surface-spacing.js';
 
 export const KINGDOM_VERSION='kingdom-blockout-3';
@@ -82,13 +82,38 @@ export function buildWorld(map) {
     for(let x=a;x<=b;x++)for(let z=384;z<=386;z++)paintFloor(x,z,'surface');
     for(let x=a;x<=b;x++)for(const z of [383,387])if(!floorGrids[0].has(key(x,z)))wallGrids[0].set(key(x,z),'surface');
   }
+  // B05 used to circle the outside of Black Castle for 150 m before
+  // meeting the sealed back of the Dot recess. Take the B14–B15 return
+  // across the middle instead. B06 passes independently 5.2 m below it.
+  // Coordinates here are in the source grid, before the surface translation.
+  for(let x=8;x<=92;x++)for(let z=8;z<=67;z++){
+    if(z<20 || (x<=12&&z<61) || x<11){
+      wallGrids[0].delete(key(x,z));floorGrids[0].delete(key(x,z));
+    }
+  }
+  for(let z=61;z<=67;z++){
+    floorGrids[0].delete(key(11,z));wallGrids[0].set(key(11,z),'black');
+  }
+  for(let x=89;x<=91;x++){
+    floorGrids[0].delete(key(x,20));wallGrids[0].set(key(x,20),'black');
+  }
+  const gallery=[];
+  for(const [left,right,top,bottom] of [[71,73,38,48],[49,73,46,48],[49,51,46,58]]){
+    for(let z=top;z<=bottom;z++)for(let x=left;x<=right;x++){
+      const k=key(x,z);floorGrids[0].set(k,'black');wallGrids[0].delete(k);
+      gallery.push([x,z]);
+    }
+  }
+  for(const [x,z] of gallery)for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1]]){
+    const k=key(x+dx,z+dz);if(!floorGrids[0].has(k))wallGrids[0].set(k,'black');
+  }
   // All indoor corridors are roofed too, including the independent lower tunnel.
   const previousBlueRooms=joinBlueMaze({map,floor:floorGrids[0],wall:wallGrids[0],rooms,add});
   for(let level=0;level<2;level++)for(const [k,g] of floorGrids[level])if(level===1||indoor.has(g))roofGrids[level].set(k,g);
   for(const r of rooms)if(r.ceiling_m)for(let x=r.x;x<r.x+r.w;x++)for(let z=r.y;z<r.y+r.h;z++)roofGrids[r.level].set(key(x,z),r.group);
   for(const o of map.obstacles) {
     if(o.group==='dark'||o.group==='blue')continue; // superseded by source-derived mazes
-    const cs=o.cells.map(([l,x,z])=>{const p=o.group==='blue'?bluePosition({x,y:0,z},previousBlueRooms):{x:x-(o.group==='yellow'||o.id==='H-01'?25:0),z};return [l,p.x,p.z];});
+    const cs=o.cells.map(([l,x,z])=>[l,x-(o.group==='yellow'||o.id==='H-01'?25:0),z]);
     const l=cs[0][0],xs=cs.map(c=>c[1]),zs=cs.map(c=>c[2]);
     for(const [,x,z]of cs){floorGrids[l].set(key(x,z),o.group);wallGrids[l].delete(key(x,z));if(indoor.has(o.group))roofGrids[l].set(key(x,z),o.group);}
     add(o.id,{x:Math.min(...xs),z:Math.min(...zs),w:Math.max(...xs)-Math.min(...xs)+1,d:Math.max(...zs)-Math.min(...zs)+1},LEVEL_Y[l],o.height_m,o.kind==='H'?'ledge':['G','S'].includes(o.kind)?'iron':'ladderWall',
@@ -136,7 +161,7 @@ export function buildWorld(map) {
   const world=rebuildUndergroundRegion(compactEasternWorld({version:KINGDOM_VERSION,layoutRevision:'gold-audit-6',removedCauseway,migrationAreas:[...whiteDividers,{x:218,z:346,w:1,d:3}],boxes,floors,rooms,stairs,levels:LEVEL_Y,
     floorLayers:floorGrids.map(g=>new Set(g.keys())),floorCells:new Set(floorGrids[0].keys()),
     bounds:{x:0,z:0,w:400,d:460}}));
-  world.previousBlueRooms=previousBlueRooms;world.layoutRevision='blue-joined-9';
-  world.blueTrail={start:[0,130,266],goal:[0,90,163]};
+  world.previousBlueRooms=previousBlueRooms;
+  world.placementSource={rooms:map.rooms,sockets:map.randomization.sockets,items:map.randomization.random_items};
   return compactSurfaceSpacing(world);
 }

@@ -1,13 +1,22 @@
 import './style.css';
+import {objective,zoneName,accessFor} from './modern/quests.js';
+import {recordFinish} from './modern/chronicle.js';
+import {Soundscape} from './modern/sound.js';
+import {controls} from './modern/controls.js';
+import {mouseControls,mouseLook,rotateView,stickLook} from './modern/look.js';
+import {fullscreen} from './modern/fullscreen.js';
+import {DENS} from './modern/encounters.js';
+import {completed,remaining} from './modern/starlight.js';
 import mapData from '../documentation/deliverables/adventure-map.json';
 import { buildWorld, ENTRIES } from './modern/world.js';
 import { createSimulation, STEP } from './modern/simulation.js';
 import { GameRenderer } from './modern/renderer.js';
 import { drawOverhead, MAP_VIEWS } from './modern/overhead.js';
-import { readSettings, readSave, savePosition, restoreSave, SETTINGS_KEY } from './modern/storage.js';
+import { readSettings, readSave, savePosition, restoreSave, SETTINGS_KEY, SAVE_KEY } from './modern/storage.js';
 import { ITEM_DEFS } from './modern/interactions.js';
 import { compassHeading } from './modern/compass.js';
 import { BREADCRUMB_TARGETS } from './modern/breadcrumbs.js';
+import { CASTLES,visitCastle,walkingMap,castleRoute,floorOf } from './modern/wayfinding.js';
 
 const $=id=>document.getElementById(id),canvas=$('world');
 const geometry=buildWorld(mapData);
@@ -16,151 +25,522 @@ for(const stair of geometry.stairs) {
   ENTRIES[`${stair.id}-lower`]={...stair.lowerEntry,title:`${stair.id} · bottom of stairs`};
 }
 let storage;try{storage=window.localStorage;}catch{storage=null;}
-const settings=readSettings(storage);
+// A browser can allow reads but deny writes (including when storage fills).
+// In that case Continue must prefer this tab's latest valid checkpoint.
+let temporarySave=null;
+const checkpoints={
+  getItem(key){return temporarySave??storage.getItem(key);},
+  setItem(key,value){
+    try{storage.setItem(key,value);temporarySave=null;}
+    catch{temporarySave=value;}
+  }
+};
+const temporaryNote='Progress is in this tab only. Keep it open to continue.';
+const settings=readSettings(storage),audio=new Soundscape();
+let started=false,bindings=null;
+Object.assign(settings,{volume:.62,resolution:1,reminders:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+try{
+  const prefs=JSON.parse(storage.getItem(SETTINGS_KEY));
+  if(Number.isFinite(prefs?.volume))settings.volume=Math.max(0,Math.min(1,prefs.volume));
+  if([1,.8,.65].includes(prefs?.resolution))settings.resolution=prefs.resolution;
+  settings.reminders=prefs?.reminders!==false;
+  if(typeof prefs?.motion==='boolean')settings.motion=prefs.motion;
+}catch{}
+const duration=r=>Math.floor(r.elapsed/60)+'m '+Math.floor(r.elapsed%60)+'s';
 let sim,view,raf=null,last=0,acc=0,mode='menu',settingsReturn='menu',mapReturn='menu';
-let active=false,keyboardLook=false,keys=new Set(),saveClock=0,noticeUntil=0,lookTarget=null;
+let active=false,keyboardLook=false,keys=new Set(),saveClock=0,noticeUntil=0,notice='',lookTarget=null;
 let recording=null,recordedChunks=[],tourTime=0,tourStage=-1,tourElapsed=0;
 let tourFrames=[],tourResolution='',tourReport='';
-let beforeTour=null;
-const scenePanels=['menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
+let beforeTour=null,beforePractice=null;
+const practiceNote='Practice · Return to the title and choose Continue to resume your saved quest.';
+const gates=[['G-Y','Yellow'],['G-W','White'],['G-B','Black']];
+function progress(){
+  const {game}=sim;
+  for(const [id,name] of gates){
+    const node=$('status-'+id);
+    node.dataset.open=String(game.gates[id]);
+    node.textContent=name+(game.gates[id]?' · Open':' · Locked');
+  }
+  $('gate-strip').hidden=!game.run;
+  $('stars-info').hidden=!game.run;
+  if(game.run)$('stars-info').textContent=completed(game.run)?'✦  All stars found · Lantern reach increased':
+    '✦  Lantern stars '+(game.run.stars?.length??0)+'/3 · '+remaining(game.run).map(a=>a.label.split(' ')[0]).join(', ')+' still to find';
+}
+const scenePanels=['setup','victory','menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
 const initialButtons=['new-game','classic','menu-map','tour-button','settings-button'];
 initialButtons.forEach(id=>$(id).disabled=true);
 function show(panel) {
   scenePanels.forEach(id=>$(id).hidden=id!==panel);
   const playing=panel===null;
   for(const id of ['hud','crosshair','play-help','compass','breadcrumb-status'])$(id).hidden=!playing;
-  if(!playing)$('prompt').textContent='';
+  $('play-help').hidden=!playing||!settings.reminders;
+  $('danger').hidden=true;
+  if(!playing)setText('prompt','');
+  else updateHand();
+  if(panel==='pause'){
+    const r=sim.game.run;
+    const {held,climb}=sim.game;
+    $('pause-drop').hidden=!held||!!climb||!!r?.caught;
+    if(held)setText('pause-drop','Drop '+ITEM_DEFS[held.id].name+' and resume');
+    $('run-info').textContent=r?challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r)+' · '+r.dragons.filter(d=>d.state==='slain').length+' of 3 dragons defeated':'Review world';
+    progress();
+    if(beforePractice)$('pause-reason').textContent=practiceNote;
+  }
 }
-function refreshContinue() {$('continue-game').hidden=!sim||!readSave(storage,sim);}
+function refreshContinue() {
+  const data=sim&&readSave(checkpoints,sim),r=data?.game?.run;
+  $('continue-game').hidden=!data;
+  $('continue-info').textContent=r?'Seed '+r.seed+' · '+duration(r)+(data.game.won?' · Restored':''):'Review world';
+}
 function save() {
-  if(!sim)return;
-  try {const saved=savePosition(storage,sim);refreshContinue();return saved;}
-  catch {$('status').textContent='Browser storage is unavailable. Exploration works, but this visit cannot be saved.';return null;}
+  if(!sim||!started||beforeTour||beforePractice)return;
+  const ok=savePosition(checkpoints,sim);
+  if(temporarySave){
+    $('status').textContent=temporaryNote;
+    return null;
+  }
+  if($('status').textContent===temporaryNote)$('status').textContent='';
+  return ok;
 }
-function draw(snap=false) {if(view&&sim)view.render(sim,settings,1/60,snap);}
+function draw(snap=false) {if(view&&sim)view.render(sim,settings,1/60,snap,1,mode==='victory');}
 function stopLoop() {if(raf!==null)cancelAnimationFrame(raf);raf=null;acc=0;keys.clear();}
 function startLoop() {stopLoop();last=performance.now();raf=requestAnimationFrame(frame);}
-function leaveCapture() {if(document.pointerLockElement===canvas)document.exitPointerLock();}
+function leaveCapture() {mouse.stop();}
 function pause(reason='Progress saved. An interrupted climb resumes at its starting foot.') {
   if(mode==='tour'){endTour();return;}
   if(!active)return;
-  active=false;mode='pause';stopLoop();leaveCapture();const saved=save();show('pause');$('pause-reason').textContent=saved===null?'Browser storage is unavailable. Keep this tab open to retain progress.':saved===false?'Paused. Your last valid saved checkpoint is retained.':reason;$('resume').focus();
+  active=false;mode='pause';audio.hush();stopLoop();leaveCapture();
+  const saved=save();show('pause');
+  $('pause-reason').textContent=beforePractice?practiceNote:saved===null?temporaryNote:saved===false?'Paused. Your last valid checkpoint is retained.':reason;
+  $('resume').focus();
 }
-async function play(useKeyboard=false) {
-  keyboardLook=useKeyboard;keys.clear();
-  if(!useKeyboard) {
-    try {await canvas.requestPointerLock();}
-    catch (error) {show('pause');mode='pause';$('pause-reason').dataset.captureError=`${error.name}: ${error.message}`;$('pause-reason').textContent='Mouse capture was declined. Click Resume directly in the game, or use WASD with arrow keys to look.';return;}
-    if(document.pointerLockElement!==canvas){show('pause');mode='pause';return;}
-  }
+function play(useKeyboard=false) {
+  keyboardLook=useKeyboard;keys.clear();started=true;
+  audio.start();audio.volume(settings.volume);
   active=true;mode='play';show(null);canvas.focus();startLoop();
+  mouse.start(useKeyboard,bindings.usingPad);
 }
-function toMenu() {
-  active=false;stopLoop();leaveCapture();save();mode='menu';show('menu');refreshContinue();draw();
+function toMenu(){
+  active=false;stopLoop();leaveCapture();audio.hush();save();
+  $('walk-to').value='';
+  if(beforePractice){
+    restoreSave(sim,beforePractice);
+    beforePractice=null;
+  }
+  // A later pagehide on the title screen must not write a practice
+  // checkpoint, including when no quest existed before the first visit.
+  started=false;
+  mode='menu';show('menu');refreshContinue();draw(true);
 }
-function openMap() {
-  $('overhead').breadcrumbPoints=settings.breadcrumbs?(view.breadcrumbs?.points??[]):[];
-  mapReturn=mode==='menu'?'menu':'pause';if(active)pause();stopLoop();mode='map';show('map-panel');drawOverhead($('overhead'),geometry,sim,$('map-view').value);
-  const p=sim.position;$('coordinates').textContent=`Player X ${p.x.toFixed(2)} · Y ${p.y.toFixed(2)} · Z ${p.z.toFixed(2)} m | 0.60 m capsule | 3.5 m/s walk / 5.5 m/s run`;
+function currentMap(){
+  const p=sim.position;
+  if(floorOf(p))return p.z<200?'crossing':p.z<342&&p.x<185?'white':'south';
+  return p.z<156?'black':p.z<235&&p.x<151?'blueMaze':'blue';
 }
-function closeMap() {mode=mapReturn;show(mode);draw();}
-function openSettings() {settingsReturn=mode==='menu'?'menu':'pause';if(active)pause();mode='settings';show('settings');}
-function locationName() {
-  const p=sim.position,r=geometry.rooms.find(r=>r.level===(p.y<-2?1:0)&&p.x>=r.x&&p.x<r.x+r.w&&p.z>=r.y&&p.z<r.y+r.h);
-  return r?r.title:p.y<-2?(p.x<150?'Black castle · lower crossing':'Dark labyrinth passages'):p.z>290?'Southern causeway':p.z>266?'Kingdom road':p.x>185?'Yellow approach':'Northern galleries';
+function refreshMap(){
+  const p=sim.position,c=$('overhead'),target=$('walk-to').value;
+  c.usingPad=bindings.usingPad;
+  c.walk=walkingMap(sim);
+  c.route=target?castleRoute(sim,target,c.walk):null;
+  c.breadcrumbPoints=!target&&settings.breadcrumbs?(view.breadcrumbs?.points??[]):[];
+  $('atlas-trail').value=settings.breadcrumbs?settings.breadcrumbDestination:'off';
+  $('map-place').textContent=c.walk.stair?'Stairs · '+c.walk.stair.id:locationName();
+  const facing=compassHeading(sim.yaw).direction;
+  const detail=target?'To '+CASTLES[target].name:sim.game.run?bindings.hint(objective(sim.game)?.label??'Kingdom restored'):'X '+p.x.toFixed(1)+' · Z '+p.z.toFixed(1)+' m';
+  const floor=c.walk.stair?'Stairway':floorOf(p)?'Underground':'Surface';
+  $('coordinates').textContent=floor+' · Facing '+facing+'   /   '+detail;
+  const route=c.route,arrived=route&&route.metres<2;
+  const stairs=Object.entries(route?.stairs??{});
+  const via=stairs.length===1?' · '+stairs[0][1]+' '+stairs[0][0]:stairs.length?' · via stairs':'';
+  $('walk-summary').textContent=!target?'Choose a gate for a route on foot from here. No ladder needed.':
+    !route?'No walking route from here. Check for a closed gate or a ladder wall.':
+    arrived?'You’re at the entrance.':Math.round(route.metres)+' m on foot'+via+' · No ladder';
+  $('fit-route').hidden=!route||arrived;
+  $('clear-route').hidden=!target;
+  drawOverhead(c,geometry,sim,$('map-view').value);
+}
+function mapPage(page,fitRoute=false){
+  $('map-view').value=page;
+  $('overhead').mapView=null;
+  $('overhead').fitRoute=fitRoute;
+  refreshMap();
+}
+function openMap(){
+  mapReturn=mode;
+  if(active)pause();
+  stopLoop();mode='map';show('map-panel');
+  document.querySelector('.map-card').scrollTop=0;
+  document.querySelector('.atlas-controls').scrollTop=0;
+  mapPage('local');
+}
+function closeMap(){if(mapReturn==='play'){play(keyboardLook);return;}mode=mapReturn;show(mode);draw();}
+function openSettings() {
+  settingsReturn=mode==='menu'?'menu':'pause';
+  if(active)pause();
+  mode='settings';show('settings');
+  $('control-layout').open=false;
+  if(bindings.usingPad)$('show-layout').focus();
+  $('jump-note').textContent='';
+  $('settings').querySelector('.panel').scrollTop=0;
+}
+const approaches=Object.values(CASTLES).map(c=>({...c,box:geometry.boxes.find(b=>b.id===c.gate)}));
+function locationName(){
+  const p=sim.position;
+  const near=approaches.find(({box:b,back})=>floorOf(p)===b.level&&p.x>=b.x&&p.x<=b.x+b.w&&
+    p.z>=b.z+b.d&&p.z<=b.z+back+.6);
+  if(near)return near.name+' approach';
+  if(p.z<120&&floorOf(p))return 'Black Castle crossing';
+  return zoneName(geometry,p);
+}
+const challenge={story:'Gentle',adventure:'Adventure',brave:'Brave'};
+function outcome(){
+  const r=sim.game.run;
+  active=false;stopLoop();leaveCapture();mode='victory';save();show('victory');
+  const best=recordFinish(storage,r);
+  $('replay').hidden=!r;
+  $('record').textContent=r?.assisted?'Practice run · Review tools used':best?
+    (best.first?'First finish':best.improved?'New best time':'Best time')+' · '+duration({elapsed:best.time})+' on '+challenge[r.mode]:'';
+  $('explore').focus();
+  // Keep the trophy visible immediately. Animate its light only, with
+  // input and simulation stopped until the player chooses to continue.
+  draw(true);
+  if(settings.motion){
+    const start=performance.now();
+    const celebrate=now=>{
+      if(mode!=='victory')return;
+      draw(true);
+      if(now-start<4500)raf=requestAnimationFrame(celebrate);
+      else raf=null;
+    };
+    raf=requestAnimationFrame(celebrate);
+  }
+  const slain=r?.dragons.filter(d=>d.state==='slain').length;
+  $('score').textContent=r?'Seed '+r.seed+' · '+duration(r)+' · '+slain+' of 3 dragons defeated · '+r.captures+(r.captures===1?' capture':' captures'):'The quest is complete.';
+  $('extra').textContent=!r?'Choose a new journey to explore a shuffled kingdom.':r.discovered?'You found the hidden dedication, too.':'A tiny glimmer waits beyond a low wall in Black Castle. The eastern seal holds one last secret.';
+  audio.play('victory');
+}
+function setText(id,text){
+  const el=$(id);
+  if(el.textContent!==text)el.textContent=text;
+}
+function bearing(target){
+  const p=sim.position,delta=Math.atan2(p.x-target.x,p.z-target.z)-sim.yaw;
+  return Math.cos(delta)>.72?'ahead':Math.cos(delta)<-.72?'behind you':Math.sin(delta)>0?'to your left':'to your right';
+}
+function updateHand(){
+  const {held,climb}=sim.game;
+  setText('inventory',held?(climb?'Secured · ':'Carrying · ')+ITEM_DEFS[held.id].name:'Hand empty');
+  const hide=!held||!!climb||!!sim.game.run?.caught;
+  if($('drop-item').hidden!==hide)$('drop-item').hidden=hide;
 }
 function updateAim(now) {
   const heading=compassHeading(sim.yaw);
   $('compass-needle').style.transform=`rotate(${heading.needleRotation}deg)`;
-  $('compass-heading').textContent=heading.direction;
+  setText('compass-heading',heading.direction);
   $('compass').setAttribute('aria-label',`Heading ${heading.direction}, ${heading.degrees} degrees. North is at the top; red arrow shows your heading.`);
-  $('breadcrumb-status').hidden=!settings.breadcrumbs;$('breadcrumb-status').textContent=view.breadcrumbs?.status??'';
+  $('breadcrumb-status').hidden=!settings.breadcrumbs;
+  if(settings.breadcrumbs)setText('breadcrumb-status',bindings.hint(view.breadcrumbs.guidance(settings.breadcrumbDestination)));
   const direction=view.direction();lookTarget=sim.game.target(view.camera.position,direction);
-  $('inventory').textContent=sim.game.held?`${sim.game.climb?'Secured':'Carrying'}: ${ITEM_DEFS[sim.game.held.id].name}`:'Hand empty';
-  $('objective').textContent=sim.game.won?'Chalice returned · continue exploring':!sim.game.gates['G-Y']?'Bring the yellow key across · unlock yellow castle':'Return the chalice to the yellow hall';
-  if(now>noticeUntil) {
-    $('prompt').textContent=lookTarget?.label??'';
+  updateHand();
+  const g=sim.game,r=g.run,goal=r?objective(g):null;
+  setText('objective',bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
+  const danger=$('danger');
+  const i=g.won?-1:r?.dragons.findIndex(d=>['notice','pursue','windup','bite'].includes(d.state))??-1;
+  let warning='',stateName='';
+  if(r?.caught){stateName='caught';warning='Caught! Returning to Yellow…';}
+  else if(i>=0){
+    const d=r.dragons[i],state=d.state;
+    stateName=state;
+    const ready=g.held?.id==='sword'&&Math.hypot(d.x-sim.position.x,d.z-sim.position.z)<3.45&&bearing(d)==='ahead';
+    warning=DENS[i].name+' '+bearing(d)+' · '+(ready?bindings.hint('F to strike now'):state==='windup'||state==='bite'?'Dodge now!':g.held?.id==='sword'?bindings.hint('F to strike up close'):'Run or sidestep the bite');
+  }else if(r?.bat.state==='swoop'||r?.bat.state==='carry'){
+    stateName='bat';
+    warning='Bat '+bearing(r.bat)+bindings.hint(r.bat.state==='swoop'?' · F to scare it away':' · Chase it for an early drop');
+  }else if(r?.dropTime>0&&r.lastDrop&&g.items[r.lastDrop]?.state==='loose'){
+    const drop=g.items[r.lastDrop].position,p=sim.position,metres=Math.round(Math.hypot(p.x-drop.x,p.z-drop.z));
+    if(metres<19&&Math.abs(p.y-drop.y)<1.2){
+      stateName='bat';
+      warning=ITEM_DEFS[r.lastDrop].name+' '+bearing(drop)+' · '+metres+' m · Violet sparks';
+    }
   }
+  if(danger.hidden!==!warning)danger.hidden=!warning;
+  if(danger.dataset.state!==stateName)danger.dataset.state=stateName;
+  setText('danger',warning);
+  const hint=lookTarget?.box?.kind==='F'?'':lookTarget?.label;
+  setText('prompt',bindings.hint(now>noticeUntil?hint??'':notice));
 }
-function announce(message) {$('prompt').textContent=message;noticeUntil=performance.now()+3500;save();}
+function announce(message,persist=true){
+  notice=message;
+  setText('prompt',bindings.hint(message));noticeUntil=performance.now()+2650;
+  if(persist)save();
+}
+function interact(){
+  const g=sim.game,wasWon=g.won,held=g.held,gate=Object.values(g.gates).filter(Boolean).length;
+  // A mouse movement and a click can arrive between the same two frames.
+  view.camera.rotation.set(sim.pitch,sim.yaw,0,'YXZ');
+  const text=g.use(g.target(view.camera.position,view.direction()));
+  if(!wasWon&&g.won){outcome();return;}
+  if(Object.values(g.gates).filter(Boolean).length>gate)audio.play('gate');
+  else if(held!==g.held)audio.play('pickup');
+  announce(text);
+}
 function frame(now) {
   raf=null;if(!active)return;
   const rawElapsed=(now-last)/1000,elapsed=Math.min(rawElapsed,0.1);last=now;acc+=elapsed;
   if(mode==='tour'&&tourTime>1)tourFrames.push(rawElapsed*1000);
+  const pad=mode==='play'?bindings.poll(mode):{};
+  if(!active)return;
+  if(bindings.usingPad||sim.game.run?.caught)mouse.reset();
+  else if(mode==='play')mouse.edgeTurn(now,elapsed);
   while(acc>=STEP) {
     if(mode==='tour')tourStep();
     else {
       const turn=(keys.has('ArrowLeft')?1:0)-(keys.has('ArrowRight')?1:0);
       const tilt=(keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0);
-      sim.yaw+=turn*1.5*STEP;sim.pitch=Math.max(-1.45,Math.min(1.45,sim.pitch+tilt*STEP));
+      if(!sim.game.run?.caught){
+        rotateView(sim,turn*1.66*STEP,tilt*STEP);
+        stickLook(sim,pad,settings,STEP);
+      }
       sim.game.magnet.view={fov:settings.fov,aspect:canvas.clientWidth/canvas.clientHeight};
-      sim.step({forward:keys.has('KeyW'),back:keys.has('KeyS'),left:keys.has('KeyA'),right:keys.has('KeyD'),run:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.delete('Space')});
+      sim.step({forward:keys.has('KeyW')||Math.max(0,pad.forward||0),back:keys.has('KeyS')||Math.max(0,-pad.forward||0),left:keys.has('KeyA')||Math.max(0,-pad.side||0),right:keys.has('KeyD')||Math.max(0,pad.side||0),run:pad.run||keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.delete('Space')});
     }
     acc-=STEP;saveClock+=STEP;
     if(saveClock>3&&mode==='play'){save();saveClock=0;}
     if(!active)break;
   }
-  view.render(sim,settings,elapsed,false,acc/STEP);$('location').textContent=locationName();
-  if(mode==='play')updateAim(now);
+  if(!active)return;
+  view.render(sim,mode==='tour'?tourSettings:settings,elapsed,false,acc/STEP);setText('location',locationName());
+  if(mode==='play'){
+    for(const e of sim.game.events.splice(0)){
+      audio.play(e.sound,sim);if(e.text)announce(e.text,false);
+      if(['return','slain','drop','secret','star','starlight'].includes(e.sound))save();
+    }
+    audio.step(sim);updateAim(now);
+  }
   if(active)raf=requestAnimationFrame(frame);
 }
 // One set of focus-scoped listeners; Classic lives in its own disposable iframe.
+function press(code){
+  if(mode==='classic')return;
+  if(code==='Escape'){
+    if(active)pause();
+    else if(mode==='map')closeMap();
+    else if(mode==='tools'){mode='pause';show('pause');}
+    else if(mode==='settings'&&$('control-layout').open)$('show-layout').click();
+    else if(mode==='settings')$('settings-back').click();
+    else if(mode==='setup')$('setup-back').click();
+    else if(mode==='pause')play(keyboardLook);
+    return;
+  }
+  if(code==='KeyM'&&['play','pause','map'].includes(mode)){mode==='map'?closeMap():openMap();return;}
+  if(code==='KeyG'&&['play','pause','map'].includes(mode)){openTools();return;}
+  if(!active||mode==='tour'||sim.game.run?.caught)return;
+  if(code==='Space'){keys.add('Space');if(sim.grounded)audio.play('hop');}
+  if(code==='KeyL'){settings.lantern=!settings.lantern;$('lantern').checked=settings.lantern;audio.play('lantern');persistSettings();}
+  if(code==='KeyB'){settings.breadcrumbs=!settings.breadcrumbs;$('breadcrumbs').checked=settings.breadcrumbs;persistSettings();}
+  if(code==='KeyF')sim.game.strike();
+  if(code==='KeyE')interact();
+  if(code==='KeyQ'||code==='KeyR'){
+    const old=sim.game.held;
+    announce(code==='KeyR'?sim.game.recover():sim.game.drop());
+    if(old!==sim.game.held)audio.play(code==='KeyR'?'pickup':'drop');
+  }
+}
+const toggleFullscreen=fullscreen();
 document.addEventListener('keydown',ev=>{
-  if(mode==='map'&&ev.code==='KeyM'&&!ev.repeat){ev.preventDefault();closeMap();return;}
-  if(mode==='classic'||['INPUT','SELECT'].includes(ev.target.tagName))return;
-  if(ev.code==='Escape'){if(active)pause();else if(mode==='map')closeMap();else if(mode==='tools'){mode='pause';show('pause');}return;}
-  if(ev.code==='KeyG'&&!ev.repeat&&['play','pause','map'].includes(mode)){ev.preventDefault();openTools();return;}
-  if(ev.code==='KeyM'&&!ev.repeat&&['play','pause','map'].includes(mode)){ev.preventDefault();mode==='map'?closeMap():openMap();return;}
-  if(!active||mode==='tour')return;
-  if(['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.code)){ev.preventDefault();if(!ev.repeat||ev.code!=='Space')keys.add(ev.code);}
-  if(ev.code==='KeyL'&&!ev.repeat){settings.lantern=!settings.lantern;$('lantern').checked=settings.lantern;persistSettings();}
-  if(ev.code==='KeyB'&&!ev.repeat){settings.breadcrumbs=!settings.breadcrumbs;$('breadcrumbs').checked=settings.breadcrumbs;persistSettings();}
-  if(ev.code==='KeyE'&&!ev.repeat){announce(sim.game.use(sim.game.target(view.camera.position,view.direction())));}
-  if(ev.code==='KeyQ'&&!ev.repeat){ev.preventDefault();announce(sim.game.drop());}
-  if(ev.code==='KeyR'&&!ev.repeat){ev.preventDefault();announce(sim.game.recover());}
+  if(!bindings||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  bindings.keyboard();
+  if(ev.code==='F10'){
+    ev.preventDefault();
+    if(!ev.repeat)toggleFullscreen();
+    return;
+  }
+  if(mode==='settings'&&bindings.remap(ev))return;
+  const code=bindings.code(ev.code);
+  if(code==='Enter'&&mode==='setup'&&ev.target.id==='seed'){$('begin').click();ev.preventDefault();return;}
+  if(code!=='Escape'&&mode!=='map'&&['INPUT','SELECT'].includes(ev.target.tagName))return;
+  if(active||mode==='map'&&code==='KeyM')ev.preventDefault();
+  if(!ev.repeat)press(code);
+  if(active&&mode==='play'&&code!=='Space')keys.add(code);
 });
-document.addEventListener('keyup',ev=>keys.delete(ev.code));
-document.addEventListener('mousemove',ev=>{
-  if(!active||mode!=='play'||document.pointerLockElement!==canvas)return;
-  sim.yaw-=ev.movementX*0.002*settings.sensitivity;
-  sim.pitch=Math.max(-1.45,Math.min(1.45,sim.pitch-ev.movementY*0.002*settings.sensitivity*(settings.invert?-1:1)));
+document.addEventListener('keyup',ev=>{if(bindings&&bindings.code(ev.code)!=='Space')keys.delete(bindings.code(ev.code));});
+// Wait for a real click before changing the menu layout. On pointerdown,
+// showing the keyboard options can move the target out from under the mouse.
+// Controller navigation also calls click() but generates an untrusted event.
+document.addEventListener('click',ev=>{if(ev.isTrusted)bindings?.keyboard();},true);
+const mouse=mouseControls(canvas,{
+  playing:()=>active&&mode==='play',
+  look(dx,dy){
+    if(sim.game.run?.caught)return;
+    if(bindings.usingPad&&Math.hypot(dx,dy)<2)return;
+    bindings.keyboard();
+    mouseLook(sim,dx,dy,settings);
+  },
+  press(code){bindings.keyboard();press(code);},
+  pause,
 });
-document.addEventListener('pointerlockchange',()=>{if(active&&mode==='play'&&!keyboardLook&&document.pointerLockElement!==canvas)pause('Mouse capture released. Click Resume when you are ready.');});
+$('drop-item').onclick=()=>{
+  if(!active||mode!=='play')return;
+  press('KeyQ');canvas.focus();
+};
 window.addEventListener('blur',()=>pause('Window focus lost. Exploration is paused.'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('Tab hidden. Exploration is paused.');});
 window.addEventListener('resize',()=>{if(!active)draw();if(mode==='map')drawOverhead($('overhead'),geometry,sim,$('map-view').value);});
 window.addEventListener('pagehide',()=>{if(sim)save();stopLoop();});
 canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();pause('Graphics context lost. Reload to resume from saved safe footing.');});
 canvas.addEventListener('webglcontextrestored',()=>{draw();});
-$('new-game').onclick=()=>{sim.game.reset();sim.teleport({...ENTRIES.ladder,yaw:.18,pitch:-.65});save();draw(true);play();};
-$('continue-game').onclick=()=>{const s=readSave(storage,sim);if(s&&restoreSave(sim,s)){draw(true);play();}};
-$('resume').onclick=()=>play(keyboardLook);
-const keyboardButton=document.createElement('button');keyboardButton.id='keyboard-play';keyboardButton.textContent='Play with keyboard look';keyboardButton.onclick=()=>play(true);$('resume').after(keyboardButton);
+$('new-game').onclick=()=>{
+  mode='setup';show('setup');$('seed').value='';
+  $('setup-note').textContent=readSave(checkpoints,sim)?'Starting replaces your current save. Use the same seed to replay the layout.':!storage?temporaryNote:'Use the same seed to replay a layout. Your progress saves in this browser.';
+  $('begin').focus();
+};
+let replaying=false;
+$('replay').onclick=()=>{
+  const r=sim.game.run;
+  if(!r)return;
+  stopLoop();audio.hush();$('new-game').click();replaying=true;
+  $('seed').value=r.seed;$('difficulty').value=r.mode;
+  $('setup-note').textContent='Use this layout again or change the seed. Starting replaces your completed journey.';
+};
+$('setup-back').onclick=()=>{
+  mode=replaying?'victory':'menu';replaying=false;show(mode);
+  if(mode==='victory')$('explore').focus();
+};
+$('begin').onclick=()=>{
+  const seed=$('seed').value.trim()||String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);
+  try{sim.game.newAdventure(seed,$('difficulty').value);}
+  catch(error){$('setup-note').textContent=error.message;return;}
+  beforePractice=null;replaying=false;started=true;$('walk-to').value='';settings.breadcrumbDestination='quest';settings.breadcrumbs=$('guide').checked;
+  $('breadcrumbs').checked=settings.breadcrumbs;$('breadcrumb-destination').value='quest';
+  persistSettings();noticeUntil=0;save();draw(true);play();audio.play('embark');
+};
+$('continue-game').onclick=()=>{
+  const s=readSave(checkpoints,sim);
+  if(s&&restoreSave(sim,s)){draw(true);play();}
+  else $('status').textContent='This checkpoint could not be restored. Start a new adventure to replace it.';
+};
+$('unstick').onclick=()=>{const message=sim.unstick();save();draw(true);play(keyboardLook);announce(message,false);};
+$('explore').onclick=()=>play(keyboardLook);
+$('finish').onclick=toMenu;
+$('resume').onclick=()=>play();
+$('pause-drop').onclick=()=>{play(keyboardLook);press('KeyQ');};
+$('keyboard-play').onclick=()=>play(true);
 $('pause-button').onclick=()=>pause();$('main-menu').onclick=toMenu;
-function openTools(){if(active)pause();stopLoop();mode='tools';show('tools');$('tool-result').textContent='Moves the original item into your hand. Anything you carry is put on clear floor nearby.';}
-for(const [id,anchor] of [['pause-tools','pause-map'],['map-tools','visit']]){const button=document.createElement('button');button.id=id;button.textContent='Give item · G';$(anchor).after(button);}
-$('play-help').lastElementChild.insertAdjacentHTML('beforeend',' &nbsp; <kbd>G</kbd> Give item');
-$('play-help').lastElementChild.insertAdjacentHTML('beforeend',' &nbsp; <kbd>B</kbd> Trail');
+// A real quest can be tried out freely in a disposable practice session.
+// Its autosave is never replaced by a jump or by retrieving a seated key.
+function checkpoint(){
+  return {version:geometry.version,player:sim.game.climb?.safe??(sim.grounded?{...sim.position,yaw:sim.yaw,pitch:sim.pitch}:sim.safePosition),game:sim.game.snapshot()};
+}
+function beginPractice(backup,protectReview=false){
+  if(beforePractice||!sim.game.run&&!protectReview)return;
+  beforePractice=backup;
+  if(sim.game.run)sim.game.run.assisted=true;
+}
+for(const [id,castle] of Object.entries(CASTLES)){
+  const button=document.createElement('button');
+  button.id='jump-'+id;button.textContent=castle.name;
+  button.onclick=()=>{
+    const backup=checkpoint();
+    if(!visitCastle(sim,id)){
+      $('jump-note').textContent='The approach is blocked. Choose another castle.';
+      return;
+    }
+    beginPractice(backup,true);
+    $('walk-to').value='';
+    bindings.reset();noticeUntil=0;
+    view.eyeY=null;draw(true);
+    play(keyboardLook);
+    announce('Practice · '+castle.name+' entrance',false);
+  };
+  $('castle-jumps').append(button);
+}
+function openTools(){
+  if(active)pause();
+  stopLoop();mode='tools';show('tools');
+  $('tool-result').textContent='Moves the original item into your hand and sets down what you carry.'+(sim.game.run?' This starts practice. Your saved quest stays intact.':'');
+}
+for(const [id,anchor] of [['pause-tools','pause-map'],['map-tools','visit']]){const button=document.createElement('button');button.id=id;button.innerHTML='Give item <kbd data-key="KeyG">G</kbd>';$(anchor).after(button);}
 $('pause-tools').onclick=openTools;$('map-tools').onclick=openTools;
 for(const [id,definition] of Object.entries(ITEM_DEFS))$('give-item').add(new Option(definition.name,id));
-$('give').onclick=()=>{const result=sim.game.giveItem($('give-item').value);save();draw(true);$('tool-result').textContent=result;};
+$('give').onclick=()=>{
+  const backup=checkpoint(),old=sim.game.held,result=sim.game.giveItem($('give-item').value);
+  if(sim.game.held!==old)beginPractice(backup);
+  save();draw(true);$('tool-result').textContent=result;
+};
 $('tools-back').onclick=()=>{mode='pause';show('pause');};
 $('tools-resume').onclick=()=>play(keyboardLook);
 $('menu-map').onclick=openMap;$('pause-map').onclick=openMap;$('map-back').onclick=closeMap;
 $('settings-button').onclick=openSettings;$('pause-settings').onclick=openSettings;
-$('settings-back').onclick=()=>{mode=settingsReturn;show(mode);draw();};
+$('control-layout').ontoggle=()=>{bindings.reset();};
+$('settings-back').onclick=()=>{mode=settingsReturn;bindings.reset();show(mode);draw();};
+
+// The 3D loop stops in menus. Keep controller navigation and release
+// detection running there, including on the very first title screen.
+setInterval(()=>{
+  if(mode==='play'||!bindings)return;
+  const pad=bindings.poll(mode);
+  if(mode==='map'){
+    const map=$('overhead'),cam=map.mapCamera;
+    if(map.usingPad!==bindings.usingPad)refreshMap();
+    if((pad.yaw||pad.pitch)&&map.mapScale){
+      cam.x-=pad.yaw*16/map.mapScale;
+      cam.z-=pad.pitch*16/map.mapScale;
+      map.redrawMap();
+    }
+  }
+},32);
+$('show-controls').checked=settings.reminders;
+$('show-controls').onchange=()=>{settings.reminders=$('show-controls').checked;persistSettings();};
+$('resolution').value=String(settings.resolution).replace(/^0\./,'.');
+$('resolution').onchange=()=>{settings.resolution=Number($('resolution').value);persistSettings();};
+$('volume').value=settings.volume;$('volume-value').textContent=Math.round(settings.volume*100)+'%';
+$('volume').oninput=()=>{
+  settings.volume=Number($('volume').value);$('volume-value').textContent=Math.round(settings.volume*100)+'%';
+  audio.volume(settings.volume);persistSettings();
+};
 function persistSettings(){try{storage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch{}draw();}
-for(const id of ['sensitivity','fov']) {
-  $(id).value=settings[id];$(`${id}-value`).textContent=id==='fov'?`${settings[id]}°`:settings[id].toFixed(1);
-  $(id).oninput=()=>{settings[id]=Number($(id).value);$(`${id}-value`).textContent=id==='fov'?`${settings[id]}°`:settings[id].toFixed(1);persistSettings();};
+for(const [id,unit] of Object.entries({sensitivity:'×',stickSpeed:'°/s',fov:'°'})) {
+  const slider=$(id);
+  const showValue=()=>setText(id+'-value',(id==='sensitivity'?settings[id].toFixed(1):settings[id])+unit);
+  slider.value=settings[id];showValue();
+  slider.oninput=()=>{settings[id]=Number(slider.value);showValue();persistSettings();};
 }
-const trailSettings=document.createElement('div');trailSettings.innerHTML='<label class="check"><input id="breadcrumbs" type="checkbox"> Breadcrumb trail · B</label><label>Trail destination<select id="breadcrumb-destination"></select></label>';$('settings-back').before(trailSettings);
 for(const [id,label] of Object.entries(BREADCRUMB_TARGETS))$('breadcrumb-destination').add(new Option(label,id));
 $('breadcrumb-destination').value=settings.breadcrumbDestination;$('breadcrumb-destination').onchange=()=>{settings.breadcrumbDestination=$('breadcrumb-destination').value;persistSettings();};
-for(const id of ['invert','lantern','breadcrumbs']){$(id).checked=settings[id];$(id).onchange=()=>{settings[id]=$(id).checked;persistSettings();};}
+bindings=controls(storage,press,()=>pause('Controller disconnected. Reconnect and press a button, or resume with the keyboard and mouse.'));
+for(const id of ['invert','lantern','breadcrumbs','motion','castleSigns']){$(id).checked=settings[id];$(id).onchange=()=>{settings[id]=$(id).checked;persistSettings();};}
 for(const [id,v] of Object.entries(MAP_VIEWS))$('map-view').add(new Option(v.title,id));
-$('map-view').onchange=()=>drawOverhead($('overhead'),geometry,sim,$('map-view').value);
-$('visit').onclick=()=>{sim.teleport(ENTRIES[$('entry').value]);draw(true);save();mode='pause';show('pause');$('pause-reason').textContent=`Review entry: ${ENTRIES[$('entry').value].title}. WASD moves; arrow keys also look around.`;};
+for(const [id,c] of Object.entries(CASTLES))$('walk-to').add(new Option(c.name,id));
+$('walk-to').onchange=()=>mapPage('local');
+$('clear-route').onclick=()=>{
+  $('walk-to').value='';
+  if($('overhead').fitRoute)mapPage('local');else refreshMap();
+  $('walk-to').focus();
+};
+$('fit-route').onclick=()=>mapPage('local',true);
+$('atlas-trail').add(new Option('Off','off'));
+for(const [id,label] of Object.entries(BREADCRUMB_TARGETS))$('atlas-trail').add(new Option(label,id));
+$('atlas-trail').onchange=()=>{
+  const dest=$('atlas-trail').value;
+  settings.breadcrumbs=dest!=='off';
+  if(settings.breadcrumbs)settings.breadcrumbDestination=dest;
+  $('breadcrumbs').checked=settings.breadcrumbs;
+  $('breadcrumb-destination').value=settings.breadcrumbDestination;
+  $('walk-to').value='';
+  persistSettings();
+  if($('overhead').fitRoute)mapPage('local');else refreshMap();
+};
+$('locate').onclick=()=>mapPage('local');
+$('fit-area').onclick=()=>mapPage(currentMap());
+$('zoom-in').onclick=()=>$('overhead').zoomMap(1.5);
+$('zoom-out').onclick=()=>$('overhead').zoomMap(1/1.5);
+$('map-view').onchange=()=>mapPage($('map-view').value);
+$('visit').onclick=()=>{
+  const entry=ENTRIES[$('entry').value];
+  beginPractice(checkpoint());
+  sim.teleport(entry);draw(true);save();mode='pause';show('pause');
+  $('pause-reason').textContent='Reviewing '+entry.title+'. '+(beforePractice?practiceNote:'Use the arrow keys to look around.');
+};
 $('classic').onclick=()=>{
   active=false;stopLoop();leaveCapture();save();mode='classic';show('classic-panel');
   const iframe=document.createElement('iframe');iframe.src=`${import.meta.env.BASE_URL}debug.html`;iframe.title='Classic Adventure original engine';$('classic-host').replaceChildren(iframe);iframe.onload=()=>{
@@ -169,34 +549,55 @@ $('classic').onclick=()=>{
 };
 $('classic-back').onclick=()=>{$('classic-host').replaceChildren();toMenu();};
 
+// The tour has its own world and controls. A mid-climb save, a player's
+// inventory and their lighting preferences survive even an interrupted tour.
+let tourSettings,tourSim;
 const tour=[
-  {entry:'approach',seconds:13,label:'Yellow approach → roofed gatehouse',input:{forward:true}},
-  {entry:'stair',seconds:2.7,label:'Six physical risers → upper landing',input:{forward:true}},
-  {entry:'stair',seconds:2.7,label:'Descend the stair on continuous footing',start:{...ENTRIES.stair,y:1.11,z:219,yaw:Math.PI},input:{forward:true}},
-  {entry:'blue',seconds:3,label:'Blue labyrinth · source room L06',input:{forward:true}},
-  {entry:'blue',seconds:3,label:'Independent look inside the blue maze',turn:0.4,input:{}},
-  {entry:'dark',seconds:3,label:'Lantern reach and dark-object visibility',input:{forward:true}},
+  {start:[171.5,.03,247.5,0,.06],seconds:4,label:'Yellow Castle · Bring the chalice back to the sun.'},
+  {start:[130.5,.03,243.5,0,.09],seconds:3.5,item:'ladder',label:'Blue maze · A ladder can take you over the low walls.'},
+  {start:[208.5,.03,257.5,Math.PI,-.32],seconds:4,label:'Eastern stairs · Carry your light underground.'},
+  {start:[258,-5.17,335,0,-.12],seconds:3.1,walk:2.3,label:'Purple room · Find three stars to brighten the lantern.'},
+  {start:[163.5,-5.17,337,0,.075],seconds:3,walk:1.07,label:'White Castle · Beyond this arch lies a second maze.'},
+  {start:[90.5,.03,161,0,.12],seconds:3.5,walk:3.2,item:'black-key',label:'Black Castle · Each gate needs its own key.'},
+  {start:[90.5,.03,135.5,0,-.06],seconds:3,walk:1.4,item:'sword',strike:1.4,label:'Rhindle · Strike as the jaws open, or dodge to the side.'},
+  {start:[171.5,.03,205,0,-.08],seconds:3.6,walk:1.7,item:'chalice',label:'The sun altar · One free hand. One last journey home.'},
 ];
 function startTour() {
-  beforeTour={version:geometry.version,player:sim.game.climb?.safe??(sim.grounded?{...sim.position,yaw:sim.yaw,pitch:sim.pitch}:sim.safePosition),game:sim.game.snapshot()};
-  const key=sim.game.items['yellow-key'];key.state='seated';key.gateId='G-Y';delete key.position;sim.game.gates['G-Y']=true;sim.setGate('G-Y',true);
+  if(beforeTour||!tourSim)return;
+  beforeTour=sim;sim=tourSim;
+  tourSettings={...settings,breadcrumbs:false,lantern:true};
+  audio.start();audio.volume(settings.volume);audio.play('embark');
   stopLoop();leaveCapture();tourTime=0;tourStage=-1;tourElapsed=0;tourFrames=[];tourResolution=`${canvas.width} × ${canvas.height}`;active=true;mode='tour';show('tour-panel');startLoop();
 }
 function tourStep() {
   if(tourStage<0){tourStage=0;enterTourStage();}
   const stage=tour[tourStage];
-  if(stage.turn)sim.yaw+=stage.turn*STEP;
-  sim.step(stage.input);tourTime+=STEP;tourElapsed+=STEP;
+  if(stage.strike&&tourElapsed<stage.strike&&tourElapsed+STEP>=stage.strike)sim.game.strike();
+  sim.step({forward:tourElapsed<(stage.walk??stage.seconds)});
+  for(const e of sim.game.events.splice(0))audio.play(e.sound,sim);
+  audio.step(sim);tourTime+=STEP;tourElapsed+=STEP;
   if(tourElapsed>=stage.seconds){tourStage++;tourElapsed=0;if(tourStage>=tour.length){endTour();return;}enterTourStage();}
 }
-function enterTourStage(){const stage=tour[tourStage];sim.teleport(stage.start??ENTRIES[stage.entry]);view.eyeY=null;$('tour-label').textContent=stage.label;}
-function endTour(){active=false;stopLoop();if(beforeTour){restoreSave(sim,beforeTour);beforeTour=null;}mode='menu';show('menu');draw(true);
+function enterTourStage(){
+  const stage=tour[tourStage],[x,y,z,yaw,pitch]=stage.start;
+  sim.game.newAdventure(1);
+  sim.teleport({x,y,z,yaw,pitch});
+  sim.game.run.grace=stage.strike?0:8;
+  if(stage.item)sim.game.giveItem(stage.item);
+  view.eyeY=null;
+  $('tour-label').textContent=stage.label;
+}
+function endTour(){
+  if(!beforeTour)return;
+  active=false;stopLoop();audio.hush();
+  sim=beforeTour;beforeTour=null;audio.distance=sim.distance;audio.next=0;audio.flap=0;
+  mode='menu';show('menu');draw(true);
   const sorted=[...tourFrames].sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length*.5)],p95=sorted[Math.floor(sorted.length*.95)];
   tourReport=sorted.length?`${tourTime.toFixed(1)} s review · ${(1000/median).toFixed(0)} median fps · ${p95.toFixed(1)} ms p95 · ${tourResolution} render pixels`:'';
   $('status').textContent=tourReport;if(recording&&recording.state!=='inactive')recording.stop();}
 $('tour-button').onclick=startTour;$('tour-stop').onclick=endTour;
 if(import.meta.env.DEV) {
-  const recordButton=document.createElement('button');recordButton.id='record-tour';recordButton.className='text-button';recordButton.textContent='Record guided walk →';$('tour-button').after(recordButton);
+  const recordButton=document.createElement('button');recordButton.id='record-tour';recordButton.className='text-button';recordButton.textContent='Record walk';recordButton.disabled=true;$('tour-button').parentElement.append(recordButton);
   recordButton.onclick=()=>{
     if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Recording is unavailable in this browser.';return;}
     recordedChunks=[];const stream=canvas.captureStream(30);recording=new MediaRecorder(stream,{mimeType:'video/webm',videoBitsPerSecond:2500000});
@@ -207,7 +608,9 @@ if(import.meta.env.DEV) {
 }
 async function boot() {
   try {
-    sim=await createSimulation(geometry);view=new GameRenderer(canvas,geometry,settings);draw(true);refreshContinue();
+    sim=await createSimulation(geometry);view=new GameRenderer(canvas,geometry,settings);
+    const prior=readSave(checkpoints,sim);if(prior)restoreSave(sim,prior);
+    accessFor(sim);await view.ready;draw(true);refreshContinue();
     for(const r of geometry.rooms) {
       const y=geometry.levels[r.level]+.03,candidates=[];
       for(let x=r.x+1;x<r.x+r.w-1;x++)for(let z=r.y+1;z<r.y+r.h-1;z++){
@@ -228,7 +631,22 @@ async function boot() {
       for(const [id,entry] of entries)group.append(new Option(entry.title,id));$('entry').append(group);
     }
     $('entry').value='approach';
-    initialButtons.forEach(id=>$(id).disabled=false);$('status').textContent='Ready to explore.';
+    initialButtons.forEach(id=>$(id).disabled=id==='tour-button');$('status').textContent='';
+    createSimulation(geometry).then(t=>{
+      tourSim=t;$('tour-button').disabled=false;
+      if($('record-tour'))$('record-tour').disabled=false;
+    }).catch(()=>{$('tour-button').hidden=true;});
+    try{if(!prior&&storage.getItem(SAVE_KEY))$('status').textContent='The saved journey is incompatible. Start a new game to replace it.';}
+    catch{$('status').textContent='Storage is unavailable. Keep this tab open to retain your progress.';}
+    // A link to a layout is an invitation. Never replace the current save
+    // until the player explicitly starts, including on browser reload.
+    const link=new URL(location.href),seed=link.searchParams.get('seed')?.trim().slice(0,40);
+    if(seed){
+      $('new-game').click();
+      $('seed').value=seed;
+      link.searchParams.delete('seed');
+      history.replaceState(history.state,'',link);
+    }
   } catch(e) {
     console.error(e);$('status').textContent=`The 3D preview could not start. A desktop browser with WebGL 2 is required. ${e.message}`;
     // Classic remains usable even if the GPU or WebAssembly cannot start.

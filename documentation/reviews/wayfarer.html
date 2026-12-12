@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure · A guide to the kingdom</title>
+<meta name="theme-color" content="#0d1519">
+<link rel="icon" type="image/svg+xml" href="../../crest.svg">
+<style>
+:root{color-scheme:dark;--gold:#f4d491;--dull:#c4a063;--paper:#f6eedb;--line:#b69d663b;--soft:#bfcfce}
+*{box-sizing:border-box}
+body{background:linear-gradient(#142229,#0c1419 640px,#111d21);color:var(--soft);margin:0;font:16px/1.62 "Segoe UI",sans-serif}
+main,footer,header{width:min(1110px,90%);margin-inline:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+header{padding:24px 0}footer{font-size:14px;padding:42px 0 60px;border-top:1px solid var(--line)}
+a{color:var(--gold);text-underline-offset:4px}a:hover{color:#fff7db}a:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:6px}
+.brand{font:24px Georgia,serif;color:var(--paper);text-decoration:none}
+.brand span{color:var(--gold);margin-right:6px}nav{display:flex;flex-wrap:wrap;gap:12px 25px;font-size:14px}
+nav a{text-decoration:none}
+.hero{position:relative;min-height:450px;display:flex;align-items:center;border:1px solid var(--line);isolation:isolate;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(wayfarer-yellow.jpg) center right /auto 100% no-repeat}
+.hero:after{background:linear-gradient(90deg,#0a161c 11%,#091419f2 25%,#091319af 42%,transparent 62%),linear-gradient(0deg,#080b0e6b,transparent 23%)}
+.intro{padding:50px clamp(20px,4vw,62px);width:min(100%,490px);color:#d9dfdb}
+h1,h2,h3{font:normal clamp(27px,3.4vw,43px)/1.13 Georgia,serif;color:var(--paper);text-wrap:balance;margin:0 0 18px}
+h1{font-size:clamp(40px,5.1vw,65px);letter-spacing:-.04em}
+h3{font-size:24px;margin:16px 0 7px}
+h3 a{text-decoration:none}
+.intro p:not(.over){max-width:324px}
+.over{font-size:11px;font-weight:700;letter-spacing:.23em;color:var(--gold);text-transform:uppercase;margin:0 0 15px}
+.cta{background:var(--gold);color:#141d20;display:inline-block;padding:12px 22px;text-decoration:none;font-weight:650;border-radius:3px;margin:8px 0}
+.cta:hover{background:var(--paper);color:#131516}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+strong{color:var(--paper);font-weight:600}
+figure{margin:0}
+figcaption{color:#9db7b6;font-size:13px;margin-top:8px}
+img{width:100%;height:auto;display:block;aspect-ratio:16/9;border:1px solid var(--line);border-radius:3px}
+.routes,.two,.spread{display:grid;gap:26px}
+.routes{grid-template-columns:repeat(3,1fr);margin-top:24px}
+.two{grid-template-columns:1fr 1fr;gap:38px}
+.spread{grid-template-columns:1.15fr 1fr;align-items:center;gap:42px}
+section p{max-width:74ch}
+dl{margin:0}
+.row{display:grid;grid-template-columns:130px 1fr;padding:10px 0;border-top:1px solid var(--line)}
+dt{color:var(--paper)}dd{margin:0}
+kbd{display:inline-block;text-align:center;font:14px "Segoe UI",sans-serif;min-width:22px;padding:2px 6px;border:1px solid #ceb77b74;background:#1a2c31;color:var(--gold);border-radius:3px}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;color:var(--gold);font-size:18px}details[open] summary{margin-bottom:20px}
+details>p{max-width:82ch}
+details img{max-width:760px}
+.discreet{font-size:14px;color:#a8bcbb}
+#seeds{padding-top:38px}
+#seeds h2{margin-bottom:10px}
+@media(max-width:890px){
+ .hero:before{background-size:cover;background-position:56% center}
+ .hero:after{background:linear-gradient(90deg,#080f15e8 10%,#090f18b5 54%,#07101821)}
+ .two,.spread{grid-template-columns:1fr;gap:24px}
+ .routes{gap:16px}.row{grid-template-columns:111px 1fr}
+ .spread figure{order:1}
+}
+@media(max-width:690px){
+ header{padding:14px 0}.brand{width:100%}
+ section{padding:34px 0}.routes{grid-template-columns:1fr;gap:28px}
+ .hero{min-height:0}.intro{padding:32px 19px}
+ .hero:after{background:#0a1418ad}.hero:before{background-position:64% center}
+ nav{gap:15px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><a href="../../index.html" class="brand"><span>✦</span> Adventure</a>
+<nav aria-label="Guide"><a href="#seeds">Journeys</a><a href="#controls">Controls</a><a href="#directions">Directions</a><a href="#roads">Roads</a><a href="#secrets">Secrets</a></nav></header>
+<main>
+<div class="hero">
+  <div class="intro">
+    <p class="over">The continuous kingdom</p>
+    <h1>Bring the<br>chalice home</h1>
+    <p>Three gates stand between you and the chalice. With one hand free, every key you pick up means leaving something else behind.</p>
+    <a class="cta" href="../../index.html?seed=1">Try seed 1 &nbsp; →</a>
+    <p class="discreet"><a href="../../index.html">Open the title screen</a> to resume a save.</p>
+  </div>
+</div>
+<section id="seeds">
+  <h2>Choose a journey</h2>
+  <p>Each link opens setup. Use <strong>Gentle</strong> for a first look or leave <strong>Adventure</strong> selected for a quicker bite. Your old save stays in place until you select <strong>Enter the kingdom</strong>.</p>
+  <div class="routes">
+    <article><a aria-label="Set up seed 1" href="../../index.html?seed=1"><img src="wayfarer-west.jpg" alt="A blue stone arch on the road leading west"></a>
+      <h3><a href="../../index.html?seed=1">1 · The long way home ↗</a></h3><p>Start with Yellow. Keep your eye on the blue arches when you head west. This journey needs the folding ladder.</p></article>
+    <article><a aria-label="Set up seed 4" href="../../index.html?seed=4"><img src="wayfarer-black.jpg" alt="Black Castle with its square crest"></a>
+      <h3><a href="../../index.html?seed=4">4 · Black gates first ↗</a></h3><p>Enter the Blue Maze early. The yellow key is locked away in Black Castle. Try finishing with no ladder at all.</p></article>
+    <article><a aria-label="Set up seed 5" href="../../index.html?seed=5"><img src="wayfarer-whiteHall.jpg" alt="White Castle's blue banners beneath a silver vault"></a>
+      <h3><a href="../../index.html?seed=5">5 · The white vault ↗</a></h3><p>Find your way from Yellow to Black, then descend into the gold labyrinth. Save room on your return trip for the chalice.</p></article>
+  </div>
+</section>
+<section class="spread">
+  <figure><img src="wayfarer-dragon.jpg" alt="A golden dragon facing a player holding a sword and lantern"><figcaption>Yorgle patrols the road west of Yellow Castle.</figcaption></figure>
+  <div><p class="over">The three guardians</p><h2>Wait for the jaws to open</h2>
+    <p>The growl tells you which side to watch. As sparks gather, step sideways. The dragon has committed to its lunge. Use the pause after the bite to get past.</p>
+    <p>Carrying the sword? Face the dragon and press <kbd>F</kbd> when the close strike prompt appears. One clean hit clears that stretch for the rest of the journey.</p>
+    <p>Getting caught sends you back outside Yellow. Open gates and defeated dragons stay that way. Look at your feet for the item you carried.</p></div>
+</section>
+<section id="controls" class="two">
+  <div><p class="over">Default controls</p><h2>Keep moving</h2>
+    <dl>
+      <div class="row"><dt><kbd>W A S D</kbd></dt><dd>Walk. Use the mouse or arrows to look.</dd></div>
+      <div class="row"><dt><kbd>Shift</kbd> <kbd>Space</kbd></dt><dd>Hold Shift to run. Space hops a low obstacle.</dd></div>
+      <div class="row"><dt><kbd>E</kbd> or right click</dt><dd>Pick up, swap or use. Aim down to choose between items. Face a gate, crossing or pedestal to use what you carry.</dd></div>
+      <div class="row"><dt><kbd>Q</kbd> or middle click</dt><dd><strong>Drop your item.</strong> You can also choose Drop from the pause menu.</dd></div>
+      <div class="row"><dt><kbd>F</kbd> or left click</dt><dd>Strike or scare off the bat.</dd></div>
+      <div class="row"><dt><kbd>W</kbd> <kbd>S</kbd> <kbd>R</kbd></dt><dd>Cross a ladder, reverse or fold it.</dd></div>
+      <div class="row"><dt><kbd>L</kbd> <kbd>B</kbd></dt><dd>Switch the lantern or floor trail on and off.</dd></div>
+      <div class="row"><dt><kbd>M</kbd> <kbd>Esc</kbd></dt><dd>Open or close the atlas. Esc pauses.</dd></div>
+      <div class="row"><dt><kbd>F10</kbd></dt><dd>Enter or exit full screen. You can also pause and choose <strong>Exit full screen</strong>.</dd></div>
+    </dl>
+    <h3>Playing with an Xbox controller</h3>
+    <p>Press a button with the game in focus. The hints change to match your controller. In menus use the D-pad to move or adjust a setting, A to choose and B to go back.</p>
+    <dl>
+      <div class="row"><dt><kbd>LS</kbd> <kbd>RS</kbd></dt><dd>Move with the left stick and look with the right.</dd></div>
+      <div class="row"><dt><kbd>X</kbd> <kbd>B</kbd></dt><dd>X picks up, swaps or uses. <strong>B drops your item.</strong></dd></div>
+      <div class="row"><dt><kbd>Y</kbd> <kbd>A</kbd></dt><dd>Y folds the ladder. A jumps.</dd></div>
+      <div class="row"><dt><kbd>RT</kbd> <kbd>LB</kbd></dt><dd>RT strikes. Hold LB to run.</dd></div>
+      <div class="row"><dt><kbd>RB</kbd> <kbd>D-pad ↑</kbd></dt><dd>Toggle the lantern or floor trail.</dd></div>
+      <div class="row"><dt><kbd>View</kbd> <kbd>Menu</kbd></dt><dd>View opens the atlas. Menu pauses.</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h3>Finding a comfortable turn speed</h3>
+    <p>Under <strong>Settings</strong>, tune mouse sensitivity and right stick speed separately. At full tilt, the stick starts at 105° per second. Nudge it gently for fine aim. Open <strong>Xbox layout, mouse &amp; keyboard controls</strong> to test the sticks and buttons on a live diagram or change a key. Press <kbd>B</kbd> to leave the diagram.</p>
+    <p>If your cursor stays visible, move to the edge of the window to keep turning. Pull back to stop. You can also hold Alt to move the free cursor without turning.</p>
+    <h3>When the bat circles</h3>
+    <p>You have 2.6 seconds to strike with <kbd>F</kbd>, left click or <kbd>RT</kbd>, or grab the item. Missed it? Chase the violet sparks. The bat drops its prize within 7.5 metres of where it picked it up, sooner if you catch up. It can only take loose gear.</p>
+    <h3>Crossing a wall</h3>
+    <p>Look for two brass arrows pointing up. Face the low wall with the folded ladder, press <kbd>E</kbd> or <kbd>X</kbd> and walk forward. Hold <kbd>W</kbd> or push the left stick forward until both feet touch the floor. You can carry treasure across. Press <kbd>R</kbd> or <kbd>Y</kbd> at either foot to fold and take the ladder. Like any pickup, it automatically sets your previous item down nearby and tells you where to find it.</p>
+    <h3>Lost your bearings?</h3>
+    <p>With a controller, press <kbd>View</kbd> to open the atlas. Pan with the right stick, zoom with <kbd>LB</kbd> and <kbd>RB</kbd>, and press <kbd>Y</kbd> to recenter. Use <kbd>B</kbd> to return to play with your gear.</p>
+    <p>Press <kbd>M</kbd> to see your hallway. The blue arrow shows which way you face. Light corridors are reachable on foot, gray ones are cut off, red gates are locked, teal stripes mark stairs and amber stripes mark ladder walls. Pick a gate under <strong>Walking directions</strong> to draw a blue route without the ladder. Choose <strong>Show full route</strong> for the entire walk or <strong>Recenter</strong> to return to your position.</p>
+    <p>Choose <strong>Floor trail → Current quest</strong> for your next objective, or choose the sword, ladder or magnet for a detour. Castle directions leave your floor trail alone. Clear the castle selection to see the trail on the map again. A magnet pulls visible items over low walls when there is room above them.</p>
+  </div>
+</section>
+<section id="directions">
+  <p class="over">Finding your way</p><h2>Which way do I turn?</h2>
+  <p>The signs point left or right as you approach. The map always keeps north at the top. Look at the tip of your blue arrow first. Select a picture to see it at full size.</p>
+  <h3>Blue Maze · facing north</h3>
+  <div class="two">
+    <figure><a href="wayfarer-blue-sign.jpg"><img loading="lazy" src="wayfarer-blue-sign.jpg" alt="Black Castle sign pointing left on the blue wall"></a>
+      <figcaption>At the first junction, turn left for Black Castle.</figcaption></figure>
+    <figure><a href="wayfarer-blue-map.jpg"><img loading="lazy" src="wayfarer-blue-map.jpg" alt="Blue route heading west around the low wall in Blue 08"></a>
+      <figcaption>The blue line runs west. Leave the striped wall on your right.</figcaption></figure>
+  </div>
+  <h3>Gold labyrinth · facing south</h3>
+  <div class="two">
+    <figure><a href="wayfarer-gold-sign.jpg"><img loading="lazy" src="wayfarer-gold-sign.jpg" alt="White Castle sign pointing right at the end of the stair hall"></a>
+      <figcaption>After descending the stairs, turn right for White Castle.</figcaption></figure>
+    <figure><a href="wayfarer-gold-map.jpg"><img loading="lazy" src="wayfarer-gold-map.jpg" alt="Heading arrow pointing down with the White Castle route turning west"></a>
+      <figcaption>You're facing south, so that right turn takes you left on the map.</figcaption></figure>
+  </div>
+</section>
+<section id="roads">
+  <p class="over">Distance and scale</p><h2>Read the road</h2>
+  <p>The main road has shrunk from 245 to 108 metres. A maze marks the western turn, a sun marks Yellow and a star marks the stairs down. Holding a straight course with Shift builds speed on clear ground. Turns, stairs and nearby dragons bring you back to a controlled run.</p>
+  <div class="two">
+    <div><h3>Running from the forecourt</h3>
+      <dl>
+        <div class="row"><dt>18 m</dt><dd>About 2.7 seconds north to Yellow’s gate.</dd></div>
+        <div class="row"><dt>37 m</dt><dd>About 5 seconds east to the turn for the lower stairs. Pass beside the low stone.</dd></div>
+        <div class="row"><dt>41 m</dt><dd>Under 8 seconds west to the Blue Maze turn on a clear run.</dd></div>
+      </dl>
+    </div>
+    <div><h3>Inside the mazes</h3>
+      <p>Turn on <strong>Settings → Castle direction signs</strong> to follow the walking route through either maze. Black and White arrows lead to the gates. Yellow arrows lead home. Try the <strong>Black Castle · blue maze walk</strong> trail first. The ladder shortcut uses a different crossing. The White Castle entrance trail begins at the stairs. These trails stay in place so you can pick them up partway through.</p>
+      <p class="discreet">Distances are measured in the game. A fight or a wrong turn will add time.</p>
+    </div>
+  </div>
+</section>
+<section class="spread">
+  <div><p class="over">Optional discovery</p><h2>Three lights below</h2>
+    <p>Walk through a floating star in each of the Blue, Purple and Orange rooms. Each one lights a jewel in the lantern. Collect all three to extend its reach from 13 to 22 metres.</p>
+    <p>The stars leave your carrying hand free. To follow them, choose <strong>Optional · lantern stars</strong> in the atlas. Switch back to <strong>Current quest</strong> when you are done.</p></div>
+  <figure><img loading="lazy" src="wayfarer-star.jpg" alt="A star suspended above the purple room's mosaic"></figure>
+</section>
+<section class="two">
+  <figure><img loading="lazy" src="wayfarer-red.jpg" alt="Red dragon at the door to the Black Castle maze"><figcaption>Rhindle guards the north hall. Watch the doorway behind him.</figcaption></figure>
+  <figure><img loading="lazy" src="wayfarer-light.jpg" alt="The green dragon lit by the fully restored lantern"><figcaption>Grundle waits below ground. A full lantern reveals him sooner.</figcaption></figure>
+</section>
+<section class="spread" id="secrets">
+  <figure><img loading="lazy" src="wayfarer-home.jpg" alt="The chalice and the inlaid sun pedestal in Yellow Castle"></figure>
+  <div><p class="over">Back in Yellow</p><h2>One last stop</h2>
+    <p>Stand close to the sun pedestal. Lower your aim and press <kbd>E</kbd> with the chalice. Your finish time locks in and the roads become quiet. Select <strong>Keep exploring</strong> to look for a hidden room.</p>
+    <details><summary>A hint for the secret</summary><p>Climb the short staircase inside Yellow Castle. Read the inscription on the landing. A ladder helps with the next part.</p></details>
+    <details><summary>Reveal the chamber and dedication</summary>
+      <p>Carry the folding ladder to the low wall in the western recess of Black Castle. Pick up the Magic Dot and climb back with it. Take it to the comet at the eastern end of the road. Face the seal, press E and walk to the far wall.</p>
+      <img loading="lazy" src="wayfarer-plaque.jpg" alt="An illuminated gold plaque reading Created by Jim Berry">
+    </details></div>
+</section>
+<section><h2>Take a break</h2>
+  <p>Pause or change tabs to save. Continue from the same browser and address. An interrupted climb resumes at the safe end you started from. If a wall catches you, try <strong>Esc → Step back to safety</strong>.</p>
+  <p>Choose <strong>Settings → Teleport to a castle</strong> for a practice visit right outside any gate. You keep your gear and the locks stay as you left them. Use <strong>Visit</strong> in the atlas for other locations or <kbd>G</kbd> to try equipment. Return to the title and choose <strong>Continue</strong> to get your saved quest back. If the browser blocks storage, keep the tab open.</p>
+  <a class="cta" href="../../index.html">Open Adventure &nbsp; →</a>
+</section>
+</main>
+<footer><span>December 2026 · In-game views with the interface hidden</span><span><a href="kingdom-overhead.svg">Overhead plan</a> &nbsp; · &nbsp; <a href="index.html?milestone=3">Earlier review</a></span></footer>
+</body>
+</html>

@@ -1,31 +1,272 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152126"><title>Adventure · The Continuous Kingdom</title><link rel="icon" href="data:,"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#152126"><title>Adventure · The Continuous Kingdom</title><link rel="icon" type="image/svg+xml" href="/crest.svg"></head>
 <body>
   <canvas id="world" aria-label="First-person Adventure world" tabindex="0"></canvas>
   <div id="vignette" aria-hidden="true"></div>
-  <header id="hud" hidden><div class="wordmark">A<span>ADVENTURE</span></div><div><div id="location">Yellow approach</div><div id="inventory">Hand empty</div><div id="objective"></div></div><button id="pause-button" class="small">Pause <kbd>Esc</kbd></button></header>
+  <header id="hud" hidden>
+    <div class="wordmark">A<span>ADVENTURE</span></div>
+    <div>
+      <div id="location">Yellow approach</div>
+      <div class="hand"><div id="inventory">Hand empty</div>
+        <button id="drop-item" hidden title="Drop what you carry here"><kbd data-key="KeyQ">Q</kbd> Drop</button>
+      </div>
+      <div id="objective"></div>
+    </div>
+    <div class="hud-menu">
+      <button id="pause-button" class="small">Pause <kbd data-key="Escape">Esc</kbd></button>
+      <button id="leave-screen" data-fullscreen hidden>Exit full screen</button>
+    </div>
+  </header>
   <div id="crosshair" hidden aria-hidden="true">+</div>
-  <div id="breadcrumb-status" hidden></div>
+
   <div id="compass" hidden role="img" aria-label="Compass. North at top; red arrow shows heading.">
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#102028bb" stroke="#d9d2b77f"/><g fill="#f3eee0" font-size="9" font-family="sans-serif" text-anchor="middle"><text x="32" y="12">N</text><text x="55" y="35">E</text><text x="32" y="60">S</text><text x="9" y="35">W</text></g><g id="compass-needle"><path d="M32 17 26 32 38 32Z" fill="#ed5750"/><path d="M32 47 26 32 38 32Z" fill="#f3eee0"/><circle cx="32" cy="32" r="3" fill="#d6c49c"/></g></svg><span id="compass-heading" hidden>N</span>
   </div>
-  <section id="tools" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TESTING TOOLS</p><h2>Give item</h2><label>Move an existing item here<select id="give-item"></select></label><p id="tool-result" role="status"></p><button id="give" class="primary">Give item</button><button id="tools-resume">Resume exploration</button><button id="tools-back">Back to pause</button><p class="muted">Shortcut: G during play. Used keys can be retrieved without closing their gates. Retrieving the returned chalice lets you test its return again.</p></div></section>
-  <div id="prompt" role="status"></div>
-  <footer id="play-help" hidden><span><kbd>W A S D</kbd> Walk &nbsp; <kbd>Shift</kbd> Run &nbsp; <kbd>Space</kbd> Hop</span><span><kbd>E</kbd> Use &nbsp; <kbd>Q</kbd> Drop &nbsp; <kbd>R</kbd> Recover ladder &nbsp; <kbd>L</kbd> Lantern &nbsp; <kbd>M</kbd> Map</span></footer>
+  <section id="tools" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TESTING TOOLS</p><h2>Give item</h2><label>Move an existing item here<select id="give-item"></select></label><p id="tool-result" role="status"></p><button id="give" class="primary">Give item</button><button id="tools-resume">Resume exploration</button><button id="tools-back">Back to pause</button><p class="muted"><span data-keyboard-only>Press <kbd data-key="KeyG">G</kbd> during play. </span>Used keys can be retrieved without closing their gates. Retrieving the returned chalice lets you test its return again.</p></div></section>
+  <div id="danger" hidden role="alert"></div>
+  <div id="wayfinding">
+    <div id="prompt" role="status"></div>
+    <div id="breadcrumb-status" hidden></div>
+  </div>
+  <footer id="play-help" hidden aria-label="Controls">
+    <span><kbd data-key="Move">W A S D</kbd> Walk</span>
+    <span><kbd data-key="Look">Mouse</kbd> Look</span>
+    <span class="extra"><kbd data-key="ShiftLeft">Shift</kbd> Run</span>
+    <span class="extra"><kbd data-key="Space">Space</kbd> Jump</span>
+    <span><i class="mouse-left" aria-label="Left click"></i><kbd data-key="KeyF">F</kbd> Strike</span>
+    <span><i class="mouse-right" aria-label="Right click"></i><kbd data-key="KeyE">E</kbd> Pick up / use</span>
+    <span><i class="mouse-middle" aria-label="Middle click"></i><kbd data-key="KeyQ">Q</kbd> Drop</span>
+    <span><kbd data-key="KeyR">R</kbd> Fold ladder</span>
+    <span class="extra"><kbd data-key="KeyL">L</kbd> Lantern</span>
+    <span class="extra"><kbd data-key="KeyB">B</kbd> Trail</span>
+    <span><kbd data-key="KeyM">M</kbd> Map</span>
+  </footer>
+  <p id="screen-note" role="status" hidden></p>
   <main id="menu" class="overlay">
+    <div class="hero"></div>
+    <div class="menu-display">
+      <span data-pad-status>Press a button on your Xbox controller to connect</span>
+      <button id="menu-fullscreen" class="small" data-fullscreen>Full screen</button>
+    </div>
     <section class="menu-card">
-      <p class="eyebrow">THE CONTINUOUS KINGDOM</p><h1>Adventure<span>A familiar world.<br>A different perspective.</span></h1>
-      <p id="menu-description">Explore all three castles, the blue labyrinth and the underground passages as one continuous kingdom. The familiar ladder circuit remains available; items use a fixed review arrangement.</p>
-      <div class="actions"><button id="new-game" class="primary">New Adventure <span>↗</span></button><button id="continue-game" hidden>Continue exploration</button><button id="classic">Classic Adventure</button><button id="settings-button">Settings <span>⚙</span></button></div>
-      <p class="build-note">THE COMPLETE KINGDOM · MILESTONE 3<br><span>Keyboard & mouse · full map blockout · creatures follow later</span></p>
-      <p id="status" role="status">Preparing the kingdom…</p>
+      <div class="crest" aria-hidden="true">
+        <svg width="80" height="64" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M27 15h26c0 15-4 21-13 21s-13-6-13-21Zm13 21v9m-8 3h16M26 20h-7q0 11 12 11m23-11h7q0 11-12 11M12 8v22q0 17 28 30 28-13 28-30V8L52 11 40 3l-12 8Z"/>
+          <path fill="currentColor" d="m40 19 4 6-4 6-4-6zM36 44h8l3 3H33z"/>
+        </svg>
+      </div>
+      <h1>Adventure</h1>
+      <p class="subtitle">THE CONTINUOUS KINGDOM</p>
+      <nav class="actions" aria-label="Play">
+        <button id="continue-game" hidden>Continue <small id="continue-info"></small></button>
+        <button id="new-game" class="primary">New adventure <span>›</span></button>
+        <button id="classic">Classic Adventure</button>
+        <button id="settings-button">Settings</button>
+      </nav>
+      <p class="pad-help">D-pad to move · <kbd class="pad-a">A</kbd> Select · <kbd class="pad-b">B</kbd> Back</p>
+      <p id="status" role="status">Opening the castle gates…</p>
     </section>
-    <aside class="review-card"><span class="eyebrow">THE LADDER CIRCUIT</span><h2>One free hand.<br>Two ways across.</h2><p>Start beside the ladder and sword at L-02. Look down to pick up the ladder, then aim at the low wall to deploy it. The yellow key and chalice await on the other side.</p><div class="rule"></div><p>Walk toward the deployed ladder with W to climb. S reverses. Q puts down your item; R folds the ladder from either foot. Follow the road east to the yellow castle.</p><button id="menu-map" class="text-button">Review map & entry points →</button><button id="tour-button" class="text-button">Watch a short guided walk →</button></aside>
+    <aside class="review-card">
+      <button id="menu-map" class="text-button">Kingdom map</button>
+      <button id="tour-button" class="text-button">Guided walk</button>
+      <a href="./documentation/reviews/wayfarer.html" class="text-button">Illustrated guide</a>
+    </aside>
   </main>
-  <section id="pause" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TAKE A BREATH</p><h2>Adventure paused</h2><p id="pause-reason">Progress saved. An interrupted climb resumes at its starting foot.</p><button id="resume" class="primary">Resume exploration</button><button id="pause-map">Review map & entry points</button><button id="pause-settings">Settings</button><button id="main-menu">Main menu</button></div></section>
-  <section id="settings" class="overlay centered" hidden><div class="panel"><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2>Settings</h2><label>Mouse sensitivity <output id="sensitivity-value">1.0</output><input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label><label>Field of view <output id="fov-value">65°</output><input id="fov" type="range" min="50" max="85" step="1" value="65"></label><label class="check"><input id="invert" type="checkbox"> Invert vertical look</label><label class="check"><input id="lantern" type="checkbox" checked> Lantern on</label><p class="muted">Steady camera: no head bob or automatic roll.<br>Mouse capture or window focus loss pauses play.</p><button id="settings-back" class="primary">Done</button></div></section>
-  <section id="map-panel" class="overlay centered" hidden><div class="map-card"><div class="map-title"><div><p class="eyebrow">DEVELOPER OVERHEAD</p><h2>The continuous kingdom</h2></div><button id="map-back" class="small">Back <kbd>M</kbd></button></div><canvas id="overhead" aria-label="Overhead source rooms and collision outlines"></canvas><div class="map-controls"><label>Map view <select id="map-view"></select></label><label>Review entry <select id="entry"></select></label><button id="visit" class="primary">Visit this place</button></div><p id="coordinates" class="muted"></p><p class="muted">Switch map views to examine the surface and underground separately. Every room has a review entry. Entry jumps are shortcuts for review; all routes also connect by walking, stairs or ladder.</p></div></section>
+  <section id="setup" class="overlay centered" hidden>
+    <div class="panel">
+      <p class="eyebrow">A NEW JOURNEY</p>
+      <h2>Bring the chalice home</h2>
+      <p>Unlock the castles and return the chalice to the pedestal in Yellow. You carry one item at a time. Taking another item drops the first one nearby.</p>
+      <label>Dragon challenge<select id="difficulty"><option value="story">Gentle · more time to dodge</option><option value="adventure" selected>Adventure · standard</option><option value="brave">Brave · faster dragons</option></select></label>
+      <label>World seed <input id="seed" data-keyboard-only maxlength="40" placeholder="Random each time" autocomplete="off"></label>
+      <label class="check"><input id="guide" type="checkbox" checked> Show a trail to the next objective</label>
+      <p class="muted" id="setup-note">Enter the same seed to replay a layout.</p>
+      <p class="pad-help">D-pad ↑ ↓ to move · ← → to change difficulty · A to select</p>
+      <button id="begin" class="primary">Enter the kingdom <span>›</span></button>
+      <button id="setup-back">Back</button>
+    </div>
+  </section>
+  <section id="victory" class="overlay centered" hidden>
+    <div class="panel">
+      <div id="laurel" aria-hidden="true">✦</div>
+      <p class="eyebrow">THE CHALICE IS HOME</p>
+      <h2>Long live the kingdom</h2>
+      <p id="score"></p>
+      <p id="record"></p>
+      <p id="extra"></p>
+      <button id="explore" class="primary">Keep exploring <span>›</span></button>
+      <button id="replay">Play this seed again</button>
+      <button id="finish">Return to title</button>
+    </div>
+  </section>
+  <section id="pause" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TAKE A BREATH</p><h2>Adventure paused</h2><p id="run-info"></p>
+      <div id="gate-strip" aria-label="Castle gates" hidden>
+        <span id="status-G-Y"></span><span id="status-G-W"></span><span id="status-G-B"></span>
+      </div><p id="stars-info"></p><p id="pause-reason">Progress saved. An interrupted climb resumes at its starting foot.</p>
+      <button id="resume" class="primary">Resume exploration</button>
+      <button id="keyboard-play" data-keyboard-only>Resume without mouse capture</button>
+      <button id="pause-drop" hidden>Drop item</button>
+      <button id="pause-map">Kingdom map</button><button id="unstick">Step back to safety</button>
+      <button id="pause-settings">Settings &amp; controls</button>
+      <button id="pause-fullscreen" data-fullscreen>Full screen</button>
+      <button id="main-menu">Main menu</button>
+      <p class="pad-help">D-pad to move · A to select · Menu to resume</p>
+    </div></section>
+  <section id="settings" class="overlay centered" hidden>
+    <div class="panel">
+      <div class="settings-title">
+        <h2>Settings</h2>
+        <button id="settings-back" class="primary">Done</button>
+      </div>
+    <details id="control-layout"><summary id="show-layout"><span>Xbox layout, mouse &amp; keyboard controls</span><span>Back to game settings</span></summary>
+      <div class="settings-columns">
+        <div class="way-settings">
+          <h3>Xbox controller</h3>
+          <p class="muted" data-pad-status>Press a button on your Xbox controller to connect</p>
+          <svg id="pad-diagram" viewBox="0 0 320 170" role="img" aria-label="Live Xbox controls. Left stick moves, right stick looks. A jumps, B drops, X uses and Y folds the ladder.">
+            <defs>
+              <linearGradient id="shell" x2="0" y2="1">
+                <stop stop-color="#405358"/><stop offset="1" stop-color="#10191d"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#ac9464" fill="#101c21" stroke-width="1.5">
+              <path data-button="6" d="M68 22V13Q68 4 76 4H91Q98 4 98 11V24Z"/>
+              <path data-button="7" d="M222 22V11Q222 4 229 4H244Q252 4 252 13V22Z"/>
+              <path data-button="4" d="M49 44Q53 18 73 18H109L115 32Z"/>
+              <path data-button="5" d="M205 32L211 18H247Q267 18 271 44Z"/>
+              <path fill="url(#shell)" stroke="#cfbb8a" d="M38 71Q48 23 84 29L133 34H187L236 29Q272 23 282 71L298 139Q301 161 282 164Q269 166 254 148L225 123Q207 135 188 129H132Q113 135 95 123L66 148Q51 166 38 164Q19 161 22 139Z"/>
+              <circle cx="80" cy="67" r="25"/><circle cx="198" cy="101" r="24"/>
+              <circle cx="123" cy="101" r="23" stroke="#72817e"/>
+            </g>
+            <g fill="#70807f" stroke="#b3c1ba" stroke-width=".8">
+              <path data-button="12" d="M117 82H129V93L123 98L117 93Z"/>
+              <path data-button="13" d="M117 120H129V109L123 104L117 109Z"/>
+              <path data-button="14" d="M104 95V107H115L120 101L115 95Z"/>
+              <path data-button="15" d="M142 95V107H131L126 101L131 95Z"/>
+            </g>
+            <g fill="#18272c" stroke="#cbb07b">
+              <circle data-button="8" cx="133" cy="59" r="10"/>
+              <circle data-button="9" cx="187" cy="59" r="10"/>
+              <path stroke="#fff4ca" d="M182 56h10m-10 3h10m-10 3h10M129 56h7v6h-7zM131 54h7v6" fill="none"/>
+            </g>
+            <g fill="#fff4ca" font-size="10" text-anchor="middle">
+              <path fill="#edd092" d="M154 52h12q0 9-5 10v5h4v2h-10v-2h4v-5q-5-1-5-10Z"/>
+              <text x="237" y="15">RT</text><text x="89" y="27">LB</text><text x="231" y="27">RB</text>
+              <g transform="translate(80,67)"><g id="stick-left"><circle data-button="10" r="15"/><text y="4">LS</text></g></g>
+              <g transform="translate(198,101)"><g id="stick-right"><circle data-button="11" r="15"/><text y="4">RS</text></g></g>
+            </g>
+            <g text-anchor="middle" font-weight="bold" font-size="12" fill="#081117">
+              <circle cx="243" cy="89" r="10" fill="#86df83" data-button="0"/><text x="243" y="93">A</text>
+              <circle cx="261" cy="71" r="10" fill="#ff7971" data-button="1"/><text x="261" y="75">B</text>
+              <circle cx="225" cy="71" r="10" fill="#74c1ff" data-button="2"/><text x="225" y="75">X</text>
+              <circle cx="243" cy="53" r="10" fill="#ffda61" data-button="3"/><text x="243" y="57">Y</text>
+            </g>
+          </svg>
+          <div class="controller-layout">
+            <span><kbd>LS</kbd> Move / climb</span><span><kbd>RS</kbd> Look</span>
+            <span><kbd class="pad-x">X</kbd> Pick up / use</span><span><kbd class="pad-b">B</kbd> Drop item</span>
+            <span><kbd class="pad-a">A</kbd> Jump</span><span><kbd class="pad-y">Y</kbd> Fold ladder</span>
+            <span><kbd>LB</kbd> Hold to run</span><span><kbd>RT</kbd> Strike</span>
+            <span><kbd>RB</kbd> Lantern</span><span><kbd>↑</kbd> Trail</span>
+            <span><kbd>View</kbd> Map</span><span><kbd>Menu</kbd> Pause</span>
+          </div>
+          <p class="muted">Test your sticks and buttons here. B goes back.</p>
+        </div>
+        <div>
+          <h3>Mouse &amp; keyboard</h3>
+          <p class="muted">Left click to strike, right click to pick up or use, middle click to drop. Look with the mouse or arrow keys.</p>
+          <p class="muted">If the cursor stays visible, move to an edge to keep turning. Hold Alt to move the cursor freely.</p>
+          <p class="muted">Select an action and press a new key. Esc cancels.</p>
+          <div id="bindings" data-keyboard-only></div><button id="reset-keys" data-keyboard-only>Reset keys</button>
+        </div>
+      </div>
+    </details>
+    <div class="settings-columns">
+    <div class="way-settings">
+      <h3>Finding your way</h3>
+      <label class="check"><input type="checkbox" id="castleSigns"> Castle direction signs</label>
+      <p class="muted">Follow the arrows on foot. No ladder needed.</p>
+      <div id="trail-settings">
+        <label class="check"><input id="breadcrumbs" type="checkbox"> Breadcrumb trail <kbd data-key="KeyB">B</kbd></label>
+        <label>Trail destination<select id="breadcrumb-destination"></select></label>
+      </div>
+      <section class="castle-practice">
+        <h3>Teleport to a castle</h3>
+        <p class="muted">Practice outside a gate with your current gear. Return to the main menu to leave practice. Your saved quest stays intact.</p>
+        <div id="castle-jumps"></div>
+        <p id="jump-note" role="status"></p>
+      </section>
+    </div>
+    <div class="play-settings">
+      <h3>Camera &amp; display</h3>
+      <label>Mouse sensitivity <output id="sensitivity-value"></output><input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+      <label>Right stick turn speed <output id="stickSpeed-value"></output><input id="stickSpeed" type="range" min="45" max="240" step="5" value="105"></label>
+      <label>Field of view <output id="fov-value">65°</output><input id="fov" type="range" min="50" max="85" step="1" value="65"></label>
+      <label class="check"><input id="invert" type="checkbox"> Invert vertical look</label>
+      <button id="settings-fullscreen" data-fullscreen>Full screen</button>
+      <label class="check"><input id="lantern" type="checkbox" checked> Lantern on</label><label>Sound <output id="volume-value"></output><input id="volume" type="range" min="0" max="1" step=".05"></label>
+      <label>Render resolution<select id="resolution"><option value="1">Native</option><option value=".8">80%</option><option value=".65">65%</option></select></label>
+      <label class="check"><input id="show-controls" type="checkbox"> Control reminders</label>
+      <label class="check"><input id="motion" type="checkbox"> Lantern and equipment sway</label>
+    </div></div>
+      <p class="pad-help">D-pad ↑ ↓ to move · ← → to adjust · A to select · B to return</p>
+    </div>
+  </section>
+  <section id="map-panel" class="overlay centered" hidden>
+    <div class="map-card">
+      <div class="map-title">
+        <h2 id="map-place">Kingdom atlas</h2>
+        <p id="coordinates"></p>
+        <button id="map-back" class="small">Back <kbd data-key="KeyM">M</kbd></button>
+      </div>
+      <div class="atlas-stage">
+        <canvas id="overhead" aria-label="North-up map with your location and current trail"></canvas>
+        <div class="map-actions" role="group" aria-label="Map controls">
+          <button id="locate" title="Recenter on your position">◎ Recenter</button>
+          <button id="fit-area">Fit area</button>
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <aside class="atlas-controls">
+        <div>
+          <h3>Walking directions</h3>
+          <div class="walk-choice">
+            <select id="walk-to" aria-label="Walk to a castle"><option value="">Choose a castle</option></select>
+            <button id="clear-route" aria-label="Clear walking directions" title="Clear walking directions" hidden>×</button>
+          </div>
+          <p id="walk-summary" aria-live="polite"></p>
+          <button id="fit-route" hidden>Show full route</button>
+        </div>
+        <div class="map-key" aria-label="Reading the corridors">
+          <span><i class="you"></i>You</span><span><i class="path"></i>Walkable</span>
+          <span><i class="rungs"></i>Ladder wall</span><span><i class="dim"></i>Cut off</span>
+          <span><i class="stairs"></i>Stairs</span><span><i class="locked"></i>Locked</span>
+        </div>
+        <div class="atlas-options">
+          <label>Map view <select id="map-view"></select></label>
+          <label>Floor trail <select id="atlas-trail"></select></label>
+        </div>
+        <div class="legend" aria-label="Map key">
+          <span><b>Y W B</b> Castle keys</span>
+          <span><b>C</b> Chalice</span>
+          <span><b>S</b> Sword</span>
+          <span><b>L</b> Ladder</span>
+          <span><b>M</b> Magnet</span>
+          <span><b>✦</b> Star</span>
+          <span><b>!</b> Dragon</span>
+          <span><b>↟</b> Hop</span>
+        </div>
+        <div class="practice">
+          <h3>Practice</h3>
+          <label>Review entry <select id="entry"></select></label>
+          <div id="practice-actions"><button id="visit">Visit</button></div>
+          <p>Using these tools keeps your saved quest separate. Return to the title to resume it.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
   <section id="classic-panel" hidden><header><button id="classic-back">← Main menu</button><span>CLASSIC ADVENTURE · ORIGINAL ENGINE</span></header><div id="classic-host"></div></section>
-  <section id="tour-panel" hidden><p>GUIDED MOVEMENT REVIEW <span id="tour-label"></span></p><button id="tour-stop">End walkthrough</button></section>
+  <section id="tour-panel" hidden><p>A WALK THROUGH THE KINGDOM <span id="tour-label"></span></p><button id="tour-stop">End walk</button></section>
   <script type="module" src="/src/main.js"></script>
 </body></html>

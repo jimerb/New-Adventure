@@ -24,8 +24,8 @@ test('gold maze physical wall footprint agrees with independently decoded ROM sa
 test('gold maze uses both side exits and retains its closed south border',withSim(s=>{
   const r=s.geometry.rooms.find(r=>r.id==='D0B');
   for(let x=0;x<40;x++)assert.equal(s.canOccupy({x:r.x+x+.5,y:-5.17,z:r.y+23.5}),false);
-  const graph=navigationGraph(s,{ladder:false}),paths=findRoutes(graph,graph.key(1,270,268));
-  for(const x of [240,305])assert.ok(paths.has(graph.key(1,x,344)));
+  const graph=navigationGraph(s,{ladder:false}),paths=findRoutes(graph,graph.key(1,208,268));
+  for(const x of [178,243])assert.ok(paths.has(graph.key(1,x,344)));
   assert.deepEqual(s.geometry.stairs.filter(st=>st.id.startsWith('ST-D')).map(st=>st.id),['ST-D1']);
   assert.ok(s.game.pathClear(s.game.ladderPath('L-GOLD-BRIDGE')));
 }));
@@ -38,14 +38,14 @@ test('pre-audit lower-maze saves recover from changed walls without losing loose
 }));
 
 test('colored passages have centered maze doorways and no southern bypass',withSim(s=>{
-  for(const x of [244.5,299.5])for(const z of [351.5,352.5,353.5,354.5,355.5,356.5]){
+  for(const x of [182.5,237.5])for(const z of [351.5,352.5,353.5,354.5,355.5,356.5]){
     assert.equal(s.canOccupy({x,y:-5.17,z}),z>352&&z<356,`${x},${z}`);
   }
-  for(let x=250;x<290;x++)assert.ok(!s.geometry.floorLayers[1].has(`${x},361`));
-  const graph=navigationGraph(s,{ladder:false}),start=graph.key(1,225,354),end=graph.key(1,320,354);
+  for(let x=188;x<228;x++)assert.ok(!s.geometry.floorLayers[1].has(`${x},361`));
+  const graph=navigationGraph(s,{ladder:false}),start=graph.key(1,163,354),end=graph.key(1,258,354);
   assert.ok(findRoutes(graph,start).has(end));
   // Cut only room 0B: there must no longer be a route between colored passages.
-  for(const [k] of graph.nodes){const [l,x,z]=k.split(',').map(Number);if(l===1&&x>=250&&x<290&&z>=325&&z<349)graph.edges.set(k,[]);}
+  for(const [k] of graph.nodes){const [l,x,z]=k.split(',').map(Number);if(l===1&&x>=188&&x<228&&z>=325&&z<349)graph.edges.set(k,[]);}
   assert.ok(!findRoutes(graph,start).has(end));
 }));
 
@@ -57,7 +57,7 @@ test('saves on the removed southern link relocate player and item onto supported
 }));
 
 test('upward sight lines at gold room exits and colored room edges meet solid enclosure',()=>{
-  const world=buildWorld(map),solids=world.boxes.filter(b=>b.level===1&&b.x>130&&b.z>=277&&!b.floor);
+  const world=buildWorld(map),solids=world.boxes.filter(b=>b.level===1&&b.x>68&&b.z>=277&&!b.floor);
   const hit=(p,v,b)=>{
     let near=0,far=100;
     for(const [axis,size] of [['x','w'],['y','height'],['z','d']]){
@@ -65,7 +65,7 @@ test('upward sight lines at gold room exits and colored room edges meet solid en
       const a=(b[axis]-p[axis])/v[axis],c=(b[axis]+b[size]-p[axis])/v[axis];near=Math.max(near,Math.min(a,c));far=Math.min(far,Math.max(a,c));
     }return far>=near;
   };
-  const points=[[247,344],[247,353],[292,344],[292,353],[244,354],[300,354],[225,342],[320,342]];
+  const points=[[247,344],[247,353],[292,344],[292,353],[244,354],[300,354],[225,342],[320,342]].map(([x,z])=>[x-62,z]);
   for(const [x,z] of points)for(let i=0;i<16;i++)for(const slope of [.15,.5,1,3]){
     const p={x:x+.5,y:-3.6,z:z+.5},v={x:Math.cos(i*Math.PI/8),z:Math.sin(i*Math.PI/8),y:slope};
     assert.ok(solids.some(b=>hit(p,v,b)),`Sky leak from ${x},${z} direction ${i}, slope ${slope}`);

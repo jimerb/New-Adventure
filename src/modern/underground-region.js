@@ -13,7 +13,7 @@ export function rebuildUndergroundRegion(world){
   const moved=[];
   world.boxes=world.boxes.filter(b=>{
     if(b.id.startsWith('ST-D2')||b.id.startsWith('ST-D3'))return false;
-    if(b.level===0&&b.z>=290){
+    if(b.level===0&&b.z>=290&&!b.stairShell){
       if(whiteBox(b))moved.push({...b,x:b.x+10,z:b.z-16,y:b.roof?1.3:b.y-5.2,level:1});
       return false;
     }

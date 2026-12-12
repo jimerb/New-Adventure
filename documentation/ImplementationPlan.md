@@ -2,6 +2,14 @@
 
 Version 1.0 · 8 September 2026 · Based on Continuous Kingdom map 1.1
 
+## Playable update · 12 December 2026
+
+The **3D-Work** version now runs from a randomized start through the return of the chalice and an optional hidden dedication. Open the [illustrated play guide](reviews/wayfarer.html) or [current project notes](../README.md). The September milestones and review adjustments below preserve the design history.
+
+Milestones 4–6 now have a playable implementation. The runtime generator `wayfarer-1` checks physical floor connections and item clearance after the map adjustments in `gallery-12`. The new placement order is deterministic within that generator. The earlier Python examples use a different sequence. The road is now 108 m long. Black Castle has a short return gallery over the existing tunnel.
+
+The art and presentation work from milestones 7–8 includes Blender creatures, fitted 3D architecture, stone and metal finishes, animated props, directional audio, a field atlas, optional lantern stars, remapping and controller input. The next review is a full browser playthrough. Physical controller feel, performance on a second lower-spec computer and public hosting remain unverified.
+
 ## Goal and approach
 
 **Accepted review adjustment:** Jim confirmed the Milestone 2 ladder crossing/recovery, key unlocking and chalice return. Yellow castle and its approach have moved 25 m west toward L08, keeping right-angle junctions and room sizes. The full kingdom applies this adjustment through [kingdom.js](../src/modern/kingdom.js), without compressing the southern regions. The original map 1.1 atlas shows the earlier placement; the [current drawing](reviews/kingdom-overhead.svg) reflects the running game. See the [review log](reviews/Milestone-2.md).
