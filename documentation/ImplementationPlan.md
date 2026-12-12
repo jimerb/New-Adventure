@@ -225,4 +225,6 @@ Review Milestone 2 before expanding the kingdom in Milestone 3. Keep the current
 
 ### September 10 lower-region correction
 
+September 11 follow-up: the blue outdoor rooms now directly adjoin, the dedicated L05-to-L04 route is removed, and fixed walking/ladder breadcrumb trails are available. The current review checkpoint is [Blue maze consolidation](reviews/Blue-Maze-Consolidation.md). Original 40 × 24 wall patterns are restored with documented local doorways for screen-wrap pockets; approaches are shortened. Validation: 61 tests and production build.
+
 All lower rooms, passages and white castle are now underground at −5.2 m. Removed ST-D2/ST-D3; only ST-D1 connects this region to the road. The five colored spaces use 40 × 24 m source proportions, including equally sized purple room and blue passage. Rooms have 3.2 m ceilings; white castle has 6.5 m ceilings. Floors and ceilings are checked for every walkable lower-room cell. Updated maps, saved-position migration and fixed breadcrumb destinations. Validation: 52 automated tests, six inspected room views, production browser navigation and production build. See [accuracy audit](reviews/Lower-Region-Accuracy-Audit.md) in documentation/reviews for the remaining screen-wrap adaptation.

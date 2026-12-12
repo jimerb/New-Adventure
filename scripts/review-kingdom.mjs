@@ -3,6 +3,8 @@ import {buildWorld} from '../src/modern/world.js';
 import {createSimulation} from '../src/modern/simulation.js';
 import {navigationGraph,findRoutes} from '../src/modern/navigation.js';
 import {easternX} from '../src/modern/eastern-layout.js';
+import {bluePosition} from '../src/modern/blue-layout.js';
+import {compactPoint,compactZ} from '../src/modern/surface-spacing.js';
 const map=JSON.parse(readFileSync('documentation/deliverables/adventure-map.json'));
 const world=buildWorld(map),sim=await createSimulation(world);
 try {
@@ -13,6 +15,8 @@ try {
   const sockets=map.randomization.sockets.map(s=>{
     let x=easternX(s.x-(s.group==='yellow'||(s.level===0&&s.group==='surface'&&s.x>=227&&s.x<=233&&s.y>=231&&s.y<267)?25:0)+.5),z=s.y+.5,y=world.levels[s.level],level=s.level;
     if(s.group==='white'){x+=10;z-=16;y=-5.2;level=1;}
+    if(s.group==='blue'){const p=bluePosition({x,y,z},world.previousBlueRooms);x=p.x;z=p.z;}
+    ({x,y,z}=compactPoint({x,y,z}));
     const removedGap=s.group!=='yellow'&&s.x>=240&&s.x<290;
     const k=graph.key(level,x,z),valid=!removedGap&&reachable.has(k)&&sim.game.validLoose({x,y,z},null,{},sim.game.gates);
     return {id:s.id,level,x,y,z,room:s.room,valid,component:components.get(k)??null};
@@ -20,7 +24,7 @@ try {
   const dragon=navigationGraph(sim,{radius:.7,height:2.4,ladder:false});
   const distances={};
   for(const [name,l,x,z] of [['Yellow gate',0,205,230],['Black gate',0,90,124],['White gate',1,225,363],['North catacomb entrance',0,320,282],['Magnet vault',1,225,401]]){
-    let k=graph.key(l,easternX(x),z),metres=0;while(reachable.get(k)){const e=reachable.get(k),a=graph.nodes.get(k),b=graph.nodes.get(e.from);metres+=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);k=e.from;}
+    let k=graph.key(l,easternX(x),compactZ(z)),metres=0;while(reachable.get(k)){const e=reachable.get(k),a=graph.nodes.get(k),b=graph.nodes.get(e.from);metres+=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);k=e.from;}
     distances[name]={metres:Math.round(metres),walkSeconds:Math.round(metres/3.5),runSeconds:Math.round(metres/5.5)};
   }
   const report={version:world.version,source:'map 1.1 plus src/modern/kingdom.js',walkableCells:graph.nodes.size,reachableCells:reachable.size,lockedComponents:count,stairs:world.stairs.length,rooms:world.rooms.length,

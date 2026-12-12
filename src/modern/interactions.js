@@ -1,6 +1,7 @@
 // Fixed Milestone 2 fixture. Randomized placement starts in Milestone 4.
 import { layoutPosition } from './layout.js';
 import { MagnetPull } from './magnet.js';
+import {compactPoint} from './surface-spacing.js';
 export const ITEM_DEFS = Object.freeze({
   ladder: { name:'Folding ladder', color:0xa67c45 },
   sword: { name:'Sword', color:0xcbd6d9 },
@@ -25,6 +26,7 @@ export class Interactions {
   reset() {
     this.items=Object.fromEntries(Object.entries(START).map(([id,position])=>[id,{id,state:'loose',position:layoutPosition(position)}]));
     this.items['magic-dot']={id:'magic-dot',state:'loose',position:{x:15.5,y:0,z:65.5}};
+    if(this.sim.geometry.layoutRevision==='surface-audit-10')for(const item of Object.values(this.items))item.position=compactPoint(item.position);
     this.items.magnet={id:'magnet',state:'loose',position:{...(this.sim.geometry.lowerTargets?.magnet??{x:220.5,y:0,z:440.5})}};
     this.gates=Object.fromEntries(this.sim.geometry.boxes.filter(b=>b.dynamic).map(b=>[b.id,false]));this.won=false;this.climb=null;this.preview=null;
     this.reclaimedKeys=[];this.magnet.clear();
@@ -63,7 +65,7 @@ export class Interactions {
   wall(id) {return this.sim.geometry.boxes.find(b=>b.id===id&&b.kind==='L');}
   // All current approved dividers run north/south. Reject unsupported shapes.
   ladderPath(id) {
-    const b=this.wall(id);if(!b||(b.w!==1&&id!=='L-GOLD-BRIDGE')||b.d<3)return null;
+    const b=this.wall(id);if(!b||(b.w!==1&&!['L-GOLD-BRIDGE','L-BLUE-ROUTE','L-01','L-02','L-03'].includes(id))||b.d<3)return null;
     const z=b.z+b.d/2,y=b.y+.03,top=b.y+b.height+.05;
     return [{x:b.x-.65,y,z},{x:b.x-.65,y:top,z},
       {x:b.x+b.w+.65,y:top,z},{x:b.x+b.w+.65,y,z}];

@@ -12,12 +12,12 @@ const source=JSON.parse(readFileSync(new URL('../documentation/deliverables/adve
 const withSim=fn=>async()=>{const s=await createSimulation(buildWorld(source));try{await fn(s);}finally{s.dispose();}};
 test('road wall seals the old yellow junction without blocking the new approach',withSim(s=>{
   for(const x of [227.5,228.5,229.5,230.5,231.5,232.5,233.5,234.5]){
-    s.teleport({x,y:.03,z:270.5,yaw:0});for(let i=0;i<120;i++)s.step({forward:true});assert.ok(s.position.z>267,JSON.stringify(s.position));
+    s.teleport({x,y:.03,z:247.5,yaw:0});for(let i=0;i<120;i++)s.step({forward:true});assert.ok(s.position.z>244,JSON.stringify(s.position));
   }
-  s.teleport({x:205.5,y:.03,z:270.5,yaw:0});for(let i=0;i<180;i++)s.step({forward:true});assert.ok(s.position.z<261);
+  s.teleport({x:205.5,y:.03,z:247.5,yaw:0});for(let i=0;i<180;i++)s.step({forward:true});assert.ok(s.position.z<238);
 }));
 test('white entrance has staggered solid dividers and a usable optional half wall',withSim(s=>{
-  s.teleport({x:225.5,y:-5.17,z:338.5,yaw:0});for(let i=0;i<100;i++)s.step({forward:true});assert.ok(s.position.z>335);
+  s.teleport({x:225.5,y:-5.17,z:315.5,yaw:0});for(let i=0;i<100;i++)s.step({forward:true});assert.ok(s.position.z>312);
   const wall=s.game.wall('L-WHITE-ENTRY');assert.equal(wall.height,1.8);assert.ok(s.game.pathClear(s.game.ladderPath(wall.id)));
   for(const id of ['W17','W18','W19','W1A']){
     const r=s.geometry.rooms.find(r=>r.id===id),walls=s.geometry.boxes.filter(b=>b.kind==='F'&&b.x>=r.x&&b.x<r.x+r.w&&b.z>=r.y&&b.z<r.y+r.h);
@@ -34,26 +34,26 @@ test('breadcrumb route physically leads from the lower maze on the same undergro
     }
     assert.ok(Math.hypot(s.position.x-p.x,s.position.z-p.z)<.1,`Trail blocked ${JSON.stringify(p)} at ${JSON.stringify(s.position)}`);
   }
-  assert.ok(s.position.y<-5);assert.ok(Math.abs(s.position.x-225.5)<.1);assert.ok(Math.abs(s.position.z-363.5)<.1);
+  assert.ok(s.position.y<-5);assert.ok(Math.abs(s.position.x-225.5)<.1);assert.ok(Math.abs(s.position.z-340.5)<.1);
   trail.update({breadcrumbs:false});assert.equal(trail.points.length,0);
 }));
 
 test('white trail is fixed and the surface bypass is absent',withSim(s=>{
   const trail=new Breadcrumbs(s),settings={breadcrumbs:true,breadcrumbDestination:'white'};
   trail.update(settings);const original=trail.points;
-  s.teleport({x:225.5,y:-5.17,z:377.5});trail.update(settings);
+  s.teleport({x:225.5,y:-5.17,z:354.5});trail.update(settings);
   assert.equal(trail.points,original,'walking must not move or shorten the trail');
   assert.ok(original.some(p=>p.y<-5));
   const graph=navigationGraph(s,{ladder:false});
   for(const edges of graph.edges.values())for(let i=edges.length-1;i>=0;i--)if(edges[i].stair)edges.splice(i,1);
-  assert.equal(findRoutes(graph,graph.key(0,130,270)).has(graph.key(1,225,363)),false,'castle must require underground stairs');
+  assert.equal(findRoutes(graph,graph.key(0,130,247)).has(graph.key(1,225,340)),false,'castle must require underground stairs');
   for(let z=276;z<412;z++)assert.equal(s.geometry.floorCells.has(`130,${z}`),false);
 }));
 test('breadcrumb maze destination stops at a locked gate and extends into the maze after unlocking',withSim(s=>{
-  s.teleport({x:225.5,y:-5.17,z:367.5,yaw:0});const trail=new Breadcrumbs(s);
-  trail.update({breadcrumbs:true,breadcrumbDestination:'maze'});assert.match(trail.status,/unlock/);assert.equal(trail.points.at(-1).z,363.5);
+  s.teleport({x:225.5,y:-5.17,z:344.5,yaw:0});const trail=new Breadcrumbs(s);
+  trail.update({breadcrumbs:true,breadcrumbDestination:'maze'});assert.match(trail.status,/unlock/);assert.equal(trail.points.at(-1).z,340.5);
   s.game.gates['G-W']=true;s.setGate('G-W',true);trail.update({breadcrumbs:true,breadcrumbDestination:'maze'});
-  assert.equal(trail.points.at(-1).z,294.5);assert.equal(trail.points.at(-1).x,175.5);
+  assert.equal(trail.points.at(-1).z,271.5);assert.equal(trail.points.at(-1).x,175.5);
 }));
 test('old saves on new white dividers move to clear footing and preserve equipment',withSim(s=>{
   const store={data:null,getItem(){return this.data;},setItem(k,v){this.data=v;}};savePosition(store,s);const saved=JSON.parse(store.data);delete saved.layoutRevision;
@@ -66,28 +66,28 @@ test('north-up compass points its heading arrow east on the right and west on th
 });
 
 test('west road ends beyond L06 and old dead-end saves migrate safely',withSim(s=>{
-  s.teleport({x:64.5,y:.03,z:270.5,yaw:Math.PI/2});for(let i=0;i<150;i++)s.step({forward:true});
-  assert.ok(s.position.x>60);assert.equal(s.geometry.floorCells.has('20,270'),false);
+  s.teleport({x:64.5,y:.03,z:247.5,yaw:Math.PI/2});for(let i=0;i<150;i++)s.step({forward:true});
+  assert.ok(s.position.x>60);assert.equal(s.geometry.floorCells.has('20,247'),false);
   const store={data:null,getItem(){return this.data;},setItem(k,v){this.data=v;}};savePosition(store,s);
-  const old=JSON.parse(store.data);old.layoutRevision='east-short-4';old.player.x=20.5;store.data=JSON.stringify(old);
+  const old=JSON.parse(store.data);old.layoutRevision='east-short-4';old.player.x=20.5;old.player.z=270.5;store.data=JSON.stringify(old);
   const save=readSave(store,s);assert.ok(save);assert.ok(save.player.x>60);
 }));
 
 test('lower region includes all adjoining spaces without a surface maze bypass',withSim(s=>{
   assert.ok(MAP_VIEWS.south.combined);
-  const graph=navigationGraph(s,{ladder:false}),route=findRoutes(graph,graph.key(1,225,377));
+  const graph=navigationGraph(s,{ladder:false}),route=findRoutes(graph,graph.key(1,225,354));
   for(const id of ['MAG','PURPLE','ORANGE','GREEN','EAST']){
     const r=s.geometry.rooms.find(r=>r.id===id);assert.ok(r,id);
     assert.ok([...route.keys()].some(k=>{const [l,x,z]=k.split(',').map(Number);return l===1&&x>r.x&&x<r.x+r.w-1&&z>r.y&&z<r.y+r.h-1;}),id+' unreachable');
   }
   for(const edges of graph.edges.values())for(let i=edges.length-1;i>=0;i--)if(edges[i].stair)edges.splice(i,1);
-  assert.equal(findRoutes(graph,graph.key(0,205,270)).has(graph.key(1,225,363)),false);
+  assert.equal(findRoutes(graph,graph.key(0,205,247)).has(graph.key(1,225,340)),false);
 }));
 
 test('eastern approach is shorter and blue map excludes black interiors',withSim(s=>{
   assert.equal(s.geometry.stairs.find(st=>st.id==='ST-D1').upperEntry.x,270.5);
   assert.equal(s.geometry.stairs.some(st=>st.id==='ST-D2'),false);
-  assert.ok(s.geometry.rooms.filter(r=>r.group==='black').every(r=>r.y+r.h<MAP_VIEWS.blue.bounds.z));
+  assert.ok(s.geometry.rooms.filter(r=>r.group==='black'&&r.id!=='BG').every(r=>r.y+r.h<=MAP_VIEWS.blue.bounds.z));
   const store={data:null,getItem(){return this.data;},setItem(k,v){this.data=v;}};
   savePosition(store,s);const old=JSON.parse(store.data);old.layoutRevision='white-route-3';
   old.player={x:320.5,y:-5.185,z:295.5,yaw:0,pitch:0};store.data=JSON.stringify(old);

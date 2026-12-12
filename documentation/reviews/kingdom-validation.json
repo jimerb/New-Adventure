@@ -1,9 +1,9 @@
 {
   "version": "kingdom-blockout-3",
   "source": "map 1.1 plus src/modern/kingdom.js",
-  "walkableCells": 18470,
-  "reachableCells": 18470,
-  "lockedComponents": 10,
+  "walkableCells": 17455,
+  "reachableCells": 17455,
+  "lockedComponents": 9,
   "stairs": 3,
   "rooms": 29,
   "clearance": {
@@ -11,35 +11,35 @@
     "playerHeight": 1.75,
     "dragonProxyWidth": 1.4,
     "dragonProxyHeight": 2.4,
-    "dragonClearCells": 10480,
-    "playerOnlyCells": 7990,
+    "dragonClearCells": 10246,
+    "playerOnlyCells": 7209,
     "note": "Conservative stationary body-clearance proxy. Narrow retained lanes are player refuges. Creature turning, pursuit and animation remain Milestone 5."
   },
   "travelFromL02": {
     "Yellow gate": {
-      "metres": 233,
-      "walkSeconds": 67,
+      "metres": 229,
+      "walkSeconds": 65,
       "runSeconds": 42
     },
     "Black gate": {
-      "metres": 90,
-      "walkSeconds": 26,
-      "runSeconds": 16
+      "metres": 69,
+      "walkSeconds": 20,
+      "runSeconds": 13
     },
     "White gate": {
-      "metres": 439,
-      "walkSeconds": 126,
-      "runSeconds": 80
+      "metres": 458,
+      "walkSeconds": 131,
+      "runSeconds": 83
     },
     "North catacomb entrance": {
-      "metres": 276,
-      "walkSeconds": 79,
-      "runSeconds": 50
+      "metres": 295,
+      "walkSeconds": 84,
+      "runSeconds": 54
     },
     "Magnet vault": {
-      "metres": 453,
-      "walkSeconds": 130,
-      "runSeconds": 82
+      "metres": 472,
+      "walkSeconds": 135,
+      "runSeconds": 86
     }
   },
   "sockets": [
@@ -48,7 +48,7 @@
       "level": 1,
       "x": 66.5,
       "y": -5.2,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -58,7 +58,7 @@
       "level": 0,
       "x": 285.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -68,37 +68,37 @@
       "level": 1,
       "x": 175.5,
       "y": -5.2,
-      "z": 295.5,
+      "z": 272.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-004",
       "level": 1,
       "x": 171.5,
       "y": -5.2,
-      "z": 332.5,
+      "z": 309.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-005",
       "level": 1,
       "x": 217.5,
       "y": -5.2,
-      "z": 354.5,
+      "z": 331.5,
       "room": "WG",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-006",
       "level": 0,
       "x": 88.5,
       "y": 0,
-      "z": 227.5,
+      "z": 216.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -108,7 +108,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 348.5,
+      "z": 325.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -118,7 +118,7 @@
       "level": 0,
       "x": 106.5,
       "y": 0,
-      "z": 154.5,
+      "z": 165.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -128,7 +128,7 @@
       "level": 0,
       "x": 225.5,
       "y": 0,
-      "z": 444.5,
+      "z": 421.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -138,7 +138,7 @@
       "level": 0,
       "x": 273.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -148,7 +148,7 @@
       "level": 1,
       "x": 40.5,
       "y": -5.2,
-      "z": 43.5,
+      "z": 70.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -158,7 +158,7 @@
       "level": 0,
       "x": 36.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -168,7 +168,7 @@
       "level": 0,
       "x": 152.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -178,7 +178,7 @@
       "level": 0,
       "x": 180.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -188,7 +188,7 @@
       "level": 0,
       "x": 231.5,
       "y": 0,
-      "z": 437.5,
+      "z": 414.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -198,7 +198,7 @@
       "level": 0,
       "x": 297.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -208,17 +208,17 @@
       "level": 1,
       "x": 225.5,
       "y": -5.2,
-      "z": 357.5,
+      "z": 334.5,
       "room": "WG",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-018",
       "level": 0,
       "x": 268.5,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -228,7 +228,7 @@
       "level": 0,
       "x": 80.5,
       "y": 0,
-      "z": 99.5,
+      "z": 126.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -238,7 +238,7 @@
       "level": 1,
       "x": 271.5,
       "y": -5.2,
-      "z": 345.5,
+      "z": 322.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -248,7 +248,7 @@
       "level": 0,
       "x": 22.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -258,7 +258,7 @@
       "level": 0,
       "x": 250.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -268,7 +268,7 @@
       "level": 0,
       "x": 187.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -278,7 +278,7 @@
       "level": 0,
       "x": 217.5,
       "y": 0,
-      "z": 443.5,
+      "z": 420.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -291,24 +291,24 @@
       "z": 204.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-026",
       "level": 1,
       "x": 164.5,
       "y": -5.2,
-      "z": 327.5,
+      "z": 304.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-027",
       "level": 0,
       "x": 96.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -318,7 +318,7 @@
       "level": 0,
       "x": 102.5,
       "y": 0,
-      "z": 94.5,
+      "z": 121.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -328,7 +328,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -338,7 +338,7 @@
       "level": 0,
       "x": 168.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -348,17 +348,17 @@
       "level": 1,
       "x": 182.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-032",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 52.5,
+      "z": 79.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -371,14 +371,14 @@
       "z": 207.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-034",
       "level": 0,
       "x": 236.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -388,7 +388,7 @@
       "level": 1,
       "x": 265.5,
       "y": -5.2,
-      "z": 381.5,
+      "z": 358.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -398,7 +398,7 @@
       "level": 0,
       "x": 139.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -408,7 +408,7 @@
       "level": 1,
       "x": 284.5,
       "y": -5.2,
-      "z": 343.5,
+      "z": 320.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -418,7 +418,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 394.5,
+      "z": 371.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -428,7 +428,7 @@
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -438,7 +438,7 @@
       "level": 0,
       "x": 100.5,
       "y": 0,
-      "z": 105.5,
+      "z": 132.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -448,7 +448,7 @@
       "level": 0,
       "x": 209.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -458,7 +458,7 @@
       "level": 0,
       "x": 23.5,
       "y": 0,
-      "z": 60.5,
+      "z": 87.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -468,7 +468,7 @@
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -481,14 +481,14 @@
       "z": 201.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-045",
       "level": 0,
       "x": 91.5,
       "y": 0,
-      "z": 96.5,
+      "z": 123.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -498,7 +498,7 @@
       "level": 0,
       "x": 91.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -508,7 +508,7 @@
       "level": 0,
       "x": 107.5,
       "y": 0,
-      "z": 30.5,
+      "z": 57.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -518,7 +518,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -530,15 +530,15 @@
       "y": 0,
       "z": 200.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-050",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 40.5,
+      "z": 67.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -548,7 +548,7 @@
       "level": 0,
       "x": 96.5,
       "y": 0,
-      "z": 113.5,
+      "z": 140.5,
       "room": "BG",
       "valid": true,
       "component": 0
@@ -558,7 +558,7 @@
       "level": 0,
       "x": 101.5,
       "y": 0,
-      "z": 230.5,
+      "z": 219.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -568,7 +568,7 @@
       "level": 0,
       "x": 210.5,
       "y": 0,
-      "z": 438.5,
+      "z": 415.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -578,7 +578,7 @@
       "level": 0,
       "x": 88.5,
       "y": 0,
-      "z": 104.5,
+      "z": 131.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -588,7 +588,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 278.5,
+      "z": 255.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -608,17 +608,17 @@
       "level": 1,
       "x": 223.5,
       "y": -5.2,
-      "z": 330.5,
+      "z": 307.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-058",
       "level": 0,
       "x": 231.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -626,7 +626,7 @@
     {
       "id": "P-059",
       "level": 0,
-      "x": 136.5,
+      "x": 126.5,
       "y": 0,
       "z": 195.5,
       "room": "L08",
@@ -638,7 +638,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": false,
       "component": 3
@@ -648,7 +648,7 @@
       "level": 1,
       "x": 287.5,
       "y": -5.2,
-      "z": 375.5,
+      "z": 352.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -658,7 +658,7 @@
       "level": 0,
       "x": 24.5,
       "y": 0,
-      "z": 32.5,
+      "z": 59.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -670,15 +670,15 @@
       "y": 0,
       "z": 195.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-064",
       "level": 1,
       "x": 254.5,
       "y": -5.2,
-      "z": 376.5,
+      "z": 353.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -690,15 +690,15 @@
       "y": 0,
       "z": 166.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-066",
       "level": 0,
-      "x": 57.5,
+      "x": 67.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -708,7 +708,7 @@
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -718,17 +718,17 @@
       "level": 0,
       "x": 52.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-069",
       "level": 0,
       "x": 218.5,
       "y": 0,
-      "z": 436.5,
+      "z": 413.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -738,7 +738,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 394.5,
+      "z": 371.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -748,7 +748,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 329.5,
+      "z": 306.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -758,7 +758,7 @@
       "level": 0,
       "x": 48.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -768,7 +768,7 @@
       "level": 0,
       "x": 223.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -778,27 +778,27 @@
       "level": 1,
       "x": 235.5,
       "y": -5.2,
-      "z": 334.5,
+      "z": 311.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-075",
       "level": 0,
       "x": 126.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-076",
       "level": 0,
       "x": 8.5,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -808,7 +808,7 @@
       "level": 0,
       "x": 199.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -820,8 +820,8 @@
       "y": 0,
       "z": 160.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-079",
@@ -831,14 +831,14 @@
       "z": 222.5,
       "room": "YG",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-080",
       "level": 1,
       "x": 260.5,
       "y": -5.2,
-      "z": 386.5,
+      "z": 363.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -848,7 +848,7 @@
       "level": 0,
       "x": 40.5,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -858,7 +858,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -868,7 +868,7 @@
       "level": 1,
       "x": 273.5,
       "y": -5.2,
-      "z": 310.5,
+      "z": 287.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -878,7 +878,7 @@
       "level": 0,
       "x": 76.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -888,7 +888,7 @@
       "level": 0,
       "x": 121.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -908,7 +908,7 @@
       "level": 0,
       "x": 40.5,
       "y": 0,
-      "z": 56.5,
+      "z": 83.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -918,7 +918,7 @@
       "level": 0,
       "x": 285.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -928,7 +928,7 @@
       "level": 0,
       "x": 165.5,
       "y": 0,
-      "z": 334.5,
+      "z": 311.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -938,7 +938,7 @@
       "level": 0,
       "x": 156.5,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -950,15 +950,15 @@
       "y": 0,
       "z": 160.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-092",
       "level": 0,
       "x": 48.5,
       "y": 0,
-      "z": 59.5,
+      "z": 86.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -968,10 +968,10 @@
       "level": 0,
       "x": 175.5,
       "y": 0,
-      "z": 256.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-094",
@@ -988,7 +988,7 @@
       "level": 0,
       "x": 64.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -998,17 +998,17 @@
       "level": 1,
       "x": 241.5,
       "y": -5.2,
-      "z": 294.5,
+      "z": 271.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-097",
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 235.5,
+      "z": 224.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -1018,17 +1018,17 @@
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-099",
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 115.5,
+      "z": 142.5,
       "room": "BG",
       "valid": true,
       "component": 0
@@ -1038,7 +1038,7 @@
       "level": 0,
       "x": 214.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1048,7 +1048,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 339.5,
+      "z": 316.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1058,7 +1058,7 @@
       "level": 0,
       "x": 50.5,
       "y": 0,
-      "z": 66.5,
+      "z": 93.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -1068,7 +1068,7 @@
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 72.5,
+      "z": 99.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -1078,7 +1078,7 @@
       "level": 0,
       "x": 161.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1088,7 +1088,7 @@
       "level": 0,
       "x": 172.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1098,7 +1098,7 @@
       "level": 0,
       "x": 191.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1108,7 +1108,7 @@
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 59.5,
+      "z": 86.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -1118,7 +1118,7 @@
       "level": 0,
       "x": 23.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1128,7 +1128,7 @@
       "level": 1,
       "x": 58.5,
       "y": -5.2,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1138,7 +1138,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1148,7 +1148,7 @@
       "level": 0,
       "x": 25.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1158,7 +1158,7 @@
       "level": 0,
       "x": 183.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1168,17 +1168,17 @@
       "level": 0,
       "x": 96.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-114",
       "level": 1,
       "x": 298.5,
       "y": -5.2,
-      "z": 310.5,
+      "z": 287.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1186,9 +1186,9 @@
     {
       "id": "P-115",
       "level": 0,
-      "x": 43.5,
+      "x": 53.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -1198,7 +1198,7 @@
       "level": 0,
       "x": 195.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1208,7 +1208,7 @@
       "level": 0,
       "x": 129.5,
       "y": 0,
-      "z": 402.5,
+      "z": 379.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1218,7 +1218,7 @@
       "level": 0,
       "x": 96.5,
       "y": 0,
-      "z": 32.5,
+      "z": 59.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -1228,7 +1228,7 @@
       "level": 0,
       "x": 10.5,
       "y": 0,
-      "z": 23.5,
+      "z": 50.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1236,9 +1236,9 @@
     {
       "id": "P-120",
       "level": 0,
-      "x": 50.5,
+      "x": 60.5,
       "y": 0,
-      "z": 230.5,
+      "z": 219.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -1258,7 +1258,7 @@
       "level": 0,
       "x": 77.5,
       "y": 0,
-      "z": 230.5,
+      "z": 219.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -1268,7 +1268,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 316.5,
+      "z": 293.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1278,17 +1278,17 @@
       "level": 1,
       "x": 237.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-125",
       "level": 0,
       "x": 251.5,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1308,7 +1308,7 @@
       "level": 0,
       "x": 75.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1318,7 +1318,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 367.5,
+      "z": 344.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1330,15 +1330,15 @@
       "y": 0,
       "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-130",
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 162.5,
+      "z": 173.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -1350,13 +1350,13 @@
       "y": 0,
       "z": 241.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-132",
       "level": 0,
-      "x": 122.5,
+      "x": 112.5,
       "y": 0,
       "z": 189.5,
       "room": "L08",
@@ -1368,7 +1368,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 377.5,
+      "z": 354.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1378,7 +1378,7 @@
       "level": 1,
       "x": 272.5,
       "y": -5.2,
-      "z": 371.5,
+      "z": 348.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -1388,27 +1388,27 @@
       "level": 1,
       "x": 210.5,
       "y": -5.2,
-      "z": 323.5,
+      "z": 300.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-136",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 259.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-137",
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1418,7 +1418,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 363.5,
+      "z": 340.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1428,7 +1428,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": false,
       "component": 3
@@ -1440,15 +1440,15 @@
       "y": 0,
       "z": 227.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-141",
       "level": 0,
       "x": 143.5,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1458,7 +1458,7 @@
       "level": 1,
       "x": 277.5,
       "y": -5.2,
-      "z": 304.5,
+      "z": 281.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -1468,7 +1468,7 @@
       "level": 1,
       "x": 268.5,
       "y": -5.2,
-      "z": 304.5,
+      "z": 281.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -1478,17 +1478,17 @@
       "level": 1,
       "x": 219.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-145",
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 331.5,
+      "z": 308.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1501,14 +1501,14 @@
       "z": 195.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-147",
       "level": 0,
       "x": 31.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1518,7 +1518,7 @@
       "level": 0,
       "x": 192.5,
       "y": 0,
-      "z": 345.5,
+      "z": 322.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1526,9 +1526,9 @@
     {
       "id": "P-149",
       "level": 0,
-      "x": 34.5,
+      "x": 44.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -1541,14 +1541,14 @@
       "z": 206.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-151",
       "level": 0,
       "x": 190.5,
       "y": 0,
-      "z": 310.5,
+      "z": 287.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1558,7 +1558,7 @@
       "level": 0,
       "x": 258.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1568,7 +1568,7 @@
       "level": 0,
       "x": 266.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1581,14 +1581,14 @@
       "z": 215.5,
       "room": "YG",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-155",
       "level": 0,
       "x": 31.5,
       "y": 0,
-      "z": 59.5,
+      "z": 86.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -1598,7 +1598,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1608,17 +1608,17 @@
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 160.5,
+      "z": 171.5,
       "room": "L04",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-158",
       "level": 1,
       "x": 263.5,
       "y": -5.2,
-      "z": 315.5,
+      "z": 292.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -1628,17 +1628,17 @@
       "level": 1,
       "x": 211.5,
       "y": -5.2,
-      "z": 294.5,
+      "z": 271.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-160",
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": false,
       "component": 3
@@ -1648,17 +1648,17 @@
       "level": 0,
       "x": 42.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-162",
       "level": 0,
       "x": 222.5,
       "y": 0,
-      "z": 416.5,
+      "z": 393.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1668,27 +1668,27 @@
       "level": 1,
       "x": 149.5,
       "y": -5.2,
-      "z": 293.5,
+      "z": 270.5,
       "room": "WK",
       "valid": true,
-      "component": 8
+      "component": 7
     },
     {
       "id": "P-164",
       "level": 0,
       "x": 140.5,
       "y": 0,
-      "z": 243.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-165",
       "level": 1,
       "x": 254.5,
       "y": -5.2,
-      "z": 304.5,
+      "z": 281.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -1698,7 +1698,7 @@
       "level": 0,
       "x": 243.5,
       "y": 0,
-      "z": 270.5,
+      "z": 247.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1708,17 +1708,17 @@
       "level": 1,
       "x": 224.5,
       "y": -5.2,
-      "z": 301.5,
+      "z": 278.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-168",
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 285.5,
+      "z": 262.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1728,7 +1728,7 @@
       "level": 0,
       "x": 10.5,
       "y": 0,
-      "z": 56.5,
+      "z": 83.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1738,7 +1738,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 306.5,
+      "z": 283.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1748,10 +1748,10 @@
       "level": 1,
       "x": 192.5,
       "y": -5.2,
-      "z": 329.5,
+      "z": 306.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-172",
@@ -1768,7 +1768,7 @@
       "level": 0,
       "x": 106.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1778,7 +1778,7 @@
       "level": 0,
       "x": 277.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1788,7 +1788,7 @@
       "level": 0,
       "x": 106.5,
       "y": 0,
-      "z": 71.5,
+      "z": 98.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -1798,7 +1798,7 @@
       "level": 1,
       "x": 270.5,
       "y": -5.2,
-      "z": 359.5,
+      "z": 336.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1808,7 +1808,7 @@
       "level": 0,
       "x": 48.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1818,7 +1818,7 @@
       "level": 0,
       "x": 78.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -1828,7 +1828,7 @@
       "level": 0,
       "x": 61.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1838,7 +1838,7 @@
       "level": 0,
       "x": 87.5,
       "y": 0,
-      "z": 154.5,
+      "z": 165.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -1848,7 +1848,7 @@
       "level": 0,
       "x": 210.5,
       "y": 0,
-      "z": 445.5,
+      "z": 422.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -1858,7 +1858,7 @@
       "level": 1,
       "x": 279.5,
       "y": -5.2,
-      "z": 374.5,
+      "z": 351.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -1868,17 +1868,17 @@
       "level": 0,
       "x": 140.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-184",
       "level": 1,
       "x": 300.5,
       "y": -5.2,
-      "z": 333.5,
+      "z": 310.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1888,10 +1888,10 @@
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 251.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-186",
@@ -1901,14 +1901,14 @@
       "z": 215.5,
       "room": "YG",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-187",
       "level": 1,
       "x": 74.5,
       "y": -5.2,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1918,7 +1918,7 @@
       "level": 1,
       "x": 274.5,
       "y": -5.2,
-      "z": 385.5,
+      "z": 362.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -1928,7 +1928,7 @@
       "level": 0,
       "x": 131.5,
       "y": 0,
-      "z": 293.5,
+      "z": 270.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1938,7 +1938,7 @@
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 79.5,
+      "z": 106.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -1948,7 +1948,7 @@
       "level": 0,
       "x": 53.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B13",
       "valid": true,
       "component": 1
@@ -1958,27 +1958,27 @@
       "level": 1,
       "x": 222.5,
       "y": -5.2,
-      "z": 322.5,
+      "z": 299.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-193",
       "level": 1,
       "x": 162.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-194",
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -1988,7 +1988,7 @@
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -1998,17 +1998,17 @@
       "level": 1,
       "x": 183.5,
       "y": -5.2,
-      "z": 323.5,
+      "z": 300.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-197",
       "level": 0,
       "x": 37.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2018,7 +2018,7 @@
       "level": 0,
       "x": 130.5,
       "y": 0,
-      "z": 355.5,
+      "z": 332.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2028,7 +2028,7 @@
       "level": 0,
       "x": 232.5,
       "y": 0,
-      "z": 444.5,
+      "z": 421.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -2040,8 +2040,8 @@
       "y": 0,
       "z": 211.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-201",
@@ -2058,7 +2058,7 @@
       "level": 1,
       "x": 300.5,
       "y": -5.2,
-      "z": 318.5,
+      "z": 295.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2068,17 +2068,17 @@
       "level": 1,
       "x": 179.5,
       "y": -5.2,
-      "z": 333.5,
+      "z": 310.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-204",
       "level": 0,
       "x": 45.5,
       "y": 0,
-      "z": 71.5,
+      "z": 98.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -2088,17 +2088,17 @@
       "level": 1,
       "x": 187.5,
       "y": -5.2,
-      "z": 300.5,
+      "z": 277.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-206",
       "level": 0,
       "x": 42.5,
       "y": 0,
-      "z": 25.5,
+      "z": 52.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -2108,10 +2108,10 @@
       "level": 1,
       "x": 231.5,
       "y": -5.2,
-      "z": 300.5,
+      "z": 277.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-208",
@@ -2120,15 +2120,15 @@
       "y": 0,
       "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-209",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 86.5,
+      "z": 113.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2138,7 +2138,7 @@
       "level": 1,
       "x": 264.5,
       "y": -5.2,
-      "z": 345.5,
+      "z": 322.5,
       "room": "D09",
       "valid": false,
       "component": null
@@ -2150,15 +2150,15 @@
       "y": 0,
       "z": 217.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-212",
       "level": 1,
       "x": 270.5,
       "y": -5.2,
-      "z": 294.5,
+      "z": 271.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2168,7 +2168,7 @@
       "level": 0,
       "x": 98.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -2178,7 +2178,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2188,7 +2188,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 272.5,
+      "z": 249.5,
       "room": "passage",
       "valid": false,
       "component": 3
@@ -2198,7 +2198,7 @@
       "level": 1,
       "x": 256.5,
       "y": -5.2,
-      "z": 345.5,
+      "z": 322.5,
       "room": "D09",
       "valid": false,
       "component": null
@@ -2208,7 +2208,7 @@
       "level": 0,
       "x": 35.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -2218,7 +2218,7 @@
       "level": 0,
       "x": 129.5,
       "y": 0,
-      "z": 324.5,
+      "z": 301.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2228,7 +2228,7 @@
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2238,7 +2238,7 @@
       "level": 0,
       "x": 149.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2258,7 +2258,7 @@
       "level": 1,
       "x": 270.5,
       "y": -5.2,
-      "z": 394.5,
+      "z": 371.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2268,17 +2268,17 @@
       "level": 1,
       "x": 232.5,
       "y": -5.2,
-      "z": 352.5,
+      "z": 329.5,
       "room": "WG",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-224",
       "level": 0,
       "x": 165.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2288,7 +2288,7 @@
       "level": 0,
       "x": 65.5,
       "y": 0,
-      "z": 30.5,
+      "z": 57.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2298,7 +2298,7 @@
       "level": 0,
       "x": 216.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2308,7 +2308,7 @@
       "level": 0,
       "x": 240,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": false,
       "component": 3
@@ -2318,17 +2318,17 @@
       "level": 0,
       "x": 111.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-229",
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 98.5,
+      "z": 125.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -2338,7 +2338,7 @@
       "level": 0,
       "x": 10.5,
       "y": 0,
-      "z": 12.5,
+      "z": 39.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2348,7 +2348,7 @@
       "level": 0,
       "x": 10.5,
       "y": 0,
-      "z": 36.5,
+      "z": 63.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2358,7 +2358,7 @@
       "level": 0,
       "x": 83.5,
       "y": 0,
-      "z": 36.5,
+      "z": 63.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -2368,7 +2368,7 @@
       "level": 0,
       "x": 57.5,
       "y": 0,
-      "z": 71.5,
+      "z": 98.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -2378,17 +2378,17 @@
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 166.5,
+      "z": 177.5,
       "room": "L04",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-235",
       "level": 0,
       "x": 16.5,
       "y": 0,
-      "z": 269.5,
+      "z": 246.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2398,7 +2398,7 @@
       "level": 1,
       "x": 270.5,
       "y": -5.2,
-      "z": 331.5,
+      "z": 308.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2408,7 +2408,7 @@
       "level": 1,
       "x": 300.5,
       "y": -5.2,
-      "z": 344.5,
+      "z": 321.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2418,7 +2418,7 @@
       "level": 0,
       "x": 114.5,
       "y": 0,
-      "z": 268.5,
+      "z": 245.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2426,9 +2426,9 @@
     {
       "id": "P-239",
       "level": 0,
-      "x": 25.5,
+      "x": 35.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -2438,7 +2438,7 @@
       "level": 0,
       "x": 29.5,
       "y": 0,
-      "z": 72.5,
+      "z": 99.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -2448,7 +2448,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 401.5,
+      "z": 378.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2460,8 +2460,8 @@
       "y": 0,
       "z": 173.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-243",
@@ -2478,7 +2478,7 @@
       "level": 0,
       "x": 30.5,
       "y": 0,
-      "z": 37.5,
+      "z": 64.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -2488,17 +2488,17 @@
       "level": 1,
       "x": 241.5,
       "y": -5.2,
-      "z": 329.5,
+      "z": 306.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-246",
       "level": 0,
       "x": 10.5,
       "y": 0,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2508,17 +2508,17 @@
       "level": 1,
       "x": 235.5,
       "y": -5.2,
-      "z": 323.5,
+      "z": 300.5,
       "room": "W1A",
       "valid": true,
-      "component": 9
+      "component": 8
     },
     {
       "id": "P-248",
       "level": 0,
       "x": 220.5,
       "y": 0,
-      "z": 428.5,
+      "z": 405.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2528,7 +2528,7 @@
       "level": 0,
       "x": 40.5,
       "y": 0,
-      "z": 42.5,
+      "z": 69.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2538,7 +2538,7 @@
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 71.5,
+      "z": 98.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -2548,15 +2548,15 @@
       "level": 1,
       "x": 229.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-252",
       "level": 0,
-      "x": 143.5,
+      "x": 133.5,
       "y": 0,
       "z": 195.5,
       "room": "L08",
@@ -2568,7 +2568,7 @@
       "level": 1,
       "x": 272.5,
       "y": -5.2,
-      "z": 352.5,
+      "z": 329.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -2590,25 +2590,25 @@
       "y": 0,
       "z": 193.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-256",
       "level": 1,
       "x": 161.5,
       "y": -5.2,
-      "z": 300.5,
+      "z": 277.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-257",
       "level": 0,
       "x": 243.5,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2618,7 +2618,7 @@
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -2628,7 +2628,7 @@
       "level": 0,
       "x": 66.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2646,39 +2646,39 @@
     {
       "id": "P-261",
       "level": 0,
-      "x": 22.5,
+      "x": 32.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L05",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-262",
       "level": 0,
-      "x": 127.5,
+      "x": 117.5,
       "y": 0,
       "z": 201.5,
       "room": "L08",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-263",
       "level": 0,
       "x": 61.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-264",
       "level": 0,
       "x": 89.5,
       "y": 0,
-      "z": 115.5,
+      "z": 142.5,
       "room": "BG",
       "valid": true,
       "component": 0
@@ -2698,17 +2698,17 @@
       "level": 1,
       "x": 177.5,
       "y": -5.2,
-      "z": 303.5,
+      "z": 280.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-267",
       "level": 0,
       "x": 292.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2718,17 +2718,17 @@
       "level": 1,
       "x": 164.5,
       "y": -5.2,
-      "z": 335.5,
+      "z": 312.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-269",
       "level": 0,
       "x": 205.5,
       "y": 0,
-      "z": 249.5,
+      "z": 242.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2738,7 +2738,7 @@
       "level": 1,
       "x": 270.5,
       "y": -5.2,
-      "z": 322.5,
+      "z": 299.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2748,7 +2748,7 @@
       "level": 1,
       "x": 47.5,
       "y": -5.2,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2756,9 +2756,9 @@
     {
       "id": "P-272",
       "level": 0,
-      "x": 29.5,
+      "x": 39.5,
       "y": 0,
-      "z": 230.5,
+      "z": 219.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -2768,7 +2768,7 @@
       "level": 0,
       "x": 79.5,
       "y": 0,
-      "z": 106.5,
+      "z": 133.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -2778,7 +2778,7 @@
       "level": 1,
       "x": 254.5,
       "y": -5.2,
-      "z": 316.5,
+      "z": 293.5,
       "room": "D0A",
       "valid": false,
       "component": null
@@ -2791,14 +2791,14 @@
       "z": 194.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-276",
       "level": 0,
       "x": 55.5,
       "y": 0,
-      "z": 36.5,
+      "z": 63.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -2808,17 +2808,17 @@
       "level": 1,
       "x": 214.5,
       "y": -5.2,
-      "z": 335.5,
+      "z": 312.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-278",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 126.5,
+      "z": 151,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2828,7 +2828,7 @@
       "level": 1,
       "x": 81.5,
       "y": -5.2,
-      "z": 48.5,
+      "z": 75.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2838,17 +2838,17 @@
       "level": 0,
       "x": 104.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-281",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 138.5,
+      "z": 151,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2858,10 +2858,10 @@
       "level": 0,
       "x": 105.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L06",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-283",
@@ -2878,7 +2878,7 @@
       "level": 0,
       "x": 43.5,
       "y": 0,
-      "z": 64.5,
+      "z": 91.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -2888,7 +2888,7 @@
       "level": 0,
       "x": 204.5,
       "y": 0,
-      "z": 415.5,
+      "z": 392.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -2900,15 +2900,15 @@
       "y": 0,
       "z": 235.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-287",
       "level": 1,
       "x": 286.5,
       "y": -5.2,
-      "z": 304.5,
+      "z": 281.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -2918,37 +2918,37 @@
       "level": 1,
       "x": 193.5,
       "y": -5.2,
-      "z": 294.5,
+      "z": 271.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-289",
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-290",
       "level": 0,
       "x": 175.5,
       "y": 0,
-      "z": 248.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-291",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 145.5,
+      "z": 151,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -2958,7 +2958,7 @@
       "level": 0,
       "x": 56.5,
       "y": 0,
-      "z": 59.5,
+      "z": 86.5,
       "room": "B15",
       "valid": true,
       "component": 0
@@ -2968,7 +2968,7 @@
       "level": 0,
       "x": 57.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -2978,7 +2978,7 @@
       "level": 1,
       "x": 285.5,
       "y": -5.2,
-      "z": 383.5,
+      "z": 360.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -2991,24 +2991,24 @@
       "z": 222.5,
       "room": "YG",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-296",
       "level": 0,
       "x": 100.5,
       "y": 0,
-      "z": 166.5,
+      "z": 177.5,
       "room": "L04",
-      "valid": true,
-      "component": 4
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-297",
       "level": 0,
       "x": 56.5,
       "y": 0,
-      "z": 271.5,
+      "z": 248.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3018,7 +3018,7 @@
       "level": 1,
       "x": 287.5,
       "y": -5.2,
-      "z": 351.5,
+      "z": 328.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -3028,7 +3028,7 @@
       "level": 1,
       "x": 90.5,
       "y": -5.2,
-      "z": 50.5,
+      "z": 77.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3038,10 +3038,10 @@
       "level": 1,
       "x": 187.5,
       "y": -5.2,
-      "z": 335.5,
+      "z": 312.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-301",
@@ -3050,25 +3050,25 @@
       "y": 0,
       "z": 220.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-302",
       "level": 0,
-      "x": 152.5,
+      "x": 142.5,
       "y": 0,
       "z": 201.5,
       "room": "L08",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-303",
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 170.5,
+      "z": 181.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -3078,7 +3078,7 @@
       "level": 0,
       "x": 129.5,
       "y": 0,
-      "z": 409.5,
+      "z": 386.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3088,7 +3088,7 @@
       "level": 0,
       "x": 46.5,
       "y": 0,
-      "z": 36.5,
+      "z": 63.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -3096,9 +3096,9 @@
     {
       "id": "P-306",
       "level": 0,
-      "x": 55.5,
+      "x": 65.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L05",
       "valid": true,
       "component": 3
@@ -3108,7 +3108,7 @@
       "level": 1,
       "x": 252.5,
       "y": -5.2,
-      "z": 384.5,
+      "z": 361.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -3118,7 +3118,7 @@
       "level": 0,
       "x": 69.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3128,7 +3128,7 @@
       "level": 0,
       "x": 17.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3138,7 +3138,7 @@
       "level": 0,
       "x": 129.5,
       "y": 0,
-      "z": 387.5,
+      "z": 364.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3148,7 +3148,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 382.5,
+      "z": 359.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3158,7 +3158,7 @@
       "level": 0,
       "x": 101.5,
       "y": 0,
-      "z": 24.5,
+      "z": 51.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -3168,7 +3168,7 @@
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 159.5,
+      "z": 170.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -3180,15 +3180,15 @@
       "y": 0,
       "z": 207.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-315",
       "level": 1,
       "x": 261.5,
       "y": -5.2,
-      "z": 374.5,
+      "z": 351.5,
       "room": "D0B",
       "valid": false,
       "component": null
@@ -3198,7 +3198,7 @@
       "level": 1,
       "x": 284.5,
       "y": -5.2,
-      "z": 316.5,
+      "z": 293.5,
       "room": "D0A",
       "valid": false,
       "component": null
@@ -3206,7 +3206,7 @@
     {
       "id": "P-317",
       "level": 0,
-      "x": 157.5,
+      "x": 147.5,
       "y": 0,
       "z": 195.5,
       "room": "L08",
@@ -3220,8 +3220,8 @@
       "y": 0,
       "z": 201.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-319",
@@ -3240,8 +3240,8 @@
       "y": 0,
       "z": 230.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-321",
@@ -3250,15 +3250,15 @@
       "y": 0,
       "z": 224.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-322",
       "level": 0,
       "x": 76.5,
       "y": 0,
-      "z": 33.5,
+      "z": 60.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -3268,7 +3268,7 @@
       "level": 0,
       "x": 102.5,
       "y": 0,
-      "z": 59.5,
+      "z": 86.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -3278,7 +3278,7 @@
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 159.5,
+      "z": 170.5,
       "room": "L04",
       "valid": true,
       "component": 3
@@ -3288,7 +3288,7 @@
       "level": 0,
       "x": 106.5,
       "y": 0,
-      "z": 100.5,
+      "z": 127.5,
       "room": "BH",
       "valid": true,
       "component": 0
@@ -3298,7 +3298,7 @@
       "level": 1,
       "x": 290.5,
       "y": -5.2,
-      "z": 310.5,
+      "z": 287.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -3318,7 +3318,7 @@
       "level": 0,
       "x": 103.5,
       "y": 0,
-      "z": 36.5,
+      "z": 63.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -3328,7 +3328,7 @@
       "level": 1,
       "x": 252.5,
       "y": -5.2,
-      "z": 351.5,
+      "z": 328.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -3338,17 +3338,17 @@
       "level": 1,
       "x": 170.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-331",
       "level": 0,
       "x": 97.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -3358,10 +3358,10 @@
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L06",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-333",
@@ -3371,24 +3371,24 @@
       "z": 196.5,
       "room": "Y12",
       "valid": true,
-      "component": 5
+      "component": 4
     },
     {
       "id": "P-334",
       "level": 1,
       "x": 225.5,
       "y": -5.2,
-      "z": 339.5,
+      "z": 316.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-335",
       "level": 0,
       "x": 259.5,
       "y": 0,
-      "z": 414.5,
+      "z": 391.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3398,7 +3398,7 @@
       "level": 0,
       "x": 85.5,
       "y": 0,
-      "z": 65.5,
+      "z": 92.5,
       "room": "B16",
       "valid": true,
       "component": 0
@@ -3408,7 +3408,7 @@
       "level": 0,
       "x": 215.5,
       "y": 0,
-      "z": 408.5,
+      "z": 385.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3428,7 +3428,7 @@
       "level": 1,
       "x": 277.5,
       "y": -5.2,
-      "z": 339.5,
+      "z": 316.5,
       "room": "D09",
       "valid": true,
       "component": 3
@@ -3438,7 +3438,7 @@
       "level": 0,
       "x": 165.5,
       "y": 0,
-      "z": 326.5,
+      "z": 303.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3448,7 +3448,7 @@
       "level": 1,
       "x": 259.5,
       "y": -5.2,
-      "z": 309.5,
+      "z": 286.5,
       "room": "D0A",
       "valid": true,
       "component": 3
@@ -3458,7 +3458,7 @@
       "level": 0,
       "x": 90.5,
       "y": 0,
-      "z": 17.5,
+      "z": 44.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3468,7 +3468,7 @@
       "level": 0,
       "x": 31.5,
       "y": 0,
-      "z": 30.5,
+      "z": 57.5,
       "room": "B13",
       "valid": true,
       "component": 0
@@ -3480,15 +3480,15 @@
       "y": 0,
       "z": 183.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-345",
       "level": 1,
       "x": 300.5,
       "y": -5.2,
-      "z": 326.5,
+      "z": 303.5,
       "room": "passage",
       "valid": false,
       "component": null
@@ -3498,17 +3498,17 @@
       "level": 1,
       "x": 166.5,
       "y": -5.2,
-      "z": 294.5,
+      "z": 271.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-347",
       "level": 0,
       "x": 40.5,
       "y": 0,
-      "z": 49.5,
+      "z": 76.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3518,7 +3518,7 @@
       "level": 1,
       "x": 293.5,
       "y": -5.2,
-      "z": 345.5,
+      "z": 322.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -3528,20 +3528,20 @@
       "level": 0,
       "x": 118.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-350",
       "level": 1,
       "x": 232.5,
       "y": -5.2,
-      "z": 359.5,
+      "z": 336.5,
       "room": "WG",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-351",
@@ -3550,8 +3550,8 @@
       "y": 0,
       "z": 201.5,
       "room": "L07",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-352",
@@ -3568,7 +3568,7 @@
       "level": 0,
       "x": 73.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -3578,7 +3578,7 @@
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 236.5,
+      "z": 225.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -3598,7 +3598,7 @@
       "level": 0,
       "x": 226.5,
       "y": 0,
-      "z": 432.5,
+      "z": 409.5,
       "room": "MAG",
       "valid": false,
       "component": null
@@ -3628,10 +3628,10 @@
       "level": 1,
       "x": 157.5,
       "y": -5.2,
-      "z": 329.5,
+      "z": 306.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-360",
@@ -3640,25 +3640,25 @@
       "y": 0,
       "z": 160.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-361",
       "level": 1,
       "x": 230.5,
       "y": -5.2,
-      "z": 329.5,
+      "z": 306.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-362",
       "level": 0,
       "x": 87.5,
       "y": 0,
-      "z": 30.5,
+      "z": 57.5,
       "room": "B14",
       "valid": true,
       "component": 0
@@ -3668,7 +3668,7 @@
       "level": 0,
       "x": 205.5,
       "y": 0,
-      "z": 265.5,
+      "z": 242.5,
       "room": "passage",
       "valid": true,
       "component": 3
@@ -3678,27 +3678,27 @@
       "level": 0,
       "x": 175.5,
       "y": 0,
-      "z": 263.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-365",
       "level": 1,
       "x": 170.5,
       "y": -5.2,
-      "z": 323.5,
+      "z": 300.5,
       "room": "W19",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-366",
       "level": 0,
       "x": 81.5,
       "y": 0,
-      "z": 224.5,
+      "z": 213.5,
       "room": "L06",
       "valid": true,
       "component": 3
@@ -3708,27 +3708,27 @@
       "level": 1,
       "x": 207.5,
       "y": -5.2,
-      "z": 335.5,
+      "z": 312.5,
       "room": "W1A",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-368",
       "level": 0,
       "x": 107.5,
       "y": 0,
-      "z": 166.5,
+      "z": 177.5,
       "room": "L04",
-      "valid": true,
-      "component": 4
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-369",
       "level": 0,
       "x": 82.5,
       "y": 0,
-      "z": 10.5,
+      "z": 37.5,
       "room": "passage",
       "valid": true,
       "component": 0
@@ -3738,10 +3738,10 @@
       "level": 0,
       "x": 133.5,
       "y": 0,
-      "z": 255.5,
+      "z": 242.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-371",
@@ -3750,15 +3750,15 @@
       "y": 0,
       "z": 234.5,
       "room": "passage",
-      "valid": true,
-      "component": 3
+      "valid": false,
+      "component": null
     },
     {
       "id": "P-372",
       "level": 1,
       "x": 260.5,
       "y": -5.2,
-      "z": 339.5,
+      "z": 316.5,
       "room": "D09",
       "valid": false,
       "component": null
@@ -3768,27 +3768,27 @@
       "level": 1,
       "x": 189.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W17",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-374",
       "level": 1,
       "x": 207.5,
       "y": -5.2,
-      "z": 288.5,
+      "z": 265.5,
       "room": "W18",
       "valid": true,
-      "component": 7
+      "component": 6
     },
     {
       "id": "P-375",
       "level": 1,
       "x": 252.5,
       "y": -5.2,
-      "z": 339.5,
+      "z": 316.5,
       "room": "D09",
       "valid": false,
       "component": null

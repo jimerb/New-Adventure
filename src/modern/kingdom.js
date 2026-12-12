@@ -4,6 +4,8 @@ import { buildReviewSlice } from './world.js';
 import {compactEasternWorld} from './eastern-layout.js';
 import {authorGoldMaze} from './lower-audit-layout.js';
 import {rebuildUndergroundRegion} from './underground-region.js';
+import {joinBlueMaze,bluePosition} from './blue-layout.js';
+import {compactSurfaceSpacing} from './surface-spacing.js';
 
 export const KINGDOM_VERSION='kingdom-blockout-3';
 export const LEVEL_Y=[0,-5.2];
@@ -81,11 +83,12 @@ export function buildWorld(map) {
     for(let x=a;x<=b;x++)for(const z of [383,387])if(!floorGrids[0].has(key(x,z)))wallGrids[0].set(key(x,z),'surface');
   }
   // All indoor corridors are roofed too, including the independent lower tunnel.
+  const previousBlueRooms=joinBlueMaze({map,floor:floorGrids[0],wall:wallGrids[0],rooms,add});
   for(let level=0;level<2;level++)for(const [k,g] of floorGrids[level])if(level===1||indoor.has(g))roofGrids[level].set(k,g);
   for(const r of rooms)if(r.ceiling_m)for(let x=r.x;x<r.x+r.w;x++)for(let z=r.y;z<r.y+r.h;z++)roofGrids[r.level].set(key(x,z),r.group);
   for(const o of map.obstacles) {
-    if(o.group==='dark')continue; // superseded by the ROM-faithful gold maze
-    const cs=o.cells.map(([l,x,z])=>[l,x-(o.group==='yellow'||o.id==='H-01'?25:0),z]);
+    if(o.group==='dark'||o.group==='blue')continue; // superseded by source-derived mazes
+    const cs=o.cells.map(([l,x,z])=>{const p=o.group==='blue'?bluePosition({x,y:0,z},previousBlueRooms):{x:x-(o.group==='yellow'||o.id==='H-01'?25:0),z};return [l,p.x,p.z];});
     const l=cs[0][0],xs=cs.map(c=>c[1]),zs=cs.map(c=>c[2]);
     for(const [,x,z]of cs){floorGrids[l].set(key(x,z),o.group);wallGrids[l].delete(key(x,z));if(indoor.has(o.group))roofGrids[l].set(key(x,z),o.group);}
     add(o.id,{x:Math.min(...xs),z:Math.min(...zs),w:Math.max(...xs)-Math.min(...xs)+1,d:Math.max(...zs)-Math.min(...zs)+1},LEVEL_Y[l],o.height_m,o.kind==='H'?'ledge':['G','S'].includes(o.kind)?'iron':'ladderWall',
@@ -130,7 +133,10 @@ export function buildWorld(map) {
   }
   // Keep the accepted interaction circuit and its saved checkpoints available.
   for(const b of buildReviewSlice(map).boxes)if((b.reviewOnly&&!b.id.startsWith('review-boundary'))||b.id==='home-pedestal')boxes.push({...b,level:0});
-  return rebuildUndergroundRegion(compactEasternWorld({version:KINGDOM_VERSION,layoutRevision:'gold-audit-6',removedCauseway,migrationAreas:[...whiteDividers,{x:218,z:346,w:1,d:3}],boxes,floors,rooms,stairs,levels:LEVEL_Y,
+  const world=rebuildUndergroundRegion(compactEasternWorld({version:KINGDOM_VERSION,layoutRevision:'gold-audit-6',removedCauseway,migrationAreas:[...whiteDividers,{x:218,z:346,w:1,d:3}],boxes,floors,rooms,stairs,levels:LEVEL_Y,
     floorLayers:floorGrids.map(g=>new Set(g.keys())),floorCells:new Set(floorGrids[0].keys()),
     bounds:{x:0,z:0,w:400,d:460}}));
+  world.previousBlueRooms=previousBlueRooms;world.layoutRevision='blue-joined-9';
+  world.blueTrail={start:[0,130,266],goal:[0,90,163]};
+  return compactSurfaceSpacing(world);
 }

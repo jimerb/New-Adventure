@@ -59,6 +59,7 @@ function toMenu() {
   active=false;stopLoop();leaveCapture();save();mode='menu';show('menu');refreshContinue();draw();
 }
 function openMap() {
+  $('overhead').breadcrumbPoints=settings.breadcrumbs?(view.breadcrumbs?.points??[]):[];
   mapReturn=mode==='menu'?'menu':'pause';if(active)pause();stopLoop();mode='map';show('map-panel');drawOverhead($('overhead'),geometry,sim,$('map-view').value);
   const p=sim.position;$('coordinates').textContent=`Player X ${p.x.toFixed(2)} · Y ${p.y.toFixed(2)} · Z ${p.z.toFixed(2)} m | 0.60 m capsule | 3.5 m/s walk / 5.5 m/s run`;
 }

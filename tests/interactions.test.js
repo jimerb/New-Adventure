@@ -125,7 +125,7 @@ test('all approved walls pass both-sided climb and recovery, including roof clea
 
 test('ladder rejects full walls, occupied landings and insufficient ceiling clearance',withSim(s=>{
   s.teleport(ENTRIES.ladder);useItem(s,'ladder');assert.match(s.game.deploy('G-Y'),/approved/);
-  const item=s.game.items.sword;item.position={x:80.35,y:0,z:197.5};assert.match(s.game.deploy('L-02'),/loose items/);
+  const item=s.game.items.sword;item.position={x:79.35,y:0,z:197.5};assert.match(s.game.deploy('L-02'),/loose items/);
   item.position={x:79,y:0,z:198.6};s.geometry.boxes.push({id:'test-low-ceiling',x:79,z:196,w:6,d:3,y:3.3,height:.3,roof:true});
   assert.match(s.game.deploy('L-02'),/clear/);assert.equal(s.game.held.id,'ladder');
 }));

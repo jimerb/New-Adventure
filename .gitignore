@@ -18,3 +18,7 @@ dist/
 build/
 .pnpm-store/
 test-results/
+
+# Local Vite server output
+/adventure-vite.log
+/adventure-vite.err

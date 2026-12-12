@@ -1,5 +1,7 @@
 # Milestone 3 — the complete kingdom
 
+September 11: [Blue maze consolidation](Blue-Maze-Consolidation.md) joins the five outdoor rooms, removes the dedicated L05-to-L04 corridor, and adds fixed walking and ladder trails. The updated review page shows the current layout. All 61 tests pass.
+
 9 September 2026. Milestone 2 was accepted by Jim. Milestone 3 is now the next review checkpoint: assess the full kingdom's travel distances, stairs, enclosure and navigation before randomized placement adds dependencies.
 
 ## 10 September review feedback

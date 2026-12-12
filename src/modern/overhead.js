@@ -1,4 +1,5 @@
-export const MAP_VIEWS={blue:{title:'Above ground · blue maze and yellow castle',level:0,bounds:{x:0,z:125,w:285,d:163}},surface:{title:'Whole kingdom · surface',level:0,bounds:{x:0,z:0,w:350,d:288}},north:{title:'North · black, blue and yellow',level:0,bounds:{x:0,z:0,w:240,d:285}},south:{title:'Lower region · maze, castle and adjoining rooms',level:1,combined:true,bounds:{x:198,z:277,w:149,d:143}},white:{title:'White castle · close up',level:1,bounds:{x:140,z:277,w:112,d:96}},black:{title:'Black castle · close up',level:0,bounds:{x:0,z:0,w:118,d:130}},underground:{title:'Underground · both regions',level:1},dark:{title:'Dark labyrinth · white castle route',level:1,bounds:{x:242,z:280,w:70,d:128}},crossing:{title:'Black castle · lower crossing',level:1,bounds:{x:5,z:5,w:110,d:110}}};
+export const MAP_VIEWS={blue:{title:'Above ground · blue maze and yellow castle',level:0,bounds:{x:25,z:138,w:325,d:130}},surface:{title:'Whole kingdom · surface',level:0,bounds:{x:0,z:25,w:350,d:240}},north:{title:'North · black, blue and yellow',level:0,bounds:{x:0,z:25,w:240,d:235}},south:{title:'Lower region · maze, castle and adjoining rooms',level:1,combined:true,bounds:{x:198,z:254,w:149,d:143}},white:{title:'White castle · close up',level:1,bounds:{x:140,z:254,w:112,d:96}},black:{title:'Black castle · close up',level:0,bounds:{x:0,z:25,w:118,d:135}},underground:{title:'Underground · both regions',level:1},dark:{title:'Dark labyrinth · white castle route',level:1,bounds:{x:242,z:257,w:70,d:128}},crossing:{title:'Black castle · lower crossing',level:1,bounds:{x:5,z:32,w:110,d:110}}};
+MAP_VIEWS.blueMaze={title:'Blue maze · close up',level:0,bounds:{x:25,z:156,w:130,d:84}};
 export function drawOverhead(canvas,geometry,sim,view='surface') {
   if(canvas.mapView!==view){canvas.mapView=view;canvas.mapCamera={zoom:1,x:0,z:0};}
   const camera=canvas.mapCamera;
@@ -14,7 +15,7 @@ export function drawOverhead(canvas,geometry,sim,view='surface') {
   canvas.redrawMap=()=>drawOverhead(canvas,geometry,sim,view);
   const selected=MAP_VIEWS[view],level=selected.level,ctx=canvas.getContext('2d'), base=selected.bounds??geometry.bounds;
   const b={x:base.x+base.w*(1-1/camera.zoom)/2+camera.x,z:base.z+base.d*(1-1/camera.zoom)/2+camera.z,w:base.w/camera.zoom,d:base.d/camera.zoom};
-  const w=canvas.width=Math.max(320,canvas.clientWidth),h=canvas.height=Math.max(260,innerHeight-250);
+  const w=canvas.width=Math.max(320,canvas.clientWidth),h=canvas.height=Math.max(260,innerHeight-210);
   canvas.style.height=`${h}px`;
   const scale=Math.min((w-50)/b.w,(h-75)/b.d), ox=(w-b.w*scale)/2-b.x*scale,oz=45-b.z*scale;
   canvas.mapScale=scale;
@@ -22,11 +23,14 @@ export function drawOverhead(canvas,geometry,sim,view='surface') {
   const rect=(r,color)=>{ctx.fillStyle=color;ctx.fillRect(ox+r.x*scale,oz+r.z*scale,Math.max(1,r.w*scale),Math.max(1,r.d*scale));};
   ctx.save();ctx.beginPath();ctx.rect(25,40,w-50,h-65);ctx.clip();
   const colors={yellow:'#756849',white:'#aaa5aa',black:'#554b68',dark:'#76613a',purple:'#76518c',orange:'#a76f45',blue:'#5488a9',green:'#437b66',bluePassage:'#456e94'};
-  const visible=(r,l=r.level,z=r.z)=>selected.combined?(l===1&&(r.x>=245||z>=349)):l===level;
+  const visible=(r,l=r.level,z=r.z)=>selected.combined?(l===1&&(r.x>=245||z>=326)):l===level;
   for(const f of geometry.floors)if(visible(f))rect(f,selected.combined&&f.group==='surface'&&f.z>=430?'#5488a9':colors[f.group]??'#52656b');
   for(const box of geometry.boxes)if(!box.floor&&!box.roof&&visible(box)&&!(box.dynamic&&sim.game?.gates[box.id])) {
     rect(box,box.kind==='L'?'#d2945c':selected.combined&&box.material==='dark'?'#c5a04c':box.kind==='H'?'#d5b35f':box.reviewOnly?'#82918a':selected.combined&&colors[box.material]?colors[box.material]:box.material==='yellow'?'#b49b66':'#90a7b2');
     ctx.strokeStyle='#0d1418';ctx.lineWidth=0.65;ctx.strokeRect(ox+box.x*scale,oz+box.z*scale,box.w*scale,box.d*scale);
+  }
+  for(const p of canvas.breadcrumbPoints??[])if(visible({x:p.x,z:p.z,level:p.y<-2?1:0})){
+    ctx.fillStyle=p.y>1?'#efad65':'#f9e7a9';ctx.beginPath();ctx.arc(ox+p.x*scale,oz+p.z*scale,Math.max(1,scale*.13),0,Math.PI*2);ctx.fill();
   }
   ctx.font=`bold ${Math.max(9,Math.min(15,scale*5))}px monospace`;ctx.textAlign='center';
   for(const r of geometry.rooms)if(visible(r,r.level,r.y)){ctx.fillStyle='#f3ead7';ctx.fillText(selected.combined?({WG:'White castle',MAG:'Blue room',PURPLE:'Purple room',ORANGE:'Orange room',GREEN:'Green passage',EAST:'Blue passage'}[r.id]??r.id):r.id,ox+(r.x+r.w/2)*scale,oz+(r.y-1)*scale);}

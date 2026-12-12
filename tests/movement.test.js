@@ -16,7 +16,7 @@ test('every named entry is supported, clear, grounded, and saveable',withSim(sim
 test('walking and running use metres per second; diagonal is normalized',withSim(sim=>{
   sim.teleport(ENTRIES.approach);const start=sim.position;tick(sim,60,{forward:true});near(start.z-sim.position.z,3.5);
   sim.teleport(ENTRIES.approach);tick(sim,60,{forward:true,run:true});near(start.z-sim.position.z,5.5);
-  sim.teleport({x:205.5,y:.03,z:270,yaw:0});const diagonal=sim.position;tick(sim,20,{forward:true,right:true});near(Math.hypot(diagonal.x-sim.position.x,diagonal.z-sim.position.z),3.5/3);
+  sim.teleport({x:205.5,y:.03,z:247,yaw:0});const diagonal=sim.position;tick(sim,20,{forward:true,right:true});near(Math.hypot(diagonal.x-sim.position.x,diagonal.z-sim.position.z),3.5/3);
 }));
 test('approach, raised gate, gatehouse and return hall form one physical walk',withSim(sim=>{
   sim.game.gates['G-Y']=true;sim.setGate('G-Y',true);
@@ -26,10 +26,10 @@ test('full walls stop running and allow a smooth slide',withSim(sim=>{
   tick(sim,90,{forward:true,right:true,run:true});assert.ok(sim.position.x<=206.70);assert.ok(sim.position.z<242);
   const x=sim.position.x;tick(sim,300,{right:true,run:true});near(sim.position.x,x,.02);
 }));
-test('yellow approach connects continuously through the road into L06',withSim(sim=>{
-  sim.yaw=Math.PI;tick(sim,405,{forward:true});near(sim.position.z,270.5,.1);
-  sim.yaw=Math.PI/2;tick(sim,1971,{forward:true});near(sim.position.x,90.5,.6);
-  sim.yaw=0;tick(sim,540,{forward:true});assert.ok(sim.position.z<240);assert.ok(sim.grounded);
+test('yellow approach connects continuously through the road into L08',withSim(sim=>{
+  sim.yaw=Math.PI;tick(sim,86,{forward:true});near(sim.position.z,247.5,.1);
+  sim.yaw=Math.PI/2;tick(sim,1286,{forward:true});near(sim.position.x,130.5,.6);
+  sim.yaw=0;tick(sim,675,{forward:true});assert.ok(sim.position.z<209);assert.ok(sim.grounded);
 }));
 test('six physical 18cm risers climb and descend without head clipping',withSim(sim=>{
   sim.teleport(ENTRIES.stair);tick(sim,110,{forward:true});near(sim.position.y,1.095,.035);assert.ok(sim.position.z<219.5,JSON.stringify(sim.position));
