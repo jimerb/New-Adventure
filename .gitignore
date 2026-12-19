@@ -19,11 +19,6 @@ build/
 .pnpm-store/
 test-results/
 
-# Spare personal tracks stay on this machine. Only the chosen victory track is shared.
-/user-audio/celebratory-music/*
-!/user-audio/celebratory-music/README.md
-!/user-audio/celebratory-music/chalice-victory.wav
-
 # Local Vite server output
 /adventure-vite.log
 /adventure-vite.err

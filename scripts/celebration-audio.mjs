@@ -2,7 +2,7 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Only explicitly named game events are public. Never list this directory
-// or package spare tracks, notes, links or the old public/audio directory.
+// or package spare tracks, notes or links.
 const folder='user-audio/celebratory-music';
 const filename='chalice-victory.wav';
 export function chaliceTrack(root){
@@ -24,9 +24,6 @@ export function celebrationAudio(){
     name:'celebration-audio',
     configResolved(config){root=config.root;},
     configureServer(server){
-      server.middlewares.use('/audio/chalice-victory.wav',(_req,res)=>{
-        res.writeHead(404);res.end();
-      });
       // Read-only. Adding a track takes effect on refresh, without a restart.
       server.middlewares.use('/'+folder,(req,res)=>{
         if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
