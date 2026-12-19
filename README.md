@@ -61,7 +61,7 @@ Losing your last heart normally returns you to Yellow with the selected item at 
 
 The chalice rises in a golden sunburst for eight seconds before the results appear. **Esc** or **Menu** skips it. Choose **Watch the celebration again** to replay it without affecting your time. For a quick test, open **Map → Review entry → Chalice pedestal · Yellow Castle → Visit**, use **Give item** for the chalice, resume and press **E**.
 
-The optional victory track comes from [user-audio/celebratory-music](user-audio/celebratory-music/README.md). Add a cleared WAV named `chalice-victory.wav` in File Explorer and refresh. Build the site with that file present to include it for visitors. Files in this folder stay out of Git. The visual ceremony works on its own.
+The victory track comes from [user-audio/celebratory-music](user-audio/celebratory-music/README.md). To use your own, replace `chalice-victory.wav` there with a cleared WAV and refresh. Site builds include it for visitors. Git tracks that file and ignores any other tracks in the folder. The visual ceremony works on its own.
 
 The bat warns before it takes a loose item. Press F to repel it, or follow the violet sparks to the drop. It leaves your hand, deployed ladder and Magic Dot alone.
 
