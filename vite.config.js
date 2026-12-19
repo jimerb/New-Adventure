@@ -16,7 +16,7 @@ export default defineConfig({
       req.on('end',()=>{mkdirSync('test-results',{recursive:true});writeFileSync('test-results/guided-walk.webm',Buffer.concat(chunks));res.writeHead(200);res.end('Saved');});
     });
   } }, { name: 'preserve-classic', apply: 'build', writeBundle({dir}) {
-    // Personal audio has a separate event list. Only ship the public art.
+    // The celebrationAudio plugin packages the music. Copy the art here.
     for (const file of ['crest.svg', 'models']) cpSync(resolve('public',file), resolve(dir,file), { recursive:true });
     mkdirSync(resolve(dir, 'src'), { recursive: true });
     for (const file of ['debug.html', 'spike-camera.html']) cpSync(file, resolve(dir, file));

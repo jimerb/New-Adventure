@@ -2,7 +2,7 @@ import {DragonAudio,nearbyDragon} from './dragon-audio.js';
 import {springs,dripAge,wetStep} from './springs.js';
 
 // Static hosts don't need directory listing or a custom server. Fetch the
-// event index even when the optional track was absent at build time.
+// index to find the current version of the victory music.
 export async function loadChalice(ctx,base,request=fetch){
   const folder=base+'user-audio/celebratory-music/';
   try{

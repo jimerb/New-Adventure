@@ -1,8 +1,8 @@
 import { readFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// Only explicitly named game events are public. Never list this directory
-// or package spare tracks, notes or links.
+// Serve the victory music in development and package it in site builds,
+// with a small index so the browser knows which version to load.
 const folder='user-audio/celebratory-music';
 const filename='chalice-victory.wav';
 export function chaliceTrack(root){
