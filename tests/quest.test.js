@@ -70,7 +70,7 @@ test('head-on approaches stop outside the jaws and can always turn away',run((s,
     assert.ok(nearest>1,mode+' '+nearest);
   }
 }));
-test('Brave requires a deliberate dodge when sprinting straight at the road dragon',run((s,g)=>{
+test('a deliberate dodge spares a heart on a head-on Brave sprint',run((s,g)=>{
   for(const dodge of [false,true]){
     g.newAdventure(1,'brave');
     s.teleport({x:160,y:.03,z:247.5,yaw:Math.PI/2});g.run.grace=0;
@@ -81,7 +81,8 @@ test('Brave requires a deliberate dodge when sprinting straight at the road drag
       s.step({forward:!right,right,run:true});
     }
     assert.ok(warned);
-    assert.equal(g.run.captures,dodge?0:1);
+    assert.equal(g.run.health,dodge?3:2);
+    assert.equal(g.run.captures,0);
     if(dodge)assert.ok(s.position.x<140);
   }
 }));
@@ -114,7 +115,7 @@ test('a pursuit cannot wedge a dragon into either narrow castle door',run((s,g)=
     assert.ok(s.position.z>z+2.5);
   }
 }));
-test('all three dens allow a timed strike during the bite warning',run((s,g)=>{
+test('all three dens allow a timed parry, escape and checkpoint during the bite warning',run((s,g)=>{
   for(let i=0;i<3;i++){
     g.newAdventure(1,'brave');
     const d=g.run.dragons[i];
@@ -123,11 +124,14 @@ test('all three dens allow a timed strike during the bite warning',run((s,g)=>{
     tick(s,71,{forward:true,run:true});
     assert.equal(d.state,'windup');
     g.strike();tick(s,12,{back:true});
-    assert.equal(d.state,'slain');
+    assert.equal(d.state,'recoil');assert.equal(d.impact,'parry');
+    assert.equal(d.health,4+i);assert.equal(g.run.health,3);
+    const gate=d.x;
+    tick(s,23,{right:true,run:true});
     tick(s,120,{forward:true,run:true});
-    assert.equal(g.run.captures,0);assert.ok(s.position.x<d.x-3);
+    assert.equal(g.run.captures,0);assert.ok(s.position.x<gate-3);
     assert.ok(savePosition(store,s));assert.ok(restoreSave(s,readSave(store,s)));
-    assert.equal(g.run.dragons[i].state,'slain');
+    assert.equal(g.run.dragons[i].health,4+i);
   }
 }));
 test('folding at either end of every crossing swaps the sword and leaves a usable ladder after reload',run((s,g,m)=>{
@@ -238,13 +242,16 @@ test('Black return gallery crosses over the tunnel in under seven seconds and ha
 }));
 test('sword requires direction and timing, capture restores safe footing and keeps progress',run((s,g)=>{
   g.newAdventure(1);g.giveItem('sword');s.teleport({x:149,y:.03,z:247.5,yaw:-Math.PI/2});g.run.grace=0;
-  g.strike();tick(s,35);assert.notEqual(g.run.dragons[0].state,'slain');
-  s.yaw=Math.PI/2;g.strike();tick(s,12);assert.equal(g.run.dragons[0].state,'slain');
+  g.strike();tick(s,35);assert.equal(g.run.dragons[0].health,4);
+  s.yaw=Math.PI/2;g.strike();tick(s,12);assert.equal(g.run.dragons[0].health,3);
   g.giveItem('yellow-key');g.use({box:s.geometry.boxes.find(b=>b.id==='G-Y')});
   g.giveItem('chalice');s.teleport({x:166,y:-5.17,z:354.5});tick(s,122);
+  assert.equal(g.run.health,2);assert.equal(g.run.captures,0);
+  for(let i=0;i<720&&!g.run.caught;i++)s.step({});
   assert.ok(g.run.caught);assert.ok(savePosition(store,s));const saved=readSave(store,s);assert.ok(saved);
   assert.ok(restoreSave(s,saved));tick(s,110);
-  assert.ok(g.gates['G-Y']);assert.equal(g.run.dragons[0].state,'slain');assert.equal(g.run.captures,1);
+  assert.ok(g.gates['G-Y']);assert.equal(g.run.dragons[0].health,3);assert.equal(g.run.captures,1);
+  assert.equal(g.run.health,3);
   assert.ok(Math.abs(s.position.x-START.x)<.05);assert.equal(g.items.chalice.state,'loose');
   assert.match(g.pickup('chalice'),/Carrying/);
 }));

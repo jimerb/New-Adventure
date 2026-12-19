@@ -32,11 +32,17 @@ Turn or slow down to thread corners. A sustained straight sprint gets faster on 
 
 Press **M** to open the map centered on your blue heading arrow. North stays up. Light corridors are reachable on foot, dark gray areas are cut off, red gates are locked, teal stripes mark stairs and amber stripes mark ladder walls. Choose a castle under **Walking directions** for a blue route to its entrance. **Show full route** frames the entire walk. Scroll to zoom, drag to pan, and use **Recenter** to return to your position. **Fit area** shows the region. Press **M** again to return.
 
-Turn on **Settings → Castle direction signs** for arrows at the maze turns. Both Black and White gates can be reached from Yellow without the ladder. A gate still needs its key. Some treasures in side rooms may require climbing.
+Castle direction signs are on by default. You can turn them off in **Settings → Castle direction signs**. Both Black and White gates can be reached from Yellow without the ladder. A gate still needs its key. Some treasures in side rooms may require climbing.
 
 **Floor trail → Current quest** guides you to the next objective. The Blue Maze walk, its ladder shortcut and the White Castle trails stay in place so you can pick them up along the way. Castle directions take priority on the map and leave the trail in the world alone. Clear the castle selection to see the floor trail again. The three optional lantern stars are in the Blue, Purple and Orange rooms below ground.
 
-If a dragon opens its jaws, dodge across its path or time a close strike. Defeated dragons stay down. A capture returns you to the Yellow forecourt with opened gates preserved. The bat warns before it takes a loose item. Press F to repel it, or follow the violet sparks to the drop. It leaves your hand, deployed ladder and Magic Dot alone.
+Choose **Dragon practice** on the title screen to face any dragon with the sword. Pause for a rematch or switch opponents. Practice leaves your saved quest alone.
+
+During a fight, hearts are yours and diamonds belong to the dragon. **Sidestep a bite** when the jaws open, or strike just before the snap to parry. **Jump a stomp** as the red bar fills, or back out of the ring. A missed attack leaves a green opening. Face the dragon and use **F**, **left click** or **RT** to deal double damage. You can also run past. Blue sparks mean the scales blocked your swing.
+
+Each hit costs one heart. After six seconds out of combat you start to heal. Losing the last heart returns you to the Yellow forecourt with your item at your feet. Open gates and damage to dragons persist. A slain dragon stays on the ground and you can walk over it.
+
+The bat warns before it takes a loose item. Press F to repel it, or follow the violet sparks to the drop. It leaves your hand, deployed ladder and Magic Dot alone.
 
 **Settings → Xbox layout, mouse & keyboard controls** shows a live controller diagram and lets you remap keys. Move the sticks and try the buttons here without changing your game. Press **B** to leave the diagram. **Mouse sensitivity** and **Right stick turn speed** save independently. The right stick starts at 105° per second at full tilt, with finer movement near the center. Adjust **Invert vertical look** for both devices.
 
@@ -48,7 +54,7 @@ Select **Full screen** from the title, Pause or Settings. Press **F10** again or
 
 The game saves locally about every three seconds, on interactions and at pause. Use the same browser profile and address to continue. An interrupted ladder climb reloads at the starting foot. **Step back to safety** on pause uses recent clear ground without removing your items. A blocked browser save falls back to this tab's memory until storage works again. Closing or refreshing the tab then loses unsaved progress.
 
-**Settings → Teleport to a castle** puts you outside the selected gate with your current gear and locks intact. Like **Visit** and **Give item**, this starts a separate practice session during a seeded quest. Return to **Main menu → Continue** to restore the quest. Giving equipment relocates the original. Practice finishes do not earn records. The best finish is kept for up to 50 seed, generator and challenge combinations. Choose **Keep exploring** after victory for a final discovery. The clock stops and the dragons leave the roads.
+**Settings → Teleport to a castle** puts you outside the selected gate with your current gear and locks intact. Like **Visit** and **Give item**, this starts a separate practice session during a seeded quest. Return to **Main menu → Continue** to restore the quest. Giving equipment relocates the original. Practice finishes do not earn records. The best finish is kept for up to 50 seed, generator and challenge combinations. Choose **Keep exploring** after victory for a final discovery. The clock stops and surviving dragons leave the roads.
 
 ## Run and verify
 

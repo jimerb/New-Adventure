@@ -5,7 +5,7 @@ import {compactPoint,roadPoint,ROAD_REVISION} from './surface-spacing.js';
 import {BREADCRUMB_TARGETS} from './breadcrumbs.js';
 import {BLUE_ROOMS} from './blue-layout.js';
 export const SETTINGS_KEY='adventure.modern.settings.v1';
-export const DEFAULT_SETTINGS={sensitivity:1,stickSpeed:105,fov:65,invert:false,lantern:true,castleSigns:false,breadcrumbs:false,breadcrumbDestination:'white'};
+export const DEFAULT_SETTINGS={sensitivity:1,stickSpeed:105,fov:65,invert:false,lantern:true,castleSigns:true,breadcrumbs:false,breadcrumbDestination:'white'};
 export function readSettings(storage) {
   try {
     const s=JSON.parse(storage.getItem(SETTINGS_KEY));
@@ -13,7 +13,8 @@ export function readSettings(storage) {
       sensitivity:Math.max(.3,Math.min(2.5,Number(s?.sensitivity)||DEFAULT_SETTINGS.sensitivity)),
       stickSpeed:Number.isFinite(s?.stickSpeed)?Math.max(45,Math.min(240,s.stickSpeed)):DEFAULT_SETTINGS.stickSpeed,
       fov:Math.max(50,Math.min(85,Number(s?.fov)||65)),invert:s?.invert===true,lantern:s?.lantern!==false,
-      castleSigns:s?.castleSigns===true,breadcrumbs:s?.breadcrumbs===true,
+      castleSigns:typeof s?.castleSigns==='boolean'?s.castleSigns:DEFAULT_SETTINGS.castleSigns,
+      breadcrumbs:s?.breadcrumbs===true,
       breadcrumbDestination:Object.hasOwn(BREADCRUMB_TARGETS,s?.breadcrumbDestination)?s.breadcrumbDestination:'white',
     };
   } catch {return {...DEFAULT_SETTINGS};}

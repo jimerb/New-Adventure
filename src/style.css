@@ -154,7 +154,28 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 #breadcrumb-status{white-space:pre-wrap;font-variant-numeric:tabular-nums}
 #breadcrumb-status:empty{display:none}
 #danger{top:18%;color:#ffce79;border:1px solid #f6a64e7d;font-weight:bold}
-#danger[data-state=windup],#danger[data-state=bite]{background:#651508e0;color:white}
+#wound{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 43%,#aa220eaf)}
+#hud.fighting :is(#location,#objective){display:none}
+#hud.fighting .hand{margin-top:0}
+#duel{--tone:#f9d38d;display:inline-grid;justify-items:stretch;min-width:min(100%,22em);margin-top:.55em;padding:.4em 1.1em .6em;position:relative;background:linear-gradient(110deg,#08141bed,#15222aee);border-block:1px solid #e2c58a88;font-size:clamp(14px,1.05vw,23px);box-shadow:0 5px 14px #0003}
+.vitals{display:flex;align-items:center;justify-content:center;gap:1em}
+#warden{color:#ffefd0;font:normal 1.1em Georgia,serif}
+#hearts{color:#ff8674;letter-spacing:.06em;font:1.4em/1 Georgia,serif}
+#scales{color:#ffce73;font:1em/1.15 'Segoe UI Symbol',sans-serif;letter-spacing:.09em}
+#tactic{font-weight:650;letter-spacing:.01em;color:var(--tone);padding-top:.35em}
+#duel[data-phase=warning]{--tone:#ffb097;border-color:#f17b56;background:#2d1513eb}
+#duel[data-phase=opening]{--tone:#93ffcf;border-color:#74dbad;background:#0a2522ef}
+#duel[data-phase=hurt]{--tone:#ffb097}
+.timing{position:absolute;bottom:-1px;left:0;right:0;height:4px;background:#040e14aa;display:none}
+#duel:is([data-phase=warning],[data-phase=opening]) .timing{display:block}
+#beat{display:block;height:100%;background:var(--tone);box-shadow:0 0 7px var(--tone)}
+#duel[data-phase=rest]{min-width:0;font-size:.9em;padding:.3em .7em}
+#tactic:empty{display:none}
+@media(max-width:640px){
+  #duel{min-width:100%;font-size:12px;padding-inline:.6em;text-align:center}
+  .vitals{gap:.5em}
+  #scales{letter-spacing:0;font-size:.86em}
+}
 #danger[data-state=bat]{background:#251537e8;border-color:#d7a1ff9c;color:#eed6ff}
 #danger[data-state=caught]{inset:0;transform:none;max-width:none;background:radial-gradient(ellipse at center,#370e03d9,#110604);display:grid;place-items:center;font:38px Georgia,serif;color:#ffe6c0}
 #coordinates{color:#e4c689}

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {ITEM_DEFS} from './interactions.js';
 import {STARS,completed} from './starlight.js';
+import {SWING} from './encounters.js';
 const material=(color,metalness=.36)=>new T.MeshStandardMaterial({color,metalness,roughness:.39});
 const bronze=material(0xad6028),gold=material(0xffca61),iron=material(0x30323c),wood=material(0x82401d,.03);
 const leather=material(0x593123,.08),stitch=material(0x9b623b,.08),silver=material(0xeaffff),gem=material(0x27beae);
@@ -82,10 +83,57 @@ export function relic(id){
   }else ball(new T.MeshBasicMaterial({color:0xc9f6ff}),0,.127,0,.048,.048,.048);
   return g;
 }
+// Hand and glint sample the same curve. The blade crosses the reticle
+// during the contact window even if a frame is skipped between poses.
+function cut(hand,elapsed,side,direction){
+  const {smoothstep,lerp}=T.MathUtils;
+  const raise=smoothstep(elapsed,0,.115)*(1-smoothstep(elapsed,.32,SWING));
+  const across=smoothstep(elapsed,.095,.337),u=direction===1?across:1-across;
+  const extend=Math.sin(u*Math.PI);
+  hand.position.set(
+    side*lerp(.95,1.02-.91*u,raise)-.056*extend,
+    lerp(-.263,-.097-.236*u,raise),
+    lerp(-.638,-.626-.103*u,raise)-.123*extend
+  );
+  hand.rotation.set(
+    lerp(-.89,-.54-.85*u,raise),
+    lerp(.085,.19-.34*u,raise),
+    lerp(-.28,-.45+1.58*u,raise)+.22*extend
+  );
+}
+function bladeTrail(scene){
+  const steps=9,segments=[],colors=[],positions=new T.BufferAttribute(new Float32Array(6*(steps+1)),3);
+  for(let i=0;i<=steps;i++){
+    const j=2*i;
+    if(i)segments.push(j-2,j-1,j,j,j-1,j+1);
+    const alpha=.32*(1-i/steps)**2;
+    colors.push(.36,.73,1,0,.96,.96,1,alpha);
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',positions);
+  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,4));
+  geometry.setIndex(segments);
+  const trail=new T.Mesh(geometry,new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,vertexColors:true,depthWrite:false,blending:T.AdditiveBlending}));
+  trail.frustumCulled=false;scene.add(trail);
+  const sample=new T.Object3D(),point=new T.Vector3();
+  return (elapsed,side,dir,visible)=>{
+    trail.visible=visible&&elapsed>.105&&elapsed<.41;
+    if(!trail.visible)return;
+    for(let i=0;i<=steps;i++){
+      cut(sample,T.MathUtils.clamp(elapsed-i*.011,.095,.337),side,dir);
+      for(let j=0;j<2;j++){
+        point.set(0,j ? .864:.29,0).applyQuaternion(sample.quaternion).add(sample.position);
+        positions.setXYZ(i*2+j,point.x,point.y,point.z);
+      }
+    }
+    positions.needsUpdate=true;
+  };
+}
 export function equipment(){
   // Render hands and their props after the world so masonry never slices through them.
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.016,8);
   const hand=new T.Group(),lamp=new T.Group();scene.add(hand,lamp);
+  const trail=bladeTrail(scene);
   const key=new T.DirectionalLight(0xffe7ba,2.5);key.position.set(-2,3,2);
   scene.add(key,new T.HemisphereLight(0xfff1da,0x7c5446,1.22));
   const warm=new T.PointLight(0xff9e3a,.35,1.6);scene.add(warm);
@@ -113,7 +161,7 @@ export function equipment(){
   h.ball(leather,.028,0,0,.077,.093,.069);
   for(let i=0;i<4;i++)h.ball(i%2?leather:stitch,-.005,.052-i*.031,.037,.065,.022,.036);
   h.ball(stitch,.037,.049,.068,.069,.029,.036).rotation.z=-.61;
-  h.shaft(leather,.32,.074,-.201,.073,.074,.098).rotation.z=.41;
+  h.shaft(leather,.82,.074,-.42,.168,.074,.111).rotation.z=.41;
   h.shaft(bronze,.038,.086,-.106,.037,.04).rotation.z=.41;
   let pace=0,rise=0,lastHeld,draw=0;
   return {scene,camera,hand,lamp,glove,update(game,settings,t,aspect,dt,snap){
@@ -133,13 +181,17 @@ export function equipment(){
     wick.visible=glass.visible=settings.lantern;
     warm.intensity=settings.lantern?(bright ? .5 : .35):0;
     wick.scale.y=.073+Math.sin(t*17)*.007;
-    const id=game.held?.id,swing=game.run?.thrust??0,u=Math.sin(Math.min(1,(.54-swing)/.37)*Math.PI);
+    const id=game.held?.id,elapsed=SWING-(game.run?.thrust??0),dir=game.run?.swingSide??1;
     hand.visible=!!id&&!game.climb;
     if(lastHeld!==id){lastHeld=id;draw=.21;}
     draw=snap||!settings.motion?0:draw*Math.exp(-dt*14);
-    hand.position.set(side*.95-.26*u-swingX,-.263+.069*u+bob+rise-draw,-.638-.224*u);
+    if(id==='sword')cut(hand,elapsed,side,dir);
+    else {hand.position.set(side*.95,-.263,-.638);hand.rotation.set(-.29,.085,-.12);}
+    const flinch=settings.motion?Math.max(0,(game.run?.hurt??0)-.72)*.29:0;
+    hand.position.x-=swingX;hand.position.y+=bob+rise-draw-flinch;
+    lamp.position.y-=flinch*.65;
+    trail(elapsed,side,dir,settings.motion&&hand.visible&&id==='sword');
     hand.scale.setScalar(id==='ladder' ? .49:id==='sword' ? .79:.69);
-    hand.rotation.set(id==='sword'?-.89-u*.51:-.29,.085,id==='sword'?-.28+.21*u:-.12);
     glove.position.set(id==='ladder' ? .18:id==='magnet' ? .14:0,0,0);
     if(id)hand.children.at(-1).position.y=-(id==='ladder' ? .39:id==='magic-dot' ? .05:.18);
   }};

@@ -1,4 +1,4 @@
-import {newRun,validRun,encounterStep,attack,scareBat,cancelBat} from './encounters.js';
+import {newRun,validRun,restoreCombat,encounterStep,attack,scareBat,cancelBat} from './encounters.js';
 import {generate,accessFor,START as ENTRY} from './quests.js';
 import { layoutPosition } from './layout.js';
 import { MagnetPull } from './magnet.js';
@@ -310,6 +310,6 @@ export class Interactions {
     }
     return held<=1&&validRun(this.sim,s.run,s)&&gates.filter(b=>b.kind==='G').every(b=>s.gates[b.id]===(s.items[b.requires].state==='seated'||reclaimed.includes(b.requires)))&&s.won===(s.items.chalice.state==='returned');
   }
-  restore(s) {if(!this.validSnapshot(s))return false;this.events=[];this.run=s.run?copy(s.run):null;this.items=copy(s.items);this.gates={...s.gates};this.won=s.won;this.reclaimedKeys=[...(s.reclaimedKeys??[])];this.magnet.clear();this.climb=null;this.preview=null;for(const [id,open] of Object.entries(this.gates))this.sim.setGate(id,open);return true;}
+  restore(s) {if(!this.validSnapshot(s))return false;this.events=[];this.run=s.run?restoreCombat(copy(s.run)):null;this.items=copy(s.items);this.gates={...s.gates};this.won=s.won;this.reclaimedKeys=[...(s.reclaimedKeys??[])];this.magnet.clear();this.climb=null;this.preview=null;for(const [id,open] of Object.entries(this.gates))this.sim.setGate(id,open);return true;}
 }
 

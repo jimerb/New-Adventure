@@ -78,7 +78,49 @@ export class Soundscape {
     if(id==='bite'||id==='caught'||id==='gate'){
       this.note(390,.33,.83,'noise',0,60);this.note(105,.5,.29,'sine',0,42);
     }
-    if(id==='slash')this.note(3200,.34,.61,'noise',0,285);
+    if(id==='slash'){
+      const side=(run?.swingSide??1)*.55;
+      this.note(960,.19,.28,'noise',.035,3900,side);
+      this.note(3150,.25,.54,'noise',.118,350,-side);
+    }
+    if(id==='block'||id==='parry'){
+      // A dull scrape for a bounced blade, two clear overtones for a parry.
+      this.note(3400,.18,.45,'noise',0,945);
+      this.note(735,.26,.075,'triangle',0,688);
+      if(id==='parry'){
+        this.note(1100,.56,.065,'sine',.025);
+        this.note(1648,.4,.045,'sine',.07);
+      }
+    }
+    if(id==='rumble'||id==='stomp'){
+      const source=run?.dragons.find(d=>d.state==='rear'||d.shock>0);
+      const pan=panFrom(sim,source);
+      if(id==='rumble'){
+        this.note(70,.89,.14,'triangle',0,148,pan);
+        this.note(193,.79,.62,'noise',0,540,pan);
+        this.note(94,.34,.1,'triangle',Math.max(0,(source?.duration??1)-.43),201,pan);
+      }else{
+        this.note(136,.67,.33,'sine',0,34,pan);
+        this.note(280,.57,.87,'noise',0,74,pan);
+        this.note(1200,.36,.37,'noise',.09,295,pan);
+      }
+    }
+    if(id==='hit'||id==='counter'||id==='slain'){
+      this.note(145,.3,.23,'triangle',0,43);
+      this.note(1820,.24,.49,'noise',0,250);
+      this.note(167,.52,.069,'sawtooth',.055,66);
+      if(id==='counter')this.note(880,.56,.09,'triangle',.035,1318);
+      if(id==='slain'){
+        this.note(90,1.18,.104,'sawtooth',.07,32);
+        this.note(138,.61,.27,'sine',.83,40);
+        this.note(365,.69,.77,'noise',.85,69);
+      }
+    }
+    if(id==='hurt'){
+      this.note(98,.38,.24,'triangle',0,47);
+      this.note(86,.39,.18,'sine',.25,51);
+    }
+    if(id==='mend')this.note(659,.65,.082,'sine',0,784);
     if(id==='hop')this.note(175,.17,.075,'sine',0,309);
     if(id==='lantern')this.note(2100,.09,.14,'noise');
   }

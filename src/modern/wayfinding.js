@@ -1,4 +1,5 @@
 import {trailGraph,findRoutes} from './navigation.js';
+import {hearts} from './encounters.js';
 
 // The destination is always in front of the portcullis. The test view is
 // farther back so the towers (or the underground arch) fit in the frame.
@@ -19,7 +20,8 @@ export function visitCastle(sim,id){
   if(game.run){
     game.run.assisted=true;
     game.run.grace=5;
-    game.run.caught=game.run.thrust=0;
+    game.run.caught=game.run.thrust=game.run.hurt=0;
+    game.run.health=hearts(game.run.mode);
   }
   game.events=[];game.preview=null;
   sim.teleport(p);

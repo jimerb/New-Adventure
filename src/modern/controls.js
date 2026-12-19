@@ -21,8 +21,8 @@ export function readBindings(storage){
   }catch{return {};}
 }
 export function promptText(text,mapping={},pad=false){
-  return text.replace(/\b([EFQRWSBGM])\b/g,(_,letter)=>{
-    const id='Key'+letter;
+  return text.replace(/\b([EFQRWSBGM]|Space)\b/g,(_,letter)=>{
+    const id=letter==='Space'?'Space':'Key'+letter;
     return pad&&padLabels[id]||label(mapping[id]??id);
   });
 }

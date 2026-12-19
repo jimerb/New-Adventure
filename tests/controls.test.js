@@ -19,6 +19,8 @@ test('Xbox prompts and button events agree even with a remapped keyboard',()=>{
   assert.equal(promptText('W to climb · S to reverse',keys,true),'LS ↑ to climb · LS ↓ to reverse');
   assert.equal(promptText('M · Map   B · Trail',keys,true),'View · Map   D-pad ↑ · Trail');
   assert.equal(promptText('Yellow Castle · 18 m',keys,true),'Yellow Castle · 18 m');
+  assert.equal(promptText('Space to jump · F to counter',keys,true),'A to jump · RT to counter');
+  assert.equal(promptText('Space to jump · F to counter',keys),'F to jump · Space to counter');
   for(const [id,name] of buttons.filter(Boolean))assert.equal(padLabels[id],name);
   assert.deepEqual(buttons.slice(0,4),[['Space','A'],['KeyQ','B'],['KeyE','X'],['KeyR','Y']]);
 });
@@ -85,6 +87,14 @@ test('right stick turns at the selected angle per second across update rates',()
     near(sim.yaw,-75*Math.PI/180);
     assert.ok(sim.pitch<0);
   }
+});
+
+test('castle signs default to on and respect saved choices',()=>{
+  const load=value=>readSettings({getItem:()=>value}).castleSigns;
+  assert.equal(load(null),true);
+  assert.equal(load('{"volume":0.5}'),true);
+  assert.equal(load('{"castleSigns":false}'),false);
+  assert.equal(load('{"castleSigns":true}'),true);
 });
 
 test('both look speeds are independent, bounded, and compatible with old settings',()=>{

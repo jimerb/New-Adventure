@@ -5,7 +5,7 @@ import {Soundscape} from './modern/sound.js';
 import {controls} from './modern/controls.js';
 import {mouseControls,mouseLook,rotateView,stickLook} from './modern/look.js';
 import {fullscreen} from './modern/fullscreen.js';
-import {DENS} from './modern/encounters.js';
+import {DENS,hearts,dragonHealth,fighting,opening,canParry,inReach,STOMP_RADIUS,CONTACT} from './modern/encounters.js';
 import {completed,remaining} from './modern/starlight.js';
 import mapData from '../documentation/deliverables/adventure-map.json';
 import { buildWorld, ENTRIES } from './modern/world.js';
@@ -51,7 +51,7 @@ let sim,view,raf=null,last=0,acc=0,mode='menu',settingsReturn='menu',mapReturn='
 let active=false,keyboardLook=false,keys=new Set(),saveClock=0,noticeUntil=0,notice='',lookTarget=null;
 let recording=null,recordedChunks=[],tourTime=0,tourStage=-1,tourElapsed=0;
 let tourFrames=[],tourResolution='',tourReport='';
-let beforeTour=null,beforePractice=null;
+let beforeTour=null,beforePractice=null,training=false;
 const practiceNote='Practice · Return to the title and choose Continue to resume your saved quest.';
 const gates=[['G-Y','Yellow'],['G-W','White'],['G-B','Black']];
 function progress(){
@@ -66,8 +66,8 @@ function progress(){
   if(game.run)$('stars-info').textContent=completed(game.run)?'✦  All stars found · Lantern reach increased':
     '✦  Lantern stars '+(game.run.stars?.length??0)+'/3 · '+remaining(game.run).map(a=>a.label.split(' ')[0]).join(', ')+' still to find';
 }
-const scenePanels=['setup','victory','menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
-const initialButtons=['new-game','classic','menu-map','tour-button','settings-button'];
+const scenePanels=['setup','practice','victory','menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
+const initialButtons=['new-game','practice-button','classic','menu-map','tour-button','settings-button'];
 initialButtons.forEach(id=>$(id).disabled=true);
 function show(panel) {
   scenePanels.forEach(id=>$(id).hidden=id!==panel);
@@ -75,14 +75,17 @@ function show(panel) {
   for(const id of ['hud','crosshair','play-help','compass','breadcrumb-status'])$(id).hidden=!playing;
   $('play-help').hidden=!playing||!settings.reminders;
   $('danger').hidden=true;
+  $('wound').hidden=$('duel').hidden=true;
+  $('hud').classList.remove('fighting');
   if(!playing)setText('prompt','');
   else updateHand();
   if(panel==='pause'){
     const r=sim.game.run;
+    $('rematch').hidden=!training;
     const {held,climb}=sim.game;
     $('pause-drop').hidden=!held||!!climb||!!r?.caught;
     if(held)setText('pause-drop','Drop '+ITEM_DEFS[held.id].name+' and resume');
-    $('run-info').textContent=r?challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r)+' · '+r.dragons.filter(d=>d.state==='slain').length+' of 3 dragons defeated':'Review world';
+    $('run-info').textContent=r?challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r)+' · '+r.health+'/'+hearts(r.mode)+' hearts · '+r.dragons.filter(d=>d.state==='slain').length+' of 3 dragons defeated':'Review world';
     progress();
     if(beforePractice)$('pause-reason').textContent=practiceNote;
   }
@@ -102,7 +105,10 @@ function save() {
   if($('status').textContent===temporaryNote)$('status').textContent='';
   return ok;
 }
-function draw(snap=false) {if(view&&sim)view.render(sim,settings,1/60,snap,1,mode==='victory');}
+function playSettings(){return training?{...settings,breadcrumbs:false}:settings;}
+function draw(snap=false) {
+  if(view&&sim)view.render(sim,playSettings(),1/60,snap,1,mode==='victory');
+}
 function stopLoop() {if(raf!==null)cancelAnimationFrame(raf);raf=null;acc=0;keys.clear();}
 function startLoop() {stopLoop();last=performance.now();raf=requestAnimationFrame(frame);}
 function leaveCapture() {mouse.stop();}
@@ -122,6 +128,7 @@ function play(useKeyboard=false) {
 }
 function toMenu(){
   active=false;stopLoop();leaveCapture();audio.hush();save();
+  training=false;
   $('walk-to').value='';
   if(beforePractice){
     restoreSave(sim,beforePractice);
@@ -233,27 +240,74 @@ function updateHand(){
   const hide=!held||!!climb||!!sim.game.run?.caught;
   if($('drop-item').hidden!==hide)$('drop-item').hidden=hide;
 }
+function duelHint(d,den){
+  const state=d.state,armed=sim.game.held?.id==='sword',p=sim.position;
+  const close=armed&&inReach(sim,d,den),safe=Math.hypot(d.x-p.x,d.z-p.z)>STOMP_RADIUS;
+  if(state==='rear'){
+    if(safe)return 'Stomp · Stay clear';
+    return d.time<.43?'Stomp · Space to jump now':'Stomp · Back away or prepare to jump';
+  }
+  if(state==='windup'||state==='bite'){
+    if(close&&canParry(d)&&!sim.game.run.thrust)return 'Bite · F to parry now';
+    if(d.impact==='guard'&&d.flash>0)return 'Blocked · Sidestep now';
+    return 'Bite · Sidestep the jaws';
+  }
+  if(sim.game.run.hurt>.46)return 'Hit · Retreat to recover';
+  if(state==='exposed'){
+    if(!armed)return 'Dodged · Run past now';
+    if(d.time<CONTACT)return 'Get ready to dodge';
+    return close?'F to counter · Double damage':'Opening · Close in for a counter';
+  }
+  if(d.flash>0&&state==='recoil')return {counter:'Counter · Double damage',strike:'Hit · Watch for a reply',parry:'Parried · Bite interrupted'}[d.impact]??'Hit';
+  if(!armed)return 'Dodge and run past';
+  if(d.flash>0&&d.impact==='guard')return 'Blocked · Dodge first';
+  if(state==='stomp')return 'Stomp · Get ready to counter';
+  if(opening(d)==='guard')return 'Guard up · Watch for an opening';
+  return close?'F to slash':'Face the dragon and close in';
+}
+function updateDuel(r,i){
+  const active=i>=0&&!r.caught,duel=$('duel'),wound=$('wound');
+  wound.hidden=!r?.hurt||r.hurt<.42||!!r.caught;
+  if(!wound.hidden)wound.style.opacity=(r.hurt-.42)/.58;
+  $('hud').classList.toggle('fighting',active);
+  duel.hidden=!active&&(!r||r.caught>0||r.health===hearts(r.mode));
+  if(duel.hidden)return;
+  const max=hearts(r.mode);
+  setText('hearts','♥'.repeat(r.health)+'♡'.repeat(max-r.health));
+  $('hearts').setAttribute('aria-label',r.health+' of '+max+' hearts');
+  if(!active){
+    duel.dataset.phase='rest';setText('warden','Recovering');setText('tactic','');
+    $('scales').hidden=true;return;
+  }
+  const d=r.dragons[i],den=DENS[i],total=dragonHealth(den,r.mode);
+  const tell=d.state==='windup'||d.state==='rear';
+  const phase=tell?'warning':d.state==='exposed'&&d.time>=CONTACT?'opening':r.hurt>.46?'hurt':'ready';
+  if(duel.dataset.phase!==phase)duel.dataset.phase=phase;
+  setText('warden',den.name+' '+bearing(d));
+  $('scales').hidden=false;
+  setText('scales','◆'.repeat(d.health)+'◇'.repeat(total-d.health));
+  $('scales').setAttribute('aria-label',den.name+' has '+d.health+' of '+total+' health');
+  setText('tactic',bindings.hint(duelHint(d,den)));
+  const beat=tell?1-d.time/d.duration:phase==='opening'?(d.time-CONTACT)/(d.duration-CONTACT):0;
+  $('beat').style.transform='scaleX('+beat+')';
+}
 function updateAim(now) {
   const heading=compassHeading(sim.yaw);
   $('compass-needle').style.transform=`rotate(${heading.needleRotation}deg)`;
   setText('compass-heading',heading.direction);
   $('compass').setAttribute('aria-label',`Heading ${heading.direction}, ${heading.degrees} degrees. North is at the top; red arrow shows your heading.`);
-  $('breadcrumb-status').hidden=!settings.breadcrumbs;
-  if(settings.breadcrumbs)setText('breadcrumb-status',bindings.hint(view.breadcrumbs.guidance(settings.breadcrumbDestination)));
+  $('breadcrumb-status').hidden=!settings.breadcrumbs||training;
+  if(!$('breadcrumb-status').hidden)setText('breadcrumb-status',bindings.hint(view.breadcrumbs.guidance(settings.breadcrumbDestination)));
   const direction=view.direction();lookTarget=sim.game.target(view.camera.position,direction);
   updateHand();
   const g=sim.game,r=g.run,goal=r?objective(g):null;
-  setText('objective',bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
+  setText('objective',training?'Dragon practice · Pause for a rematch':bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
   const danger=$('danger');
-  const i=g.won?-1:r?.dragons.findIndex(d=>['notice','pursue','windup','bite'].includes(d.state))??-1;
+  const i=g.won?-1:r?.dragons.findIndex(fighting)??-1;
+  updateDuel(r,i);
   let warning='',stateName='';
-  if(r?.caught){stateName='caught';warning='Caught! Returning to Yellow…';}
-  else if(i>=0){
-    const d=r.dragons[i],state=d.state;
-    stateName=state;
-    const ready=g.held?.id==='sword'&&Math.hypot(d.x-sim.position.x,d.z-sim.position.z)<3.45&&bearing(d)==='ahead';
-    warning=DENS[i].name+' '+bearing(d)+' · '+(ready?bindings.hint('F to strike now'):state==='windup'||state==='bite'?'Dodge now!':g.held?.id==='sword'?bindings.hint('F to strike up close'):'Run or sidestep the bite');
-  }else if(r?.bat.state==='swoop'||r?.bat.state==='carry'){
+  if(r?.caught){stateName='caught';warning=training?'Caught! Ready for another try?':'Caught! Returning to Yellow…';}
+  else if(r?.bat.state==='swoop'||r?.bat.state==='carry'){
     stateName='bat';
     warning='Bat '+bearing(r.bat)+bindings.hint(r.bat.state==='swoop'?' · F to scare it away':' · Chase it for an early drop');
   }else if(r?.dropTime>0&&r.lastDrop&&g.items[r.lastDrop]?.state==='loose'){
@@ -309,11 +363,12 @@ function frame(now) {
     if(!active)break;
   }
   if(!active)return;
-  view.render(sim,mode==='tour'?tourSettings:settings,elapsed,false,acc/STEP);setText('location',locationName());
+  view.render(sim,mode==='tour'?tourSettings:playSettings(),elapsed,false,acc/STEP);setText('location',locationName());
   if(mode==='play'){
     for(const e of sim.game.events.splice(0)){
       audio.play(e.sound,sim);if(e.text)announce(e.text,false);
-      if(['return','slain','drop','secret','star','starlight'].includes(e.sound))save();
+      if(training&&e.sound==='return'){pause();openPractice();return;}
+      if(['return','slain','hurt','hit','counter','parry','drop','secret','star','starlight'].includes(e.sound))save();
     }
     audio.step(sim);updateAim(now);
   }
@@ -329,6 +384,7 @@ function press(code){
     else if(mode==='settings'&&$('control-layout').open)$('show-layout').click();
     else if(mode==='settings')$('settings-back').click();
     else if(mode==='setup')$('setup-back').click();
+    else if(mode==='practice')$('practice-back').click();
     else if(mode==='pause')play(keyboardLook);
     return;
   }
@@ -436,6 +492,23 @@ function beginPractice(backup,protectReview=false){
   beforePractice=backup;
   if(sim.game.run)sim.game.run.assisted=true;
 }
+function openPractice(){
+  mode='practice';show(mode);
+  $('practice-back').textContent=training?'Main menu':'Back';
+  $('fight').focus();
+}
+for(const option of $('difficulty').options)$('practice-mode').add(option.cloneNode(true));
+$('practice-button').onclick=$('rematch').onclick=openPractice;
+$('practice-back').onclick=toMenu;
+$('fight').onclick=()=>{
+  beginPractice(checkpoint(),true);training=true;
+  const den=DENS[Number($('opponent').value)];
+  sim.game.newAdventure('1',$('practice-mode').value);
+  sim.teleport({x:den.x+7.5,y:den.y+.03,z:den.z,yaw:Math.PI/2,pitch:0});
+  sim.game.giveItem('sword');
+  Object.assign(sim.game.run,{grace:0,assisted:true});
+  noticeUntil=0;view.eyeY=null;draw(true);play();
+};
 for(const [id,castle] of Object.entries(CASTLES)){
   const button=document.createElement('button');
   button.id='jump-'+id;button.textContent=castle.name;
@@ -559,7 +632,7 @@ const tour=[
   {start:[258,-5.17,335,0,-.12],seconds:3.1,walk:2.3,label:'Purple room · Find three stars to brighten the lantern.'},
   {start:[163.5,-5.17,337,0,.075],seconds:3,walk:1.07,label:'White Castle · Beyond this arch lies a second maze.'},
   {start:[90.5,.03,161,0,.12],seconds:3.5,walk:3.2,item:'black-key',label:'Black Castle · Each gate needs its own key.'},
-  {start:[90.5,.03,135.5,0,-.06],seconds:3,walk:1.4,item:'sword',strike:1.4,label:'Rhindle · Strike as the jaws open, or dodge to the side.'},
+  {start:[90.5,.03,135.5,0,-.06],seconds:3,walk:1.4,item:'sword',strike:1.57,label:'Rhindle · Parry just before the bite, or dodge to the side.'},
   {start:[171.5,.03,205,0,-.08],seconds:3.6,walk:1.7,item:'chalice',label:'The sun altar · One free hand. One last journey home.'},
 ];
 function startTour() {
@@ -641,7 +714,9 @@ async function boot() {
     // A link to a layout is an invitation. Never replace the current save
     // until the player explicitly starts, including on browser reload.
     const link=new URL(location.href),seed=link.searchParams.get('seed')?.trim().slice(0,40);
-    if(seed){
+    if(link.searchParams.get('practice')==='dragons'){
+      openPractice();
+    }else if(seed){
       $('new-game').click();
       $('seed').value=seed;
       link.searchParams.delete('seed');

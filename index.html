@@ -3,6 +3,7 @@
 <body>
   <canvas id="world" aria-label="First-person Adventure world" tabindex="0"></canvas>
   <div id="vignette" aria-hidden="true"></div>
+  <div id="wound" hidden aria-hidden="true"></div>
   <header id="hud" hidden>
     <div class="wordmark">A<span>ADVENTURE</span></div>
     <div>
@@ -11,6 +12,15 @@
         <button id="drop-item" hidden title="Drop what you carry here"><kbd data-key="KeyQ">Q</kbd> Drop</button>
       </div>
       <div id="objective"></div>
+      <div id="duel" hidden>
+        <div class="vitals">
+          <span id="hearts" role="img"></span>
+          <strong id="warden"></strong>
+          <span id="scales" role="img"></span>
+        </div>
+        <div id="tactic" role="status"></div>
+        <div class="timing"><i id="beat"></i></div>
+      </div>
     </div>
     <div class="hud-menu">
       <button id="pause-button" class="small">Pause <kbd data-key="Escape">Esc</kbd></button>
@@ -67,11 +77,28 @@
       <p id="status" role="status">Opening the castle gates…</p>
     </section>
     <aside class="review-card">
+      <button id="practice-button" class="text-button">Dragon practice</button>
       <button id="menu-map" class="text-button">Kingdom map</button>
       <button id="tour-button" class="text-button">Guided walk</button>
       <a href="./documentation/reviews/wayfarer.html" class="text-button">Illustrated guide</a>
     </aside>
   </main>
+  <section id="practice" class="overlay centered" hidden>
+    <div class="panel">
+      <p class="eyebrow">SWORD TRAINING</p>
+      <h2>Dragon practice</h2>
+      <p>Start with the sword in hand. Your saved journey stays untouched.</p>
+      <label>Opponent<select id="opponent">
+        <option value="0">Yorgle · Kingdom road</option>
+        <option value="1">Grundle · White Castle</option>
+        <option value="2">Rhindle · Black Castle</option>
+      </select></label>
+      <label>Challenge<select id="practice-mode"></select></label>
+      <p>Sidestep the bite. Jump as the front feet come down. When the bar turns green, close in and strike for double damage.</p>
+      <button id="fight" class="primary">Face the dragon <span>›</span></button>
+      <button id="practice-back">Back</button>
+    </div>
+  </section>
   <section id="setup" class="overlay centered" hidden>
     <div class="panel">
       <p class="eyebrow">A NEW JOURNEY</p>
@@ -104,6 +131,7 @@
         <span id="status-G-Y"></span><span id="status-G-W"></span><span id="status-G-B"></span>
       </div><p id="stars-info"></p><p id="pause-reason">Progress saved. An interrupted climb resumes at its starting foot.</p>
       <button id="resume" class="primary">Resume exploration</button>
+      <button id="rematch" hidden>Dragon practice · Rematch or switch</button>
       <button id="keyboard-play" data-keyboard-only>Resume without mouse capture</button>
       <button id="pause-drop" hidden>Drop item</button>
       <button id="pause-map">Kingdom map</button><button id="unstick">Step back to safety</button>
