@@ -112,7 +112,7 @@ export function controls(storage,press,onDisconnect){
       if(tapped(9)||tapped(1))document.getElementById('classic-back').click();
     }else if(tapped(9)){
       press('Escape');
-    }else if(tapped(8)&&['play','pause','map'].includes(mode)){
+    }else if(tapped(8)&&['play','pause','map','menu'].includes(mode)){
       press('KeyM');
     }else if(mode==='play'){
       for(const i of pad.pressed){
@@ -134,6 +134,7 @@ export function controls(storage,press,onDisconnect){
   paint();
   return {
     code,poll,remap,reset:()=>{waiting=null;paint();},
+    slotLabel:n=>code('Digit'+n)==='Digit'+n?String(n):'N'+n,
     get usingPad(){return usingPad;},keyboard:()=>usePad(false),
     hint:text=>promptText(text,mapping,usingPad),
   };

@@ -167,8 +167,8 @@ function hurt(game,d,den,pace){
   if(r.hurt>0)return;
   r.health--;r.hurt=1;r.hitYaw=face(d,game.sim.position);
   if(r.health===0){
-    r.caught=1.45;r.captures++;game.emit('caught',den.name+' caught you');
-  }else game.emit('hurt','');
+    r.caught=1.45;r.captures++;game.emit('caught',den.name+' caught you',d);
+  }else game.emit('hurt','',d);
 }
 function updateDragon(game,d,den,pace){
   const {sim,run:r}=game,p=sim.position;
@@ -185,7 +185,7 @@ function updateDragon(game,d,den,pace){
   if(d.state==='patrol'||d.state==='search'){
     if(active&&dist<13&&(!d.time||d.state==='patrol')){
       phase(d,'notice',.72/pace);d.yaw=face(d,p);
-      game.emit('roar','');return;
+      game.emit('roar','',d);return;
     }
     if(d.time>0)return;
     d.state='patrol';d.guarded=false;
@@ -203,7 +203,7 @@ function updateDragon(game,d,den,pace){
       const next=den.pattern[d.turn++%den.pattern.length];
       d.guarded=true;
       phase(d,next,next==='rear'?(den.wind+.25)/pace:den.wind/pace);
-      game.emit(next==='rear'?'rumble':'warn','');return;
+      game.emit(next==='rear'?'rumble':'warn','',d);return;
     }
     d.state='pursue';
     // Lead in on a shallow arc. On a narrow stretch keep moving if the
@@ -216,11 +216,11 @@ function updateDragon(game,d,den,pace){
   }
   if(d.state==='rear'){
     if(d.time)return;
-    phase(d,'stomp',.38);d.shock=.45;game.emit('stomp','');
+    phase(d,'stomp',.38);d.shock=.45;game.emit('stomp','',d);
     if(dist<STOMP_RADIUS&&p.y-d.y<.16)hurt(game,d,den,pace);
     return;
   }
-  if(d.state==='windup'&&!d.time){phase(d,'bite',.32);game.emit('bite','');}
+  if(d.state==='windup'&&!d.time){phase(d,'bite',.32);game.emit('bite','',d);}
   if(d.state==='bite'){
     // The yaw locks when the warning starts. A dodge beats the whole lunge.
     const along=(p.x-d.x)*Math.sin(d.yaw)+(p.z-d.z)*Math.cos(d.yaw);
@@ -232,7 +232,7 @@ function updateDragon(game,d,den,pace){
     if(d.time>0&&dist>1.85&&(along>den.size*1.61+1.27||Math.abs(across)>1.04))walk(sim,d,den,dt*7.3);
   }
   if((d.state==='bite'||d.state==='stomp')&&!d.time){
-    phase(d,'exposed',1.62/pace);game.emit('miss','');return;
+    phase(d,'exposed',1.62/pace);game.emit('miss','',d);return;
   }
   if(['exposed','recoil','recover'].includes(d.state)){
     if(d.state==='recoil'&&d.time>d.duration*.45)walk(sim,d,den,-dt*2.3*pace);
@@ -258,7 +258,7 @@ function updateDragon(game,d,den,pace){
 export function attack(game){
   const r=game.run;
   if(!r||r.thrust>0||r.caught>0||game.climb)return;
-  if(game.held?.id!=='sword')return game.emit('hint','Find the sword, or dodge and run past.');
+  if(game.held?.id!=='sword')return game.emit('hint',game.has('sword')?'Select your sword in slot '+game.items.sword.slot+'.':'Find the sword, or dodge and run past.');
   r.thrust=SWING;r.swingSide*=-1;r.connected=false;game.emit('slash','');
 }
 function respawn(game){
@@ -269,8 +269,8 @@ function respawn(game){
     r.dragons[i]={...dragon(DENS[i],i,r.mode),health:d.health};
   }
   const item=game.held,spot=item&&game.landingSpots(item.id)[0];
-  if(spot){item.state='loose';item.position=spot;}
-  game.emit('return',spot?'Safe at Yellow. Your item is at your feet.':'Back at Yellow. Your progress is safe.');
+  if(spot){game.release(item,'loose');item.position=spot;}
+  game.emit('return',spot?'Safe at Yellow. The '+item.id.replace('-',' ')+' is at your feet.':'Back at Yellow. Your progress is safe.');
 }
 const stealable=id=>['sword','magnet','ladder','chalice','yellow-key','black-key','white-key'].includes(id);
 const safe=(g,id,p)=>accessFor(g.sim).walkable(p)&&g.validLoose(p,id)&&

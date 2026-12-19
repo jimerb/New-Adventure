@@ -3,9 +3,10 @@ import { PLAYER } from './simulation.js';
 import { ITEM_DEFS } from './interactions.js';
 import {quarry} from './stone.js';
 import {decorate} from './scenery.js';
+import {ceremonyFrame,sunRite} from './celebration.js';
 import {relic,equipment} from './relics.js';
 import {cast} from './creatures.js';
-import {completed} from './starlight.js';
+import {completed,lanternReach} from './starlight.js';
 import { Breadcrumbs } from './breadcrumbs.js';
 import {makeSigns} from './signposts.js';
 
@@ -33,6 +34,7 @@ export class GameRenderer {
     this.sky=sky;this.texture=texture;this.scene.add(sky);
     this.time=0;this.kit=equipment();
     this.decorate=decorate(this.scene,geometry,this.materials);
+    this.rite=sunRite(this.scene);
     this.ready=cast(this.scene).then(update=>{this.creatures=update;});
     this.boxGeometry=new THREE.BoxGeometry(1,1,1);
     const batches=new Map();
@@ -133,7 +135,7 @@ export class GameRenderer {
       if(mesh.position.y!==previous)this.sun.shadow.needsUpdate=true;
     }
     for(const [id,item] of Object.entries(game.items)) {
-      const mesh=this.itemMeshes[id];mesh.visible=item.state!=='deployed';mesh.scale.setScalar(1);mesh.rotation.set(0,0,0);
+      const mesh=this.itemMeshes[id];mesh.visible=item.state!=='deployed'&&item.state!=='packed';mesh.scale.setScalar(1);mesh.rotation.set(0,0,0);
       const sparks=this.glints[id];sparks.visible=item.state==='loose'||item.state==='bat';
       if(item.state==='held') {
         if(mesh.parent!==this.kit.hand)this.kit.hand.add(mesh);
@@ -181,7 +183,7 @@ export class GameRenderer {
     this.ghost.visible=!!preview?.path&&preview.path.every(q=>Math.hypot(p.x-q.x,p.z-q.z)>.55);
     this.ghostMaterial.color.setHex(preview?.valid?0x86e8ac:0xff6961);
   }
-  render(sim,settings,dt=1/60,snap=false,alpha=1,celebrating=false) {
+  render(sim,settings,dt=1/60,snap=false,alpha=1,celebrating=false,victoryTime=null) {
     const canvas=this.renderer.domElement,w=canvas.clientWidth,h=canvas.clientHeight;
     const resolution=settings.resolution??1;
     if(this.renderer.getPixelRatio()!==resolution)this.renderer.setPixelRatio(resolution);
@@ -200,7 +202,9 @@ export class GameRenderer {
     this.camera.position.set(p.x,this.eyeY,p.z);this.camera.rotation.set(sim.pitch,sim.yaw,0,'YXZ');
     this.time+=dt;
     this.sky.position.copy(this.camera.position);this.sky.visible=underground<.5;this.sky.material.uniforms.clock.value=this.time;
-    this.decorate(p,this.time,sim.game);
+    const ceremony=celebrating&&victoryTime!=null?ceremonyFrame(victoryTime,settings.motion):null;
+    this.decorate(p,this.time,sim.game,ceremony);
+    this.rite(victoryTime,ceremony,settings.motion);
     if(settings.castleSigns&&!this.signs){
       this.signs=makeSigns(sim);
       this.scene.add(this.signs.group);
@@ -211,7 +215,7 @@ export class GameRenderer {
     }
     // Keep the light count fixed so lantern toggles don't recompile shaders.
     const starlit=completed(sim.game.run);
-    this.light.distance=starlit?22:13;
+    this.light.distance=starlit?lanternReach.upgraded:lanternReach.normal;
     this.light.decay=starlit?1.33:1.6;
     this.light.intensity=settings.lantern?(underground*(starlit?31:21)+3.6)*(1+.019*Math.sin(this.time*13)):0;
     this.creatures?.(sim.game.run,this.time,p,dt,snap,sim.game.won);
@@ -232,10 +236,16 @@ export class GameRenderer {
       // A separate lens keeps the return scene in frame regardless of
       // where the player stood. Their own camera never changes.
       const camera=this.trophyCamera;
-      camera.position.set(170.85,1.72,199.19);
-      camera.lookAt(171.5,1.26,196.5);
-      camera.setViewOffset(w,h,w>940?Math.min(w*.226,300):0,0,w,h);
+      this.renderer.toneMappingExposure=1.1-.31*(ceremony?.light??0);
+      const {arc,distance,lift,turn,settle}=ceremony??{arc:-.235,distance:2.77,lift:0,turn:0,settle:1};
+      const cup=this.itemMeshes.chalice;
+      cup.position.y=.87+lift;cup.rotation.y=turn;
+      const radius=distance*Math.max(1,Math.min(1.6,.96*h/w));
+      camera.position.set(171.5+radius*Math.sin(arc),1.72+lift*.38,196.5+radius*Math.cos(arc));
+      camera.lookAt(171.5,1.26+lift*.64,196.5);
+      camera.setViewOffset(w,h,w>940?Math.min(w*.226,420)*settle:0,0,w,h);
       this.renderer.render(this.scene,camera);
+      this.renderer.toneMappingExposure=1.1;
       return;
     }
     this.renderer.render(this.scene,this.camera);

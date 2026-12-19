@@ -46,7 +46,7 @@ export function mouseControls(canvas,{playing,look,press,pause}){
     if(captured&&(!playing()||free)){
       captured=false;document.exitPointerLock();
     }
-    else if(released&&playing())pause('Mouse released. Resume when you’re ready.');
+    else if(released&&playing())pause();
   });
   canvas.addEventListener('mouseleave',reset);
   document.defaultView.addEventListener('resize',reset);

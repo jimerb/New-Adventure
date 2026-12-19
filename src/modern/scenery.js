@@ -440,11 +440,15 @@ export function decorate(scene,world,m){
   const halo=new T.Mesh(new T.CylinderGeometry(.93,.29,2.74,48,1,true),
     new T.MeshBasicMaterial({color:0xffce78,transparent:true,opacity:.062,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));
   halo.position.set(171.5,2.74,196.5);scene.add(halo);
-  return (p,t,game)=>{
+  return (p,t,game,ceremony)=>{
     for(const update of stars)update(p,t,game.run);
     comet.visible=!game.gates['S-DOT'];
     halo.visible=game.won&&Math.hypot(p.x-altar.x,p.z-altar.z)<35;
-    altar.lum=game.won?38:23;
+    const {light=0,flare=0,lift=0}=ceremony??{};
+    altar.lum=game.won?38-12*light+4*flare:23;
+    halo.position.y=2.74+lift;
+    halo.material.opacity=.062+.035*light+.065*flare;
+    halo.scale.x=halo.scale.z=1+.15*light+.36*flare;
     let count=0;
     if(halo.visible){
       for(let i=0;i<80;i++){

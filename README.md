@@ -16,7 +16,8 @@ Choose **New adventure**, leave **Show a trail to the next objective** checked, 
 | F or left click | RT | Strike with the sword or drive off an approaching bat |
 | Q or middle click | B | Set down the held object on clear floor |
 | W or S on a ladder | Left stick | Cross or reverse |
-| R | Y | Fold and take the ladder from either side, dropping the item you carry nearby |
+| 1–4 (top row or keypad), scroll wheel | D-pad left or right | Select a slot or cycle through equipment |
+| R | Y | Fold and take the ladder from either side |
 | L | RB | Toggle the lantern |
 | B | D-pad up | Toggle the floor trail |
 | M | View | Open and close the atlas |
@@ -24,7 +25,9 @@ Choose **New adventure**, leave **Show a trail to the next objective** checked, 
 | F10 | Pause → Full screen | Enter or exit full screen |
 | G | — | Open the Give item practice tool |
 
-**Drop** appears beside the item in your hand. Use **Q**, middle click, or **B** on Xbox. You can also open Pause and choose **Drop … and resume**. Picking up a loose item or folding the ladder automatically leaves your previous item on clear ground nearby. The message tells you where it landed.
+**Settings → Carry up to four items** starts on. Your newest pickup goes into the first free slot and becomes active. The gold border marks the item in your hand. Select the sword to strike, the ladder to deploy it or the magnet to attract loose gear. Keys, the Magic Dot and the chalice work from any slot when you press Use. The wheel skips empty slots during play and zooms when the map is open.
+
+**Drop** sets down only the selected item. Use **Q**, middle click or **B** on Xbox. When all slots are full, pickups and ladder recovery swap out your selected item on clear ground nearby. Turn off four-item carry for the original one-item rule. Existing extras stay available until you use or drop them.
 
 To use an Xbox controller, focus the game and press a controller button. Look for **Controller connected** on the title screen. The HUD follows your last input. In menus use the D-pad up and down to highlight options, left and right to adjust values, **A** to select and **B** to return. In the atlas use the right stick to pan, **LB / RB** to zoom, **Y** to recenter and **B** or **View** to go back. The game pauses if the active controller disconnects.
 
@@ -34,27 +37,33 @@ Press **M** to open the map centered on your blue heading arrow. North stays up.
 
 Castle direction signs are on by default. You can turn them off in **Settings → Castle direction signs**. Both Black and White gates can be reached from Yellow without the ladder. A gate still needs its key. Some treasures in side rooms may require climbing.
 
-**Floor trail → Current quest** guides you to the next objective. The Blue Maze walk, its ladder shortcut and the White Castle trails stay in place so you can pick them up along the way. Castle directions take priority on the map and leave the trail in the world alone. Clear the castle selection to see the floor trail again. The three optional lantern stars are in the Blue, Purple and Orange rooms below ground.
+**Floor trail → Current quest** guides you to the next objective. The Blue Maze walk, its ladder shortcut and the White Castle trails stay in place so you can pick them up along the way. Castle directions take priority on the map and leave the trail in the world alone. Clear the castle selection to see the floor trail again.
+
+**Floor trail → Optional · lantern stars** leads to the Blue, Purple and Orange rooms underground. Walk near a floating star to collect it without using an item slot. Finding all three extends the lantern's reach from 13 to 22 metres.
 
 Choose **Dragon practice** on the title screen to face any dragon with the sword. Pause for a rematch or switch opponents. Practice leaves your saved quest alone.
 
 During a fight, hearts are yours and diamonds belong to the dragon. **Sidestep a bite** when the jaws open, or strike just before the snap to parry. **Jump a stomp** as the red bar fills, or back out of the ring. A missed attack leaves a green opening. Face the dragon and use **F**, **left click** or **RT** to deal double damage. You can also run past. Blue sparks mean the scales blocked your swing.
 
-Each hit costs one heart. After six seconds out of combat you start to heal. Losing the last heart returns you to the Yellow forecourt with your item at your feet. Open gates and damage to dragons persist. A slain dragon stays on the ground and you can walk over it.
+Listen for breathing nearby and a rising growl before the jaws snap. A double thump means you lost a heart. After six seconds out of combat you start to heal. Losing the last heart returns you to the Yellow forecourt with your selected item at your feet. Packed gear, open gates and damage to dragons persist. A slain dragon stays on the ground and you can walk over it.
+
+The chalice rises in a golden sunburst for eight seconds before the results appear. **Esc** or **Menu** skips it. Choose **Watch the celebration again** to replay it without affecting your time. For a quick test, open **Map → Review entry → Chalice pedestal · Yellow Castle → Visit**, use **Give item** for the chalice, resume and press **E**.
+
+The optional victory track comes from [user-audio/celebratory-music](user-audio/celebratory-music/README.md). Add a cleared WAV named `chalice-victory.wav` in File Explorer and refresh. Build the site with that file present to include it for visitors. Files in this folder stay out of Git. The visual ceremony works on its own.
 
 The bat warns before it takes a loose item. Press F to repel it, or follow the violet sparks to the drop. It leaves your hand, deployed ladder and Magic Dot alone.
 
 **Settings → Xbox layout, mouse & keyboard controls** shows a live controller diagram and lets you remap keys. Move the sticks and try the buttons here without changing your game. Press **B** to leave the diagram. **Mouse sensitivity** and **Right stick turn speed** save independently. The right stick starts at 105° per second at full tilt, with finer movement near the center. Adjust **Invert vertical look** for both devices.
 
-If the browser declines mouse capture, moving the mouse still turns the view. Move to an edge to keep turning, then pull back to stop. Hold **Alt** to move the free pointer without turning. The arrow keys also work. Choose **Resume without mouse capture** on Pause to keep the cursor free.
+If the browser declines mouse capture, moving the mouse still turns the view. Move to an edge to keep turning, then pull back to stop. Hold **Alt** to move the free pointer without turning. The arrow keys also work.
 
 Select **Full screen** from the title, Pause or Settings. Press **F10** again or pause and choose **Exit full screen**. Some embedded browsers restrict full screen, mouse capture or controllers. In that case open the [game in a desktop browser](http://127.0.0.1:5173/). A click or keypress may be needed to start browser audio.
 
 ## Saves and practice
 
-The game saves locally about every three seconds, on interactions and at pause. Use the same browser profile and address to continue. An interrupted ladder climb reloads at the starting foot. **Step back to safety** on pause uses recent clear ground without removing your items. A blocked browser save falls back to this tab's memory until storage works again. Closing or refreshing the tab then loses unsaved progress.
+The game saves locally about every three seconds, on interactions and at pause. Use the same browser profile and address to continue. An interrupted ladder climb reloads at the starting foot. A blocked browser save falls back to this tab's memory until storage works again. Closing or refreshing the tab then loses unsaved progress.
 
-**Settings → Teleport to a castle** puts you outside the selected gate with your current gear and locks intact. Like **Visit** and **Give item**, this starts a separate practice session during a seeded quest. Return to **Main menu → Continue** to restore the quest. Giving equipment relocates the original. Practice finishes do not earn records. The best finish is kept for up to 50 seed, generator and challenge combinations. Choose **Keep exploring** after victory for a final discovery. The clock stops and surviving dragons leave the roads.
+Press **Esc** or **Menu** to see your hearts, castle locks, dragons and lantern stars. A red X marks each slain dragon. Select a castle picture to visit its gate, or choose **Teleport to a castle** on the title screen. You keep your gear and each lock stays as you left it. Like **Visit** and **Give item**, teleporting starts a separate practice session during a seeded quest. Return to **Main menu → Continue** to restore the quest. Giving equipment relocates the original. Practice finishes do not earn records. The best finish is kept for up to 50 seed, generator and challenge combinations. Choose **Keep exploring** after victory for a final discovery. The clock stops and surviving dragons leave the roads.
 
 ## Run and verify
 

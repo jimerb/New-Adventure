@@ -3,7 +3,8 @@
 export const buttons = [
   ['Space','A'], ['KeyQ','B'], ['KeyE','X'], ['KeyR','Y'],
   ['ShiftLeft','LB'], ['KeyL','RB'], null, ['KeyF','RT'],
-  ['KeyM','View'], ['Escape','Menu'], null, null, ['KeyB','D-pad ↑'],
+  ['KeyM','View'], ['Escape','Menu'], null, null, ['KeyB','D-pad ↑'], null,
+  ['PreviousItem','D-pad ←'], ['NextItem','D-pad →'],
 ];
 export const padLabels = {
   ...Object.fromEntries(buttons.filter(Boolean)),
@@ -53,6 +54,18 @@ export function gamepadReader(){
   };
 }
 
+// The action list and the castle row are separate groups on Pause.
+// Keep every button reachable by stepping through, and let a right press
+// cross directly to the gates from any action.
+export function menuNeighbor(ids,current,delta,horizontal){
+  const at=ids.indexOf(current),firstGate=ids.indexOf('jump-yellow');
+  if(horizontal&&firstGate>0&&ids.includes('resume')){
+    if(at<firstGate&&delta>0)return ids[firstGate];
+    if(at===firstGate&&delta<0)return 'resume';
+  }
+  return ids[(at+delta+ids.length)%ids.length];
+}
+
 // Up and down move between controls. Left and right edit the selected
 // value directly, without trying to open a browser-native dropdown.
 export function menuNavigation(){
@@ -89,6 +102,9 @@ export function menuNavigation(){
     else if(direction>=14&&range){
       delta>0?el.stepUp():el.stepDown();
       el.dispatchEvent(new Event('input',{bubbles:true}));
+    }else if(panel.id==='pause'||panel.id==='travel'){
+      const next=menuNeighbor(items.map(item=>item.id),el.id,delta,direction>=14);
+      focus(document.getElementById(next));
     }else focus(items[(index+delta+items.length)%items.length]);
   };
 }

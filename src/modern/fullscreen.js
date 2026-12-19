@@ -13,7 +13,9 @@ export function fullscreen(){
     const full=!!document.fullscreenElement;
     for(const el of buttons){
       el.setAttribute('aria-pressed',String(full));
-      el.textContent=full?'Exit full screen':'Full screen';
+      const label=el.querySelector('[data-screen-label]')??el;
+      label.textContent=full?'Exit full screen':'Full screen';
+      if(el.querySelector('kbd'))continue;
       const key=document.createElement('kbd');key.textContent='F10';
       el.append(' ',key);
     }

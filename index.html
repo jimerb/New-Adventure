@@ -5,7 +5,13 @@
   <div id="vignette" aria-hidden="true"></div>
   <div id="wound" hidden aria-hidden="true"></div>
   <header id="hud" hidden>
-    <div class="wordmark">A<span>ADVENTURE</span></div>
+    <div class="gear">
+      <div class="wordmark">A<span>ADVENTURE</span></div>
+      <div id="belt" hidden>
+        <div id="slots" role="group" aria-label="Carried items"></div>
+        <div id="switch-help"></div>
+      </div>
+    </div>
     <div>
       <div id="location">Yellow approach</div>
       <div class="hand"><div id="inventory">Hand empty</div>
@@ -60,7 +66,7 @@
     </div>
     <section class="menu-card">
       <div class="crest" aria-hidden="true">
-        <svg width="80" height="64" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg id="kingdom-crest" width="80" height="64" viewBox="0 0 80 64" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M27 15h26c0 15-4 21-13 21s-13-6-13-21Zm13 21v9m-8 3h16M26 20h-7q0 11 12 11m23-11h7q0 11-12 11M12 8v22q0 17 28 30 28-13 28-30V8L52 11 40 3l-12 8Z"/>
           <path fill="currentColor" d="m40 19 4 6-4 6-4-6zM36 44h8l3 3H33z"/>
         </svg>
@@ -78,7 +84,8 @@
     </section>
     <aside class="review-card">
       <button id="practice-button" class="text-button">Dragon practice</button>
-      <button id="menu-map" class="text-button">Kingdom map</button>
+      <button id="menu-travel" class="text-button">Teleport to a castle</button>
+      <button id="menu-map" class="text-button">Kingdom map <kbd data-key="KeyM">M</kbd></button>
       <button id="tour-button" class="text-button">Guided walk</button>
       <a href="./documentation/reviews/wayfarer.html" class="text-button">Illustrated guide</a>
     </aside>
@@ -103,7 +110,7 @@
     <div class="panel">
       <p class="eyebrow">A NEW JOURNEY</p>
       <h2>Bring the chalice home</h2>
-      <p>Unlock the castles and return the chalice to the pedestal in Yellow. You carry one item at a time. Taking another item drops the first one nearby.</p>
+      <p>Unlock the castles and return the chalice to the pedestal in Yellow. <span id="carry-rule"></span></p>
       <label>Dragon challenge<select id="difficulty"><option value="story">Gentle · more time to dodge</option><option value="adventure" selected>Adventure · standard</option><option value="brave">Brave · faster dragons</option></select></label>
       <label>World seed <input id="seed" data-keyboard-only maxlength="40" placeholder="Random each time" autocomplete="off"></label>
       <label class="check"><input id="guide" type="checkbox" checked> Show a trail to the next objective</label>
@@ -112,6 +119,13 @@
       <button id="begin" class="primary">Enter the kingdom <span>›</span></button>
       <button id="setup-back">Back</button>
     </div>
+  </section>
+  <section id="celebration" hidden aria-label="The chalice is home">
+    <div id="acclaim" role="status">
+      <div aria-hidden="true">✦</div>
+      <h2>The kingdom is restored</h2>
+    </div>
+    <button id="skip-ceremony" class="small">Skip <kbd data-key="Escape">Esc</kbd></button>
   </section>
   <section id="victory" class="overlay centered" hidden>
     <div class="panel">
@@ -122,24 +136,79 @@
       <p id="record"></p>
       <p id="extra"></p>
       <button id="explore" class="primary">Keep exploring <span>›</span></button>
+      <button id="encore">Watch the celebration again</button>
       <button id="replay">Play this seed again</button>
       <button id="finish">Return to title</button>
     </div>
   </section>
-  <section id="pause" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TAKE A BREATH</p><h2>Adventure paused</h2><p id="run-info"></p>
-      <div id="gate-strip" aria-label="Castle gates" hidden>
-        <span id="status-G-Y"></span><span id="status-G-W"></span><span id="status-G-B"></span>
-      </div><p id="stars-info"></p><p id="pause-reason">Progress saved. An interrupted climb resumes at its starting foot.</p>
-      <button id="resume" class="primary">Resume exploration</button>
-      <button id="rematch" hidden>Dragon practice · Rematch or switch</button>
-      <button id="keyboard-play" data-keyboard-only>Resume without mouse capture</button>
-      <button id="pause-drop" hidden>Drop item</button>
-      <button id="pause-map">Kingdom map</button><button id="unstick">Step back to safety</button>
-      <button id="pause-settings">Settings &amp; controls</button>
-      <button id="pause-fullscreen" data-fullscreen>Full screen</button>
-      <button id="main-menu">Main menu</button>
-      <p class="pad-help">D-pad to move · A to select · Menu to resume</p>
-    </div></section>
+  <section id="pause" class="overlay centered" aria-labelledby="pause-title" hidden>
+    <div class="quest-panel">
+      <header class="quest-header">
+        <svg class="quest-crest" aria-hidden="true" viewBox="0 0 80 64"><use href="#kingdom-crest"/></svg>
+        <div class="quest-title"><h2 id="pause-title">Adventure paused</h2><p id="run-info"></p></div>
+        <div id="pause-health"><span class="quest-label">Health</span><div id="pause-hearts" role="img"></div></div>
+      </header>
+      <div class="quest-body">
+        <nav class="quest-actions" aria-label="Pause menu">
+          <button id="resume" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z" fill="currentColor"/></svg>
+            Resume <kbd data-key="Escape">Esc</kbd>
+          </button>
+          <button id="pause-map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
+            Kingdom map <kbd data-key="KeyM">M</kbd>
+          </button>
+          <button id="pause-tools">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11V7q0-4 4-4h12q4 0 4 4v4zM3 11v10h18V11M7 3v8m10-8v8M7 11v10m10-10v10"/><path d="M10 10h4v5h-4z" fill="currentColor"/></svg>
+            Give item <kbd data-key="KeyG">G</kbd>
+          </button>
+          <button id="rematch" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6"/></svg>
+            Dragon rematch
+          </button>
+          <button id="pause-settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5m3 0h12M2 12h12m3 0h5M2 18h6m3 0h11"/><circle cx="8.5" cy="6" r="2"/><circle cx="15.5" cy="12" r="2"/><circle cx="9.5" cy="18" r="2"/></svg>
+            Settings
+          </button>
+          <button id="pause-fullscreen" data-fullscreen>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+            <span data-screen-label>Full screen</span><kbd>F10</kbd>
+          </button>
+          <button id="main-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L2 12l8 8M2 12h20"/></svg>
+            Main menu
+          </button>
+        </nav>
+        <div class="quest-status">
+          <div id="pause-gates">
+            <section id="gate-strip" aria-labelledby="castle-heading">
+              <div class="quest-rule">
+                <h3 class="quest-label" id="castle-heading">Teleport to a castle</h3>
+                <span class="travel-note">Practice only</span>
+              </div>
+              <div id="castle-jumps"></div>
+              <p id="jump-note" role="status"></p>
+            </section>
+          </div>
+          <section id="pause-dragons" aria-labelledby="dragons-heading">
+            <div class="quest-rule"><h3 class="quest-label" id="dragons-heading">Dragons</h3></div>
+            <ul id="dragon-roster"></ul>
+          </section>
+          <section id="stars-info" aria-labelledby="stars-heading">
+            <div class="quest-rule"><h3 class="quest-label" id="stars-heading">Lantern stars <span id="star-count"></span></h3><ul id="star-rooms"></ul></div>
+            <p id="star-help"></p>
+          </section>
+        </div>
+      </div>
+      <p id="pause-reason" role="status"></p>
+    </div>
+  </section>
+  <section id="travel" class="overlay centered" aria-labelledby="castle-heading" hidden>
+    <div class="quest-panel">
+      <div id="travel-gates"></div>
+      <footer><p>Visit a gate without changing your saved quest.</p><button id="travel-back">Back <kbd data-key="Escape">Esc</kbd></button></footer>
+    </div>
+  </section>
   <section id="settings" class="overlay centered" hidden>
     <div class="panel">
       <div class="settings-title">
@@ -196,6 +265,7 @@
             <span><kbd class="pad-a">A</kbd> Jump</span><span><kbd class="pad-y">Y</kbd> Fold ladder</span>
             <span><kbd>LB</kbd> Hold to run</span><span><kbd>RT</kbd> Strike</span>
             <span><kbd>RB</kbd> Lantern</span><span><kbd>↑</kbd> Trail</span>
+            <span><kbd>← →</kbd> Switch items</span>
             <span><kbd>View</kbd> Map</span><span><kbd>Menu</kbd> Pause</span>
           </div>
           <p class="muted">Test your sticks and buttons here. B goes back.</p>
@@ -203,6 +273,7 @@
         <div>
           <h3>Mouse &amp; keyboard</h3>
           <p class="muted">Left click to strike, right click to pick up or use, middle click to drop. Look with the mouse or arrow keys.</p>
+          <p class="muted">Switch with the wheel or 1–4 on the top row or number pad. If a number is remapped, use the number pad. The wheel zooms the map.</p>
           <p class="muted">If the cursor stays visible, move to an edge to keep turning. Hold Alt to move the cursor freely.</p>
           <p class="muted">Select an action and press a new key. Esc cancels.</p>
           <div id="bindings" data-keyboard-only></div><button id="reset-keys" data-keyboard-only>Reset keys</button>
@@ -211,6 +282,9 @@
     </details>
     <div class="settings-columns">
     <div class="way-settings">
+      <h3>Equipment</h3>
+      <label class="check"><input type="checkbox" id="multiCarry" checked aria-describedby="carry-help"> Carry up to four items</label>
+      <p class="muted" id="carry-help"></p>
       <h3>Finding your way</h3>
       <label class="check"><input type="checkbox" id="castleSigns"> Castle direction signs</label>
       <p class="muted">Follow the arrows on foot. No ladder needed.</p>
@@ -218,12 +292,6 @@
         <label class="check"><input id="breadcrumbs" type="checkbox"> Breadcrumb trail <kbd data-key="KeyB">B</kbd></label>
         <label>Trail destination<select id="breadcrumb-destination"></select></label>
       </div>
-      <section class="castle-practice">
-        <h3>Teleport to a castle</h3>
-        <p class="muted">Practice outside a gate with your current gear. Return to the main menu to leave practice. Your saved quest stays intact.</p>
-        <div id="castle-jumps"></div>
-        <p id="jump-note" role="status"></p>
-      </section>
     </div>
     <div class="play-settings">
       <h3>Camera &amp; display</h3>
@@ -235,7 +303,7 @@
       <label class="check"><input id="lantern" type="checkbox" checked> Lantern on</label><label>Sound <output id="volume-value"></output><input id="volume" type="range" min="0" max="1" step=".05"></label>
       <label>Render resolution<select id="resolution"><option value="1">Native</option><option value=".8">80%</option><option value=".65">65%</option></select></label>
       <label class="check"><input id="show-controls" type="checkbox"> Control reminders</label>
-      <label class="check"><input id="motion" type="checkbox"> Lantern and equipment sway</label>
+      <label class="check"><input id="motion" type="checkbox"> Equipment sway and victory motion</label>
     </div></div>
       <p class="pad-help">D-pad ↑ ↓ to move · ← → to adjust · A to select · B to return</p>
     </div>
@@ -288,7 +356,7 @@
         <div class="practice">
           <h3>Practice</h3>
           <label>Review entry <select id="entry"></select></label>
-          <div id="practice-actions"><button id="visit">Visit</button></div>
+          <div id="practice-actions"><button id="visit">Visit</button><button id="map-tools">Give item <kbd data-key="KeyG">G</kbd></button></div>
           <p>Using these tools keeps your saved quest separate. Return to the title to resume it.</p>
         </div>
       </aside>

@@ -54,6 +54,7 @@ test('interrupted magnetic flight returns safely and reload never saves an airbo
   assert.ok(restoreSave(s,save));assert.equal(s.game.magnet.flight,null);assert.equal(s.game.held.id,'magnet');assert.deepEqual(s.game.items[id].position,original);
 }));
 test('give item relocates a deployed ladder, drops the old item, and preserves unique ownership across reload',withSim(s=>{
+  s.game.multiCarry=false;
   s.teleport(ENTRIES.ladder);s.game.giveItem('ladder');s.game.deploy('L-02');assert.equal(s.game.ladder.state,'deployed');
   s.teleport(ENTRIES.approach);s.game.giveItem('sword');assert.match(s.game.giveItem('ladder'),/Moved/);
   assert.equal(s.game.ladder.state,'held');assert.equal(s.game.ladder.wallId,undefined);assert.equal(s.game.items.sword.state,'loose');
@@ -79,6 +80,7 @@ test('give item retrieves used keys without closing gates and resets returned ch
   s.game.giveItem('chalice');assert.equal(s.game.won,false);assert.equal(s.game.held.id,'chalice');assert.ok(s.game.validSnapshot(s.game.snapshot()));
 }));
 test('give item refuses occupied climbs and does not lose the held object when no drop fits',withSim(s=>{
+  s.game.multiCarry=false;
   s.teleport(ENTRIES.ladder);s.game.giveItem('ladder');s.game.deploy('L-02');s.game.startClimb();
   const snapshot=s.game.snapshot();assert.match(s.game.giveItem('sword'),/Finish/);assert.deepEqual(s.game.snapshot(),snapshot);
   s.teleport(ENTRIES.approach);s.game.giveItem('sword');const before=s.game.snapshot();

@@ -1,3 +1,20 @@
+import {DragonAudio,nearbyDragon} from './dragon-audio.js';
+
+// Static hosts don't need directory listing or a custom server. Fetch the
+// event index even when the optional track was absent at build time.
+export async function loadChalice(ctx,base,request=fetch){
+  const folder=base+'user-audio/celebratory-music/';
+  try{
+    const res=await request(folder+'index.json',{cache:'no-cache'});
+    if(!res.ok)return null;
+    const {chalice}=await res.json();
+    if(typeof chalice!=='string'||!/^chalice-victory\.wav\?v=\d+-\d+$/.test(chalice))return null;
+    const wav=await request(folder+chalice,{cache:'no-cache'});
+    if(!wav.ok)return null;
+    return await ctx.decodeAudioData(await wav.arrayBuffer());
+  }catch{return null;}
+}
+
 // Original pentatonic calls, footsteps, wind and creature voices. All sounds
 // are scheduled on a single context unlocked by a deliberate play gesture.
 export function panFrom(sim,source){
@@ -14,6 +31,7 @@ export class Soundscape {
         this.ctx=new AudioContext();
         const c=this.ctx;
         this.bus=c.createGain();this.bus.gain.value=0;this.bus.connect(c.destination);
+        this.dragonAudio=new DragonAudio(c,this.bus);
         this.noise=c.createBuffer(1,c.sampleRate*2,c.sampleRate);
         const data=this.noise.getChannelData(0);
         for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
@@ -21,6 +39,8 @@ export class Soundscape {
         this.filter=c.createBiquadFilter();this.filter.frequency.value=420;
         const gain=c.createGain();gain.gain.value=.115;
         wind.connect(this.filter).connect(gain).connect(this.bus);wind.start();
+        // Decode once during play so placing the chalice has no network delay.
+        this.score=loadChalice(c,import.meta.env.BASE_URL);
       }
       this.ctx.resume().catch(()=>{});
     }catch{this.ctx=null;}
@@ -32,7 +52,34 @@ export class Soundscape {
     if(!level)gain.setValueAtTime(0,this.ctx.currentTime);
     else gain.setTargetAtTime(level*.78,this.ctx.currentTime,.035);
   }
-  hush(){this.ctx?.suspend().catch(()=>{});}
+  hush(){this.stopVictory(true);this.dragonAudio?.stop(undefined,true);this.ctx?.suspend().catch(()=>{});}
+  async victory(){
+    const c=this.ctx;if(!c)return;
+    this.stopVictory(true);
+    const cue=this.finale={};
+    // Presentation has its own clock. Skipping cancels even a pending decode.
+    const buffer=await this.score;
+    if(cue!==this.finale)return;
+    if(!buffer){this.finale=null;return;}
+    cue.source=c.createBufferSource();cue.source.buffer=buffer;
+    cue.gain=c.createGain();cue.gain.gain.value=.68;
+    cue.source.connect(cue.gain).connect(this.bus);
+    cue.source.onended=()=>{
+      cue.source.disconnect();cue.gain.disconnect();
+      if(cue===this.finale)this.finale=null;
+    };
+    cue.source.start();
+  }
+  stopVictory(immediate=false){
+    const cue=this.finale;this.finale=null;
+    if(!cue?.source)return;
+    const now=this.ctx.currentTime;
+    if(!immediate){
+      cue.gain.gain.setValueAtTime(cue.gain.gain.value,now);
+      cue.gain.gain.linearRampToValueAtTime(0,now+.11);
+    }
+    cue.source.stop(immediate?now:now+.12);
+  }
   note(hz,length,volume,wave='triangle',delay=0,end=hz,pan=0){
     const c=this.ctx;if(!c)return;
     const t=c.currentTime+delay,g=c.createGain(),noise=wave==='noise';
@@ -51,31 +98,33 @@ export class Soundscape {
     }else g.connect(this.bus);
     voice.start(t);voice.stop(t+length+.01);
   }
-  play(id,sim){
+  play(id,sim,source){
     if(!this.ctx)return;
     const run=sim?.game.run;
+    if(['roar','warn','bite','miss'].includes(id)){
+      const voice=run?.dragons.indexOf(source)??-1;
+      const pan=panFrom(sim,source);
+      const level={roar:.64,warn:.73,bite:.8,miss:.53}[id];
+      this.dragonAudio.play(id,voice,pan,level,id==='warn'?source?.duration:undefined);
+      this.breatheAt=sim.ticks/60+2.2;
+      return;
+    }
+    if(['slain','parry','hit','counter','rumble'].includes(id))this.dragonAudio.stop();
+    if(id==='hurt'||id==='caught')this.dragonAudio.play('hurt',0,0,.88);
     const bat=id==='bat'||id==='theft'?panFrom(sim,run?.bat):0;
     const melody={
       embark:[294,440,587,659,880],chime:[587,880],pickup:[523,784],drop:[392,294],
       gate:[220,330,440,523,659],secret:[440,659,880,784,1175,1319],
-      victory:[294,370,440,587,740,659,880,1175],return:[196,294,392],bat:[1175,1568,1175],
-      theft:[988,784,659,587],slain:[147,294,440,587],caught:[220,185,147,110],miss:[294,440],
+      return:[196,294,392],bat:[1175,1568,1175],
+      theft:[988,784,659,587],slain:[147,294,440,587],caught:[220,185,147,110],
       star:[659,988,1318],starlight:[659,988,1175,1318,1568,1976],
     }[id];
     melody?.forEach((hz,i)=>{
       this.note(hz,.75,.134,'triangle',i*.115,hz,bat);
       this.note(hz*2,.22,.018,'square',i*.115+.035,hz*2,bat);
-      if(id==='victory'||id==='secret'||id==='starlight')this.note(hz/2,1.65,.082,'sine',i*.116+.05);
+      if(id==='secret'||id==='starlight')this.note(hz/2,1.65,.082,'sine',i*.116+.05);
     });
-    if(id==='roar'||id==='warn'){
-      const index=run?.dragons.findIndex(d=>d.state===(id==='warn'?'windup':'notice'))??-1;
-      const pan=panFrom(sim,run?.dragons[index]),pitch=[1.12,.84,.68][index]??1;
-      this.note(132*pitch,.89,.118,'sawtooth',0,49*pitch,pan);
-      this.note(407*pitch,.91,.94,'noise',0,85*pitch,pan);
-      this.note(98*pitch,.72,.155,'triangle',.098,47*pitch,pan);
-      if(id==='warn')this.note(784,.34,.081,'square',.11,440,pan);
-    }
-    if(id==='bite'||id==='caught'||id==='gate'){
+    if(id==='gate'){
       this.note(390,.33,.83,'noise',0,60);this.note(105,.5,.29,'sine',0,42);
     }
     if(id==='slash'){
@@ -93,7 +142,6 @@ export class Soundscape {
       }
     }
     if(id==='rumble'||id==='stomp'){
-      const source=run?.dragons.find(d=>d.state==='rear'||d.shock>0);
       const pan=panFrom(sim,source);
       if(id==='rumble'){
         this.note(70,.89,.14,'triangle',0,148,pan);
@@ -116,10 +164,6 @@ export class Soundscape {
         this.note(365,.69,.77,'noise',.85,69);
       }
     }
-    if(id==='hurt'){
-      this.note(98,.38,.24,'triangle',0,47);
-      this.note(86,.39,.18,'sine',.25,51);
-    }
     if(id==='mend')this.note(659,.65,.082,'sine',0,784);
     if(id==='hop')this.note(175,.17,.075,'sine',0,309);
     if(id==='lantern')this.note(2100,.09,.14,'noise');
@@ -127,6 +171,17 @@ export class Soundscape {
   step(sim){
     if(!this.ctx)return;
     const t=sim.ticks/60,under=sim.position.y<-2;
+    if(this.lastRun!==sim.game.run){
+      this.lastRun=sim.game.run;this.breatheAt=t+.25;
+    }
+    if(t>=this.breatheAt){
+      const near=nearbyDragon(sim);
+      if(near){
+        this.dragonAudio.play('breath',sim.game.run.dragons.indexOf(near.source),
+          panFrom(sim,near.source),near.gain*.51,undefined,near.muffled);
+      }
+      this.breatheAt=t+(near?3.6+Math.random()*1.65:.35);
+    }
     const bat=sim.game.run?.bat;
     if(bat&&['swoop','carry'].includes(bat.state)&&t>=(this.flap??0)){
       this.flap=t+.259;

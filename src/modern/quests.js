@@ -131,7 +131,7 @@ export function objective(game,want='quest'){
   const seek=(id,depth=0)=>{
     if(depth>9)return null;
     const item=items[id];
-    if(item.state==='held'){
+    if(game.has(id)){
       if(id==='magic-dot')return target({x:225.5,y:0,z:247.5},'Find the eastern seal','S-DOT');
       if(id==='chalice')return gates['G-Y']?home():seek('yellow-key',depth+1);
       const lock=[...locks.values()].find(l=>l.need===id&&!l.inside);
@@ -148,14 +148,14 @@ export function objective(game,want='quest'){
     if(lock?.inside&&game.ladder.wallId!==lock.id&&c!==region(sim.position)){
       const parent=locks.get(lock.parent);
       if(parent&&!gates[parent.id])return seek(parent.need,depth+1);
-      if(held?.id==='ladder')return target(lock.point,'Set the ladder against the low wall',lock.id);
+      if(game.has('ladder'))return target(lock.point,'Set the ladder against the low wall',lock.id);
       return seek('ladder',depth+1);
     }
     if(lock&&!lock.inside&&!gates[lock.id])return seek(lock.need,depth+1);
     return target(point,(item.state==='bat'?'Chase the bat · ':'Find ')+names[id]+' · '+zoneName(sim.geometry,point),id);
   };
   if(here?.inside&&game.ladder.wallId!==here.id){
-    return held?.id==='ladder'?target(here.inside,'Set the ladder to climb out',here.id):seek('ladder');
+    return game.has('ladder')?target(here.inside,'Set the ladder to climb out',here.id):seek('ladder');
   }
   if(want==='stars'){
     const star=remaining(game.run)[0];

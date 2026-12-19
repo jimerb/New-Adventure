@@ -8,7 +8,8 @@ export class Breadcrumbs {
     const goal=adaptive?objective(s.game,destination):null;
     const ladder=destination==='blue-ladder'||(adaptive?s.game.ladder.wallId:false);
     const geometry=JSON.stringify([s.game.gates,ladder]);
-    const signature=JSON.stringify([destination,geometry,goal]);
+    const item=adaptive?s.game.items[destination]:null;
+    const signature=JSON.stringify([destination,geometry,goal,item?.state,item?.slot]);
     if(signature===this.signature)return;
     this.signature=signature;this.routeKey='';
     if(geometry!==this.geometry){this.geometry=geometry;this.graph=trailGraph(s,ladder);}
@@ -18,7 +19,8 @@ export class Breadcrumbs {
         const p=goal.point;
         goals=[this.graph.key(p.y<-2?1:0,p.x,p.z)];this.label=goal.label;
       }else if(destination==='stars')this.label=s.game.run?'Lantern fully lit':'Start a new adventure to find stars';
-      else this.label=destination==='quest'?'The kingdom is restored':'Already in hand';
+      else this.label=destination==='quest'?'The kingdom is restored':
+        s.game.items[destination]?.state==='packed'?'Carried · Slot '+s.game.items[destination].slot:'Already in hand';
     }else if(destination==='blue'||destination==='blue-ladder')goals=[this.graph.key(...s.geometry.blueTrail.goal)];
     else if(destination==='surface')goals=s.geometry.stairs.map(st=>this.graph.key(0,st.upperEntry.x,st.upperEntry.z));
     else {
@@ -91,7 +93,7 @@ export class Breadcrumbs {
       if(goal?.id==='home-pedestal')return 'Aim down at the pedestal · E to return the chalice';
       if(goal?.id==='S-DOT')return 'Face the eastern seal · E to reveal the passage';
       if(goal?.id.startsWith('G-'))return 'Face the gate · E to unlock it';
-      if(goal?.id.startsWith('L-')&&s.game.held?.id==='ladder')return 'Aim at the low wall · E to set the ladder · W to climb';
+      if(goal?.id.startsWith('L-')&&s.game.has('ladder'))return s.game.ladder.state==='packed'?'Select the ladder in slot '+s.game.ladder.slot:'Aim at the low wall · E to set the ladder · W to climb';
       return 'Arrived · '+this.label;
     }
     // Use the next few metres of the legal path, even when the destination

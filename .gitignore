@@ -19,6 +19,10 @@ build/
 .pnpm-store/
 test-results/
 
+# Personal tracks stay on this machine. The site build packages the chosen file.
+/user-audio/celebratory-music/*
+!/user-audio/celebratory-music/README.md
+
 # Local Vite server output
 /adventure-vite.log
 /adventure-vite.err

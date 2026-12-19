@@ -80,6 +80,7 @@ test('complete fixture is completable by walking and ladder traversal without en
 }));
 
 test('review pickups swap one item, respect blocked sight lines and drop safely',withSim(s=>{
+  s.game.multiCarry=false;
   s.teleport(ENTRIES.ladder);useItem(s,'sword');assert.equal(s.game.held.id,'sword');
   assert.match(useItem(s,'ladder'),/Sword dropped/);
   assert.equal(s.game.held.id,'ladder');assert.equal(s.game.items.sword.state,'loose');
@@ -91,6 +92,7 @@ test('review pickups swap one item, respect blocked sight lines and drop safely'
 }));
 
 test('a failed recovery preserves both items, and Q works facing a deployed ladder',withSim(s=>{
+  s.game.multiCarry=false;
   deploy(s);useItem(s,'sword');
   const foot=s.game.ladderPath('L-02')[0],before=s.game.snapshot();
   assert.equal(s.game.held.id,'sword');

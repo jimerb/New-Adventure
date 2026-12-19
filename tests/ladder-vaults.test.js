@@ -26,6 +26,7 @@ function cross(s,safe){
 }
 test('a treasure swap inside a vault always leaves the ladder within reach',async()=>{
   const s=await createSimulation(buildWorld(map)),g=s.game;
+  g.multiCarry=false;
   try{
     const model=accessFor(s);
     for(const seed of [1,5]){

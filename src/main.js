@@ -1,12 +1,14 @@
 import './style.css';
+import './pause.css';
 import {objective,zoneName,accessFor} from './modern/quests.js';
 import {recordFinish} from './modern/chronicle.js';
 import {Soundscape} from './modern/sound.js';
+import {CEREMONY_SECONDS,ceremonyFrame} from './modern/celebration.js';
 import {controls} from './modern/controls.js';
 import {mouseControls,mouseLook,rotateView,stickLook} from './modern/look.js';
 import {fullscreen} from './modern/fullscreen.js';
 import {DENS,hearts,dragonHealth,fighting,opening,canParry,inReach,STOMP_RADIUS,CONTACT} from './modern/encounters.js';
-import {completed,remaining} from './modern/starlight.js';
+import {questPanel} from './modern/pause.js';
 import mapData from '../documentation/deliverables/adventure-map.json';
 import { buildWorld, ENTRIES } from './modern/world.js';
 import { createSimulation, STEP } from './modern/simulation.js';
@@ -14,11 +16,14 @@ import { GameRenderer } from './modern/renderer.js';
 import { drawOverhead, MAP_VIEWS } from './modern/overhead.js';
 import { readSettings, readSave, savePosition, restoreSave, SETTINGS_KEY, SAVE_KEY } from './modern/storage.js';
 import { ITEM_DEFS } from './modern/interactions.js';
+import { itemBelt, wheelStep } from './modern/belt.js';
 import { compassHeading } from './modern/compass.js';
 import { BREADCRUMB_TARGETS } from './modern/breadcrumbs.js';
 import { CASTLES,visitCastle,walkingMap,castleRoute,floorOf } from './modern/wayfinding.js';
 
 const $=id=>document.getElementById(id),canvas=$('world');
+const belt=itemBelt(slot=>{press('Digit'+slot);canvas.focus();});
+const scrollItem=wheelStep();
 const geometry=buildWorld(mapData);
 for(const stair of geometry.stairs) {
   ENTRIES[`${stair.id}-upper`]={...stair.upperEntry,title:`${stair.id} · top of stairs`};
@@ -48,26 +53,13 @@ try{
 }catch{}
 const duration=r=>Math.floor(r.elapsed/60)+'m '+Math.floor(r.elapsed%60)+'s';
 let sim,view,raf=null,last=0,acc=0,mode='menu',settingsReturn='menu',mapReturn='menu';
-let active=false,keyboardLook=false,keys=new Set(),saveClock=0,noticeUntil=0,notice='',lookTarget=null;
+let active=false,keys=new Set(),saveClock=0,noticeUntil=0,notice='',lookTarget=null;
 let recording=null,recordedChunks=[],tourTime=0,tourStage=-1,tourElapsed=0;
 let tourFrames=[],tourResolution='',tourReport='';
 let beforeTour=null,beforePractice=null,training=false;
-const practiceNote='Practice · Return to the title and choose Continue to resume your saved quest.';
-const gates=[['G-Y','Yellow'],['G-W','White'],['G-B','Black']];
-function progress(){
-  const {game}=sim;
-  for(const [id,name] of gates){
-    const node=$('status-'+id);
-    node.dataset.open=String(game.gates[id]);
-    node.textContent=name+(game.gates[id]?' · Open':' · Locked');
-  }
-  $('gate-strip').hidden=!game.run;
-  $('stars-info').hidden=!game.run;
-  if(game.run)$('stars-info').textContent=completed(game.run)?'✦  All stars found · Lantern reach increased':
-    '✦  Lantern stars '+(game.run.stars?.length??0)+'/3 · '+remaining(game.run).map(a=>a.label.split(' ')[0]).join(', ')+' still to find';
-}
-const scenePanels=['setup','practice','victory','menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
-const initialButtons=['new-game','practice-button','classic','menu-map','tour-button','settings-button'];
+const progress=questPanel();
+const scenePanels=['setup','practice','travel','celebration','victory','menu','pause','settings','map-panel','classic-panel','tour-panel','tools'];
+const initialButtons=['new-game','practice-button','classic','menu-map','menu-travel','tour-button','settings-button'];
 initialButtons.forEach(id=>$(id).disabled=true);
 function show(panel) {
   scenePanels.forEach(id=>$(id).hidden=id!==panel);
@@ -79,15 +71,13 @@ function show(panel) {
   $('hud').classList.remove('fighting');
   if(!playing)setText('prompt','');
   else updateHand();
-  if(panel==='pause'){
+  if(panel==='pause'||panel==='travel'){
     const r=sim.game.run;
     $('rematch').hidden=!training;
-    const {held,climb}=sim.game;
-    $('pause-drop').hidden=!held||!!climb||!!r?.caught;
-    if(held)setText('pause-drop','Drop '+ITEM_DEFS[held.id].name+' and resume');
-    $('run-info').textContent=r?challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r)+' · '+r.health+'/'+hearts(r.mode)+' hearts · '+r.dragons.filter(d=>d.state==='slain').length+' of 3 dragons defeated':'Review world';
-    progress();
-    if(beforePractice)$('pause-reason').textContent=practiceNote;
+    $('run-info').textContent=r?(beforePractice?'Practice · ':'')+challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r):locationName();
+    $('pause-reason').textContent=temporarySave?temporaryNote:'';
+    progress(sim.game,panel);
+    $(panel==='travel'?'jump-yellow':'resume').focus({preventScroll:true});
   }
 }
 function refreshContinue() {
@@ -106,25 +96,26 @@ function save() {
   return ok;
 }
 function playSettings(){return training?{...settings,breadcrumbs:false}:settings;}
+let ceremonyAge=null;
 function draw(snap=false) {
-  if(view&&sim)view.render(sim,playSettings(),1/60,snap,1,mode==='victory');
+  if(view&&sim)view.render(sim,playSettings(),1/60,snap,1,mode==='victory'||mode==='celebration',ceremonyAge);
 }
 function stopLoop() {if(raf!==null)cancelAnimationFrame(raf);raf=null;acc=0;keys.clear();}
 function startLoop() {stopLoop();last=performance.now();raf=requestAnimationFrame(frame);}
 function leaveCapture() {mouse.stop();}
-function pause(reason='Progress saved. An interrupted climb resumes at its starting foot.') {
+function pause(reason='') {
   if(mode==='tour'){endTour();return;}
   if(!active)return;
   active=false;mode='pause';audio.hush();stopLoop();leaveCapture();
   const saved=save();show('pause');
-  $('pause-reason').textContent=beforePractice?practiceNote:saved===null?temporaryNote:saved===false?'Paused. Your last valid checkpoint is retained.':reason;
-  $('resume').focus();
+  if(saved===false)$('pause-reason').textContent='Your last valid checkpoint is retained.';
+  if(reason)$('pause-reason').textContent=reason;
 }
-function play(useKeyboard=false) {
-  keyboardLook=useKeyboard;keys.clear();started=true;
-  audio.start();audio.volume(settings.volume);
+function play() {
+  keys.clear();started=true;
+  audio.stopVictory();audio.start();audio.volume(settings.volume);
   active=true;mode='play';show(null);canvas.focus();startLoop();
-  mouse.start(useKeyboard,bindings.usingPad);
+  mouse.start(false,bindings.usingPad);
 }
 function toMenu(){
   active=false;stopLoop();leaveCapture();audio.hush();save();
@@ -180,14 +171,14 @@ function openMap(){
   document.querySelector('.atlas-controls').scrollTop=0;
   mapPage('local');
 }
-function closeMap(){if(mapReturn==='play'){play(keyboardLook);return;}mode=mapReturn;show(mode);draw();}
+function closeMap(){if(mapReturn==='play'){play();return;}mode=mapReturn;show(mode);draw();}
 function openSettings() {
   settingsReturn=mode==='menu'?'menu':'pause';
   if(active)pause();
   mode='settings';show('settings');
+  carryHelp();
   $('control-layout').open=false;
   if(bindings.usingPad)$('show-layout').focus();
-  $('jump-note').textContent='';
   $('settings').querySelector('.panel').scrollTop=0;
 }
 const approaches=Object.values(CASTLES).map(c=>({...c,box:geometry.boxes.find(b=>b.id===c.gate)}));
@@ -202,30 +193,41 @@ function locationName(){
 const challenge={story:'Gentle',adventure:'Adventure',brave:'Brave'};
 function outcome(){
   const r=sim.game.run;
-  active=false;stopLoop();leaveCapture();mode='victory';save();show('victory');
+  active=false;stopLoop();leaveCapture();save();
   const best=recordFinish(storage,r);
   $('replay').hidden=!r;
   $('record').textContent=r?.assisted?'Practice run · Review tools used':best?
     (best.first?'First finish':best.improved?'New best time':'Best time')+' · '+duration({elapsed:best.time})+' on '+challenge[r.mode]:'';
-  $('explore').focus();
-  // Keep the trophy visible immediately. Animate its light only, with
-  // input and simulation stopped until the player chooses to continue.
-  draw(true);
-  if(settings.motion){
-    const start=performance.now();
-    const celebrate=now=>{
-      if(mode!=='victory')return;
-      draw(true);
-      if(now-start<4500)raf=requestAnimationFrame(celebrate);
-      else raf=null;
-    };
-    raf=requestAnimationFrame(celebrate);
-  }
   const slain=r?.dragons.filter(d=>d.state==='slain').length;
   $('score').textContent=r?'Seed '+r.seed+' · '+duration(r)+' · '+slain+' of 3 dragons defeated · '+r.captures+(r.captures===1?' capture':' captures'):'The quest is complete.';
   $('extra').textContent=!r?'Choose a new journey to explore a shuffled kingdom.':r.discovered?'You found the hidden dedication, too.':'A tiny glimmer waits beyond a low wall in Black Castle. The eastern seal holds one last secret.';
-  audio.play('victory');
+  celebrate();
 }
+// Replays are presentation only. Keep the finish time and record from the
+// original placement, even when returning from a cancelled seed setup.
+function celebrate(){
+  stopLoop();mode='celebration';show(mode);canvas.focus();
+  ceremonyAge=settings.motion?0:3.4;$('acclaim').style.opacity='0';
+  draw(true);
+  audio.start();audio.volume(settings.volume);audio.victory();
+  const start=performance.now();
+  const animate=now=>{
+    if(mode!=='celebration')return;
+    const age=Math.max(0,(now-start)/1000);
+    if(age>=CEREMONY_SECONDS){results();return;}
+    $('acclaim').style.opacity=ceremonyFrame(age,settings.motion).message;
+    if(settings.motion){ceremonyAge=age;draw(true);}
+    raf=requestAnimationFrame(animate);
+  };
+  raf=requestAnimationFrame(animate);
+}
+function results(){
+  if(mode!=='celebration')return;
+  stopLoop();audio.stopVictory();ceremonyAge=null;
+  mode='victory';show(mode);draw(true);$('explore').focus();
+}
+$('skip-ceremony').onclick=results;
+$('encore').onclick=celebrate;
 function setText(id,text){
   const el=$(id);
   if(el.textContent!==text)el.textContent=text;
@@ -236,6 +238,7 @@ function bearing(target){
 }
 function updateHand(){
   const {held,climb}=sim.game;
+  belt(sim.game,bindings,settings.reminders);
   setText('inventory',held?(climb?'Secured · ':'Carrying · ')+ITEM_DEFS[held.id].name:'Hand empty');
   const hide=!held||!!climb||!!sim.game.run?.caught;
   if($('drop-item').hidden!==hide)$('drop-item').hidden=hide;
@@ -259,7 +262,7 @@ function duelHint(d,den){
     return close?'F to counter · Double damage':'Opening · Close in for a counter';
   }
   if(d.flash>0&&state==='recoil')return {counter:'Counter · Double damage',strike:'Hit · Watch for a reply',parry:'Parried · Bite interrupted'}[d.impact]??'Hit';
-  if(!armed)return 'Dodge and run past';
+  if(!armed)return sim.game.has('sword')?'Sword · Slot '+sim.game.items.sword.slot:'Dodge and run past';
   if(d.flash>0&&d.impact==='guard')return 'Blocked · Dodge first';
   if(state==='stomp')return 'Stomp · Get ready to counter';
   if(opening(d)==='guard')return 'Guard up · Watch for an opening';
@@ -366,7 +369,7 @@ function frame(now) {
   view.render(sim,mode==='tour'?tourSettings:playSettings(),elapsed,false,acc/STEP);setText('location',locationName());
   if(mode==='play'){
     for(const e of sim.game.events.splice(0)){
-      audio.play(e.sound,sim);if(e.text)announce(e.text,false);
+      audio.play(e.sound,sim,e.source);if(e.text)announce(e.text,false);
       if(training&&e.sound==='return'){pause();openPractice();return;}
       if(['return','slain','hurt','hit','counter','parry','drop','secret','star','starlight'].includes(e.sound))save();
     }
@@ -377,6 +380,10 @@ function frame(now) {
 // One set of focus-scoped listeners; Classic lives in its own disposable iframe.
 function press(code){
   if(mode==='classic')return;
+  if(mode==='celebration'){
+    if(code==='Escape')results();
+    return;
+  }
   if(code==='Escape'){
     if(active)pause();
     else if(mode==='map')closeMap();
@@ -385,12 +392,22 @@ function press(code){
     else if(mode==='settings')$('settings-back').click();
     else if(mode==='setup')$('setup-back').click();
     else if(mode==='practice')$('practice-back').click();
-    else if(mode==='pause')play(keyboardLook);
+    else if(mode==='travel')$('travel-back').click();
+    else if(mode==='pause')play();
     return;
   }
+  if(code==='KeyM'&&mode==='menu'){$('menu-map').click();return;}
   if(code==='KeyM'&&['play','pause','map'].includes(mode)){mode==='map'?closeMap():openMap();return;}
   if(code==='KeyG'&&['play','pause','map'].includes(mode)){openTools();return;}
   if(!active||mode==='tour'||sim.game.run?.caught)return;
+  const slot=/^(?:Digit|Numpad)([1-4])$/.exec(code);
+  if(slot||code==='PreviousItem'||code==='NextItem'){
+    const g=sim.game;
+    if(slot?g.selectSlot(Number(slot[1])):g.cycleSlot(code==='NextItem'?1:-1)){
+      noticeUntil=0;updateHand();save();
+    }
+    return;
+  }
   if(code==='Space'){keys.add('Space');if(sim.grounded)audio.play('hop');}
   if(code==='KeyL'){settings.lantern=!settings.lantern;$('lantern').checked=settings.lantern;audio.play('lantern');persistSettings();}
   if(code==='KeyB'){settings.breadcrumbs=!settings.breadcrumbs;$('breadcrumbs').checked=settings.breadcrumbs;persistSettings();}
@@ -403,6 +420,12 @@ function press(code){
   }
 }
 const toggleFullscreen=fullscreen();
+document.addEventListener('wheel',ev=>{
+  if(!active||mode!=='play'||ev.ctrlKey||ev.metaKey||ev.altKey||!ev.deltaY)return;
+  ev.preventDefault();
+  const step=scrollItem(ev);
+  if(step){bindings.keyboard();press(step>0?'NextItem':'PreviousItem');}
+},{passive:false});
 document.addEventListener('keydown',ev=>{
   if(!bindings||ev.altKey||ev.ctrlKey||ev.metaKey)return;
   bindings.keyboard();
@@ -439,14 +462,15 @@ $('drop-item').onclick=()=>{
   if(!active||mode!=='play')return;
   press('KeyQ');canvas.focus();
 };
-window.addEventListener('blur',()=>pause('Window focus lost. Exploration is paused.'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause('Tab hidden. Exploration is paused.');});
+window.addEventListener('blur',()=>pause());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 window.addEventListener('resize',()=>{if(!active)draw();if(mode==='map')drawOverhead($('overhead'),geometry,sim,$('map-view').value);});
 window.addEventListener('pagehide',()=>{if(sim)save();stopLoop();});
 canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();pause('Graphics context lost. Reload to resume from saved safe footing.');});
 canvas.addEventListener('webglcontextrestored',()=>{draw();});
 $('new-game').onclick=()=>{
   mode='setup';show('setup');$('seed').value='';
+  setText('carry-rule',settings.multiCarry?'Carry four items. Switch with '+(bindings.usingPad?'D-pad left or right.':'1–4 or the mouse wheel.'):'Carry one item. Each pickup drops your previous item nearby.');
   $('setup-note').textContent=readSave(checkpoints,sim)?'Starting replaces your current save. Use the same seed to replay the layout.':!storage?temporaryNote:'Use the same seed to replay a layout. Your progress saves in this browser.';
   $('begin').focus();
 };
@@ -459,7 +483,7 @@ $('replay').onclick=()=>{
   $('setup-note').textContent='Use this layout again or change the seed. Starting replaces your completed journey.';
 };
 $('setup-back').onclick=()=>{
-  mode=replaying?'victory':'menu';replaying=false;show(mode);
+  mode=replaying?'victory':'menu';replaying=false;show(mode);draw(true);
   if(mode==='victory')$('explore').focus();
 };
 $('begin').onclick=()=>{
@@ -475,12 +499,9 @@ $('continue-game').onclick=()=>{
   if(s&&restoreSave(sim,s)){draw(true);play();}
   else $('status').textContent='This checkpoint could not be restored. Start a new adventure to replace it.';
 };
-$('unstick').onclick=()=>{const message=sim.unstick();save();draw(true);play(keyboardLook);announce(message,false);};
-$('explore').onclick=()=>play(keyboardLook);
+$('explore').onclick=play;
 $('finish').onclick=toMenu;
-$('resume').onclick=()=>play();
-$('pause-drop').onclick=()=>{play(keyboardLook);press('KeyQ');};
-$('keyboard-play').onclick=()=>play(true);
+$('resume').onclick=play;
 $('pause-button').onclick=()=>pause();$('main-menu').onclick=toMenu;
 // A real quest can be tried out freely in a disposable practice session.
 // Its autosave is never replaced by a jump or by retrieving a seated key.
@@ -509,10 +530,10 @@ $('fight').onclick=()=>{
   Object.assign(sim.game.run,{grace:0,assisted:true});
   noticeUntil=0;view.eyeY=null;draw(true);play();
 };
+$('menu-travel').onclick=()=>{mode='travel';show(mode);};
+$('travel-back').onclick=()=>{mode='menu';show(mode);$('menu-travel').focus();};
 for(const [id,castle] of Object.entries(CASTLES)){
-  const button=document.createElement('button');
-  button.id='jump-'+id;button.textContent=castle.name;
-  button.onclick=()=>{
+  $('jump-'+id).onclick=()=>{
     const backup=checkpoint();
     if(!visitCastle(sim,id)){
       $('jump-note').textContent='The approach is blocked. Choose another castle.';
@@ -522,17 +543,15 @@ for(const [id,castle] of Object.entries(CASTLES)){
     $('walk-to').value='';
     bindings.reset();noticeUntil=0;
     view.eyeY=null;draw(true);
-    play(keyboardLook);
+    play();
     announce('Practice · '+castle.name+' entrance',false);
   };
-  $('castle-jumps').append(button);
 }
 function openTools(){
   if(active)pause();
   stopLoop();mode='tools';show('tools');
-  $('tool-result').textContent='Moves the original item into your hand and sets down what you carry.'+(sim.game.run?' This starts practice. Your saved quest stays intact.':'');
+  $('tool-result').textContent='Moves the original item into your hand.'+(sim.game.willSwap?' A new item replaces the selected one.':'')+(sim.game.run?' This starts practice. Your saved quest stays intact.':'');
 }
-for(const [id,anchor] of [['pause-tools','pause-map'],['map-tools','visit']]){const button=document.createElement('button');button.id=id;button.innerHTML='Give item <kbd data-key="KeyG">G</kbd>';$(anchor).after(button);}
 $('pause-tools').onclick=openTools;$('map-tools').onclick=openTools;
 for(const [id,definition] of Object.entries(ITEM_DEFS))$('give-item').add(new Option(definition.name,id));
 $('give').onclick=()=>{
@@ -541,7 +560,7 @@ $('give').onclick=()=>{
   save();draw(true);$('tool-result').textContent=result;
 };
 $('tools-back').onclick=()=>{mode='pause';show('pause');};
-$('tools-resume').onclick=()=>play(keyboardLook);
+$('tools-resume').onclick=play;
 $('menu-map').onclick=openMap;$('pause-map').onclick=openMap;$('map-back').onclick=closeMap;
 $('settings-button').onclick=openSettings;$('pause-settings').onclick=openSettings;
 $('control-layout').ontoggle=()=>{bindings.reset();};
@@ -572,6 +591,17 @@ $('volume').oninput=()=>{
   audio.volume(settings.volume);persistSettings();
 };
 function persistSettings(){try{storage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch{}draw();}
+function carryHelp(){
+  const extra=Object.values(sim.game.items).some(i=>i.state==='packed');
+  setText('carry-help',settings.multiCarry?
+    'Switch with 1–4, the wheel or D-pad ← →. When full, a pickup replaces the selected item.':
+    'One item at a time. Pickups drop the selected item.'+(extra?' Existing extras stay until used or dropped.':''));
+}
+$('multiCarry').checked=settings.multiCarry;
+$('multiCarry').onchange=()=>{
+  sim.game.multiCarry=settings.multiCarry=$('multiCarry').checked;
+  carryHelp();persistSettings();
+};
 for(const [id,unit] of Object.entries({sensitivity:'×',stickSpeed:'°/s',fov:'°'})) {
   const slider=$(id);
   const showValue=()=>setText(id+'-value',(id==='sensitivity'?settings[id].toFixed(1):settings[id])+unit);
@@ -612,7 +642,7 @@ $('visit').onclick=()=>{
   const entry=ENTRIES[$('entry').value];
   beginPractice(checkpoint());
   sim.teleport(entry);draw(true);save();mode='pause';show('pause');
-  $('pause-reason').textContent='Reviewing '+entry.title+'. '+(beforePractice?practiceNote:'Use the arrow keys to look around.');
+  if(!sim.game.run)$('run-info').textContent=entry.title;
 };
 $('classic').onclick=()=>{
   active=false;stopLoop();leaveCapture();save();mode='classic';show('classic-panel');
@@ -647,7 +677,7 @@ function tourStep() {
   const stage=tour[tourStage];
   if(stage.strike&&tourElapsed<stage.strike&&tourElapsed+STEP>=stage.strike)sim.game.strike();
   sim.step({forward:tourElapsed<(stage.walk??stage.seconds)});
-  for(const e of sim.game.events.splice(0))audio.play(e.sound,sim);
+  for(const e of sim.game.events.splice(0))audio.play(e.sound,sim,e.source);
   audio.step(sim);tourTime+=STEP;tourElapsed+=STEP;
   if(tourElapsed>=stage.seconds){tourStage++;tourElapsed=0;if(tourStage>=tour.length){endTour();return;}enterTourStage();}
 }
@@ -682,6 +712,7 @@ if(import.meta.env.DEV) {
 async function boot() {
   try {
     sim=await createSimulation(geometry);view=new GameRenderer(canvas,geometry,settings);
+    sim.game.multiCarry=settings.multiCarry;
     const prior=readSave(checkpoints,sim);if(prior)restoreSave(sim,prior);
     accessFor(sim);await view.ready;draw(true);refreshContinue();
     for(const r of geometry.rooms) {
@@ -692,6 +723,7 @@ async function boot() {
       candidates.sort((a,b)=>Math.hypot(a.x-r.x-r.w/2,a.z-r.y-r.h/2)-Math.hypot(b.x-r.x-r.w/2,b.z-r.y-r.h/2));
       if(candidates.length)ENTRIES[r.id]={...candidates[0],title:`${r.id} · ${r.title}`};
     }
+    ENTRIES.pedestal={title:'Chalice pedestal · Yellow Castle',x:171.5,y:.03,z:198.5,yaw:0,pitch:-.39};
     const groups=new Map(['Above ground · blue maze & yellow castle','Lower region · gold labyrinth','Lower region · adjoining rooms','White castle · interior','Black castle · interior & crossing','Stairways · top & bottom','Testing · movement & items'].map(label=>[label,[]]));
     for(const [id,entry] of Object.entries(ENTRIES)){
       const room=geometry.rooms.find(r=>r.id===id);

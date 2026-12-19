@@ -135,6 +135,7 @@ test('all three dens allow a timed parry, escape and checkpoint during the bite 
   }
 }));
 test('folding at either end of every crossing swaps the sword and leaves a usable ladder after reload',run((s,g,m)=>{
+  g.multiCarry=false;
   for(const wall of s.geometry.boxes.filter(b=>b.kind==='L'))for(const side of [0,3]){
     g.newAdventure(1);
     const foot=g.ladderPath(wall.id)[side],yaw=side===0?-Math.PI/2:Math.PI/2;
@@ -161,6 +162,7 @@ test('folding at either end of every crossing swaps the sword and leaves a usabl
   }
 }));
 test('Blue 08 lets you choose a dropped sword or the ladder wall behind it',run((s,g)=>{
+  g.multiCarry=false;
   g.newAdventure(1);
   const foot=g.ladderPath('L-03')[0];
   s.teleport({...foot,x:foot.x-.9,z:foot.z-.5,yaw:-Math.PI/2});
@@ -177,6 +179,7 @@ test('Blue 08 lets you choose a dropped sword or the ladder wall behind it',run(
   assert.match(g.use(wall),/deployed/);
 }));
 test('a loose sword at the altar does not steal the final aimed interaction',run((s,g)=>{
+  g.multiCarry=false;
   g.newAdventure(1);s.teleport({x:171.5,y:.03,z:198.5,yaw:0});
   g.giveItem('sword');g.giveItem('chalice');
   const use=aim(s,{x:171.5,y:.69,z:196.5});
@@ -196,6 +199,7 @@ test('trail bearing follows the next floor segment, then helps with the pickup',
   assert.equal(atFeet.id,'yellow-key');g.use(atFeet);assert.equal(g.held.id,'yellow-key');
 }));
 test('close reach respects aim, occlusion and an intentional swap',run((s,g)=>{
+  g.multiCarry=false;
   g.newAdventure(1);
   s.teleport({x:171.5,y:.03,z:242.7,yaw:0});
   assert.notEqual(aim(s,{x:171.5,y:1.65,z:245})?.id,'sword');
@@ -315,6 +319,7 @@ test('walk seeded quests from spawn to victory using only the trail, movement an
       }
       if(goal.id===g.ladder.wallId){assert.match(g.recover(),/folded and recovered/);continue;}
       const item=g.items[goal.id],box=s.geometry.boxes.find(b=>b.id===goal.id);
+      if(box?.kind==='L'&&g.ladder.state==='packed')assert.ok(g.selectSlot(g.ladder.slot));
       const point=item?{...item.position,y:item.position.y+.24}:{x:box.x+box.w/2,y:box.y+Math.min(1,box.height*.6),z:box.z+box.d/2};
       const target=aim(s,point);
       assert.equal(target?.id,goal.id,JSON.stringify([seed,s.position,point,goal,target]));

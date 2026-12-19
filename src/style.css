@@ -103,16 +103,6 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 .settings-columns{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-bottom:15px}
 #settings h3{font:22px Georgia,serif;color:#ecd599;margin:0}
 .way-settings{padding-right:30px;border-right:1px solid #efd08830}
-.castle-practice{border-top:1px solid #efd08830;padding-top:18px;margin-top:21px}
-.castle-practice p{margin-top:8px}
-#castle-jumps{display:grid;gap:6px}
-#castle-jumps button{display:flex;align-items:center;gap:11px}
-#castle-jumps button:before{content:"";width:.65em;height:.65em;background:var(--castle);border:1px solid #d5bd91;transform:rotate(45deg)}
-#castle-jumps button:after{content:"›";margin-left:auto;color:var(--gold)}
-#jump-black{--castle:#20192b}
-#jump-white{--castle:#ecf2fc}
-#jump-yellow{--castle:#f5c462}
-#jump-note:empty{display:none}
 .settings-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
 #settings .settings-title h2{margin:0}
 #settings-back{padding:8px 24px;text-align:center}
@@ -122,15 +112,12 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
   #settings .panel label{margin:11px 0}
   #settings .panel input[type=range]{margin-top:10px}
   #settings h2{margin-bottom:15px}
-  .castle-practice{padding-top:14px;margin-top:16px}
-  #castle-jumps button{padding:10px 14px}
 }
 @media(max-height:700px) and (min-width:746px){
   #settings .panel{padding:14px 22px;max-height:95vh}
   #settings .panel>p{display:none}
   #settings h2{margin:0 0 10px;font-size:27px}
   #settings .panel label{margin:9px 0}
-  #castle-jumps button{padding:8px 14px}
 }
 @media(max-width:745px){
   .settings-columns{grid-template-columns:1fr;gap:24px}
@@ -179,18 +166,18 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 #danger[data-state=bat]{background:#251537e8;border-color:#d7a1ff9c;color:#eed6ff}
 #danger[data-state=caught]{inset:0;transform:none;max-width:none;background:radial-gradient(ellipse at center,#370e03d9,#110604);display:grid;place-items:center;font:38px Georgia,serif;color:#ffe6c0}
 #coordinates{color:#e4c689}
-#gate-strip{display:flex;gap:6px;margin:12px 0 16px}
-#gate-strip span{flex:1;background:#152126;border:1px solid #90a6ac46;color:#becace;padding:8px 2px;text-align:center;font-size:12px}
-#gate-strip span[data-open=true]{color:#fee0a2;background:#d4a34019;border-color:#d4a34080}
-#pause-reason{font-size:13px;color:#c2cacc}
-#stars-info{font-size:13px;color:#aee3f0}
-#pause .panel{width:472px}
-#pause .panel>button{margin-top:7px}
-@media(max-height:760px){
-  #pause .panel{padding:20px 26px}
-  #pause .panel>button{margin-top:5px;padding:8px 14px}
-  #pause .panel p,#pause .panel h2,#gate-strip{margin:6px 0 9px}
+#celebration{
+  position:fixed;inset:0;z-index:10;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,transparent 31%,#13090641 69%,#070911bd),
+    linear-gradient(transparent 63%,#0b09068f);
 }
+#skip-ceremony{position:absolute;bottom:18px;right:20px;background:#0a151c9c;color:#f2dfb8;border-color:#e7ce9061}
+#skip-ceremony:hover{background:#231e18}
+#acclaim{position:absolute;left:0;bottom:11%;width:100%;text-align:center;opacity:0;text-shadow:0 2px 6px #110800,0 0 23px #140905}
+#acclaim h2{margin:5px auto;color:#fff3d0;font:normal clamp(22px,min(5vw,6.4vh),68px)/1.1 Georgia,serif;letter-spacing:.025em}
+#acclaim div{display:flex;align-items:center;justify-content:center;gap:14px;color:#ffdf8c;font:24px Georgia,serif}
+#acclaim div:before,#acclaim div:after{content:'';height:1px;width:min(11vw,130px);background:linear-gradient(90deg,transparent,#ffe2a0)}
+#acclaim div:after{transform:rotate(180deg)}
 #victory{
   justify-content:flex-end;padding-right:7vw;backdrop-filter:none;
   background:linear-gradient(90deg,#10090424 20%,#120b0336 48%,#0c1119dc 100%);
@@ -205,6 +192,13 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 #victory #record{margin:8px auto 21px;color:#ffe3a4;letter-spacing:.04em}
 #victory #record:empty{display:none}
 #victory #extra{padding:17px 0 6px;border-top:1px solid #efd19745}
+@media(max-height:760px){
+  #victory .panel{padding:16px 24px}
+  #victory #laurel{font-size:28px;margin-bottom:4px}
+  #victory h2,#victory #record,#victory p{margin:6px auto 9px}
+  #victory #extra{padding:10px 0 0}
+  #victory .panel>button{padding:9px 13px;margin-top:7px}
+}
 #score,#run-info,#coordinates,#continue-info{overflow-wrap:anywhere}
 @media(max-width:940px){
   #victory{justify-content:center;padding:17px}
@@ -317,6 +311,31 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 /* Keep the hand action readable even if the player hides the legend. */
 .hand{display:flex;justify-content:center;align-items:center;gap:.7em;margin-top:5px}
 #inventory{margin:0}
+#carry-help{margin:-5px 0 15px;line-height:1.45}
+.gear{min-width:0}
+#belt{width:max-content;margin-top:7px;font-size:clamp(11px,.84vw,17px)}
+#slots{display:flex;gap:.34em}
+#slots button{display:grid;grid-template-columns:auto 1fr;gap:.1em;align-items:center;width:4.45em;height:3.4em;padding:.28em;background:linear-gradient(#20313af2,#0e191ff5);border:1px solid #e8d6a25e;border-radius:.45em;box-shadow:0 2px 6px #0004}
+#slots kbd{align-self:start;border:none;font:600 1em/1.2 "Segoe UI",sans-serif;padding:0;color:#ddd9c9}
+#slots svg{width:100%;filter:drop-shadow(0 1px 1px #000a)}
+#slots [data-item=black-key] svg{filter:drop-shadow(1px 0 .5px #ddd7ff) drop-shadow(-1px 0 .5px #ddd7ff)}
+#slots [aria-pressed=true]{background:linear-gradient(#73552b,#302714);border-color:#ffdf88;box-shadow:inset 0 -3px #ffdb79,0 1px 10px #0006}
+#slots [aria-pressed=true] kbd,#slots button:enabled:hover kbd{color:#ffdf88}
+#slots button:enabled:hover{border-color:#ffe5a4}
+#slots button:disabled{cursor:default;opacity:.8}
+#slots [data-item=""]{background:#0e191fa8;border-style:dashed}
+#switch-help{margin-top:.35em;color:#fff6db;text-align:center;letter-spacing:.06em}
+@media(max-width:970px){
+  #slots button{width:3.5em;height:3.2em;display:block;position:relative}
+  #slots svg{width:2.1em;margin-left:.5em}
+  #slots kbd{position:absolute;top:.1em;left:.2em;font-size:10px}
+}
+@media(max-width:820px){
+  #belt{position:fixed;top:clamp(100px,22vh,155px);left:12px}
+  #slots{display:grid;grid-template-columns:repeat(2,auto)}
+  #switch-help{display:none}
+}
+@media(max-height:540px){#belt{margin-top:2px}.gear .wordmark{display:none}}
 #drop-item{display:inline-flex;align-items:center;gap:.48em;padding:.18em .65em .18em .25em;border:1px solid #ead094a8;background:#101b21ec;font-size:clamp(13px,.9vw,20px);font-weight:600;color:#ffe4aa}
 #drop-item:hover{background:#443420}
 #drop-item kbd,.controller-layout kbd,#play-help kbd,.pad-help kbd{
@@ -359,7 +378,7 @@ body:has(#play-help[hidden]) #wayfinding{bottom:16px}
 #pad-diagram .pressed{stroke:white!important;stroke-width:2;filter:drop-shadow(0 0 4px #fbd37e);fill:#dbaf61}
 #pad-diagram [id^=stick-].moving circle{stroke:#7bffdf;fill:#106b66}
 #pad-diagram [id^=stick-].moving text{fill:white}
-#control-layout[open] ~ .pad-help,.using-pad #keyboard-play,.using-pad [data-key=KeyG],.using-pad span[data-keyboard-only]{display:none}
+#control-layout[open] ~ .pad-help,.using-pad [data-key=KeyG],.using-pad span[data-keyboard-only]{display:none}
 #settings-fullscreen{display:flex;align-items:center;gap:9px;padding:7px 13px;font-size:14px}
 .menu-display{position:fixed;top:20px;right:26px;display:flex;gap:14px;align-items:center}
 .menu-display span{font-size:12px;color:#f2e9cf;text-shadow:0 1px 4px #000,0 1px 6px #000}
@@ -369,10 +388,6 @@ body:has(#play-help[hidden]) #wayfinding{bottom:16px}
 #screen-note{position:fixed;left:50%;transform:translateX(-50%);bottom:15%;padding:12px 18px;background:#0c171f;color:#ffe3a7;border:1px solid #c8ae6e;z-index:21;pointer-events:none}
 .hud-menu{justify-self:end;display:flex;gap:7px}
 #leave-screen{font-size:clamp(12px,.82vw,18px);padding:6px 10px}
-#pause .panel{padding-block:20px}
-#pause .panel>button{padding:9px 14px}
-#pause-drop{color:var(--gold);border-color:#dab77588}
-#pause .panel h2,#pause .panel p,#gate-strip{margin:6px 0 10px}
 @media(max-width:1140px){
   #play-help{gap:.55em .85em}
   #play-help i{display:none}

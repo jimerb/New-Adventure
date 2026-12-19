@@ -19,12 +19,17 @@ const START = {
   'white-key':{x:230.5,y:0,z:244}, 'black-key':{x:231,y:0,z:222},
 };
 const copy=o=>JSON.parse(JSON.stringify(o));
+export const SLOT_COUNT=4;
+const carried=item=>item?.state==='held'||item?.state==='packed';
+// Pre-belt saves only recorded a single held item.
+const slotOf=item=>item.slot??1;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
 const itemPoints=item=>(item.id==='sword'?[.24,.64,1.12]:item.id==='ladder'?[.24,.64]:[.24]).map(y=>({...item.position,y:item.position.y+y}));
 export class Interactions {
+  multiCarry=true;
   constructor(sim) { this.sim=sim;this.magnet=new MagnetPull(this);this.reset(); }
-  emit(sound,text){this.events.push({sound,text});}
+  emit(sound,text,source){this.events.push({sound,text,source});}
   strike(){if(!scareBat(this))attack(this);}
   newAdventure(seed,mode='adventure'){
     seed=String(seed).trim().slice(0,40)||'1';
@@ -44,6 +49,37 @@ export class Interactions {
     for(const id of Object.keys(this.gates))this.sim.setGate(id,false);
   }
   get held() { return Object.values(this.items).find(i=>i.state==='held')??null; }
+  has(id){return carried(this.items[id]);}
+  get slots(){
+    const slots=Array(SLOT_COUNT).fill(null);
+    for(const item of Object.values(this.items))if(carried(item))slots[slotOf(item)-1]=item.id;
+    return slots;
+  }
+  get willSwap(){return this.held&&(!this.multiCarry||!this.slots.includes(null));}
+  selectSlot(slot){
+    if(this.climb||this.run?.caught)return false;
+    const item=this.items[this.slots[slot-1]];
+    if(!item||item.state==='held')return false;
+    const old=this.held;
+    old.slot=slotOf(old);old.state='packed';
+    item.state='held';this.preview=null;
+    return true;
+  }
+  cycleSlot(direction){
+    const current=this.held;
+    if(!current)return false;
+    for(let i=1;i<SLOT_COUNT;i++){
+      const slot=(slotOf(current)-1+direction*i+SLOT_COUNT)%SLOT_COUNT+1;
+      if(this.selectSlot(slot))return true;
+    }
+    return false;
+  }
+  // Keep other items in their numbered slots through drops, captures and locks.
+  release(item,state){
+    if(item.state==='held')this.cycleSlot(1);
+    delete item.slot;item.state=state;this.preview=null;
+    if(!this.multiCarry&&this.held&&!Object.values(this.items).some(i=>i.state==='packed'))this.held.slot=1;
+  }
   get ladder() { return this.items.ladder; }
   itemPosition(id){if(this.items[id]?.state==='bat'){const b=this.run.bat;return {x:b.x,y:b.y-.72,z:b.z};}return this.magnet.flight?.id===id?this.magnet.flight.position:this.items[id]?.position;}
   landingSpots(id,{drop=false}={}) {
@@ -68,22 +104,27 @@ export class Interactions {
     if(this.climb)return 'Finish the ladder crossing before moving equipment.';
     if(!this.sim.grounded)return 'Stand on safe footing before moving equipment.';
     if(this.held?.id===id)return `Already carrying ${ITEM_DEFS[id].name}.`;
+    if(item.state==='packed'){
+      return this.selectSlot(item.slot)?'Equipped '+ITEM_DEFS[id].name+'.':'Unable to switch right now.';
+    }
     return this.#take(item,`Moved ${ITEM_DEFS[id].name} to your hand. No copy created.`);
   }
   #take(item,message) {
     const id=item.id;
     // Find somewhere for the old item before making any ownership changes.
-    const old=this.held;
+    const old=this.willSwap?this.held:null;
+    const slot=old?slotOf(old):this.slots.indexOf(null)+1;
     if(old&&!this.sim.grounded)return 'Land on solid ground to swap items.';
     const spot=old?this.landingSpots(old.id,{drop:true})[0]:null;
     if(old&&!spot)return 'No clear floor for a swap. Take a step back and try again.';
     this.magnet.clear();
     if(this.run?.lastDrop===id)delete this.run.lastDrop;
     cancelBat(this,id);
-    if(old){old.state='loose';old.position=spot;}
+    if(old){delete old.slot;old.state='loose';old.position=spot;}
+    else if(this.held){const current=this.held;current.slot=slotOf(current);current.state='packed';}
     if(item.state==='seated')this.reclaimedKeys.push(id);
     if(item.state==='returned')this.won=false;
-    item.state='held';delete item.position;delete item.wallId;delete item.gateId;this.preview=null;
+    item.state='held';item.slot=slot;delete item.position;delete item.wallId;delete item.gateId;this.preview=null;
     return old?message+' '+ITEM_DEFS[old.id].name+' dropped '+this.dropDirection(old)+'.':message;
   }
   dropDirection(item) {
@@ -120,7 +161,7 @@ export class Interactions {
     const hit=this.sim.aim(origin,direction), candidates=[];
     const held=this.held?.id,player=this.sim.position;
     const placingLadder=held==='ladder'&&hit?.box?.kind==='L';
-    const itemTarget=(id,distance)=>({type:'item',id,distance,label:`E · Take ${ITEM_DEFS[id].name}${held?' and drop '+ITEM_DEFS[held].name:''}`});
+    const itemTarget=(id,distance)=>({type:'item',id,distance,label:`E · Take ${ITEM_DEFS[id].name}${this.willSwap?' and drop '+ITEM_DEFS[held].name:''}`});
     let nearby=null;
     const sphere=(point,r)=>{
       const v={x:point.x-origin.x,y:point.y-origin.y,z:point.z-origin.z};
@@ -169,17 +210,18 @@ export class Interactions {
       } else if(['G','S'].includes(b.kind))label=this.gates[b.id]?'Passage open':`E · Open ${b.title} with ${ITEM_DEFS[b.requires].name}`;
       else if(b.id==='home-pedestal')label=this.won?'Chalice returned · kingdom restored':'E · Place chalice on return pedestal';
       else if(b.kind==='F')label='Full wall · ladder cannot attach';
-      else if(b.kind==='L')label=b.id===this.ladder.wallId?ladderHint??'Move closer to the ladder to climb or fold it.':'Approved ladder wall · bring the folding ladder';
+      else if(b.kind==='L')label=b.id===this.ladder.wallId?ladderHint??'Move closer to the ladder to climb or fold it.':
+        this.has('ladder')?'Select the ladder · Slot '+this.ladder.slot:'Approved ladder wall · bring the folding ladder';
       const boxTarget={type:'box',id:b.id,box:b,distance:hit.distance,label};
       // A loose item's generous pickup radius can overlap an intended use
       // of the object in hand. A direct match on stonework wins that tie.
-      if(placingLadder||held&&(held===b.requires||held==='chalice'&&b.id==='home-pedestal'))return boxTarget;
+      if(placingLadder||this.has(b.requires)||b.id==='home-pedestal'&&this.has('chalice'))return boxTarget;
       candidates.push(boxTarget);
     }
     const aimed=candidates.sort((a,b)=>a.distance-b.distance)[0];
     const target=nearby&&(!aimed||aimed.box?.kind==='F')?nearby:aimed;
     if(ladderHint&&(!target||target.box?.kind==='F'))return {type:'hint',label:this.recoveryHint()};
-    if(held==='magnet'&&target?.type!=='item'&&!(this.ladder.wallId&&target?.id===this.ladder.wallId))return {type:'magnet',label:this.magnet.flight?'Drawing '+ITEM_DEFS[this.magnet.flight.id].name:'Magnet active · face a loose object to draw it closer'};
+    if(held==='magnet'&&target?.type!=='item'&&target?.box?.kind!=='L'&&!(this.ladder.wallId&&target?.id===this.ladder.wallId))return {type:'magnet',label:this.magnet.flight?'Drawing '+ITEM_DEFS[this.magnet.flight.id].name:'Magnet active · face a loose object to draw it closer'};
     return target??null;
   }
   pickup(id) {
@@ -196,7 +238,7 @@ export class Interactions {
     if(!this.sim.grounded)return 'Stand on safe footing to put down an item.';
     const item=this.held,spot=this.landingSpots(item.id,{drop:true})[0];
     if(!spot)return 'No clear floor nearby. Take a step back and try again.';
-    item.state='loose';item.position=spot;return `Put down ${ITEM_DEFS[item.id].name} ${this.dropDirection(item)}.`;
+    this.release(item,'loose');item.position=spot;return `Put down ${ITEM_DEFS[item.id].name} ${this.dropDirection(item)}.`;
   }
   validLoose(p,except,items=this.items,gates=this.gates) {
     if(!p||!['x','y','z'].every(k=>Number.isFinite(p[k])))return false;
@@ -210,14 +252,15 @@ export class Interactions {
     return Object.values(items).every(i=>i.id===except||i.state!=='loose'||dist(i.position,p)>.65);
   }
   deploy(id) {
+    if(this.ladder.state==='packed')return 'Select the ladder in slot '+this.ladder.slot+' first.';
     if(this.climb||this.held?.id!=='ladder')return 'Carry the folded ladder first.';
     const b=this.wall(id),path=this.ladderPath(id);
     if(!b||!this.sim.grounded||!this.pathClear(path))return 'Ladder placement needs a clear approved wall and both landings.';
     const p=this.sim.position,near=path.reduce((a,q)=>dist(q,p)<dist(a,p)?q:a,path[0]);
     if(dist(near,p)>2.8)return 'Move beside the highlighted ladder position.';
     if(Object.values(this.items).some(i=>i.state==='loose'&&path.some(q=>Math.hypot(q.x-i.position.x,q.z-i.position.z)<.6)))return 'Move loose items away from the ladder landings.';
-    this.ladder.state='deployed';this.ladder.wallId=id;this.preview=null;
-    return 'Ladder deployed. W to climb · S to reverse · R to fold and swap.';
+    this.release(this.ladder,'deployed');this.ladder.wallId=id;
+    return 'Ladder deployed. W to climb · S to reverse · R to fold and take.';
   }
   startClimb() {
     if(this.climb)return 'Already climbing.';
@@ -256,7 +299,7 @@ export class Interactions {
     return true;
   }
   recoveryHint() {
-    return this.held?'R · Take ladder and drop '+ITEM_DEFS[this.held.id].name:'R · Fold and take ladder';
+    return this.willSwap?'R · Take ladder and drop '+ITEM_DEFS[this.held.id].name:'R · Fold and take ladder';
   }
   recover() {
     if(this.climb)return 'The ladder is occupied. Finish climbing before folding it.';
@@ -270,22 +313,22 @@ export class Interactions {
     if(this.climb)return 'W advances; S reverses. Finish the climb to interact.';
     if(!target)return 'Aim at an item, gate, ladder wall, or return pedestal.';
     if(target.type==='hint')return target.label;
-    if(target.type==='magnet')return 'The magnet pulls automatically. Aim at a settled item and press E to swap.';
+    if(target.type==='magnet')return 'The magnet pulls automatically. Aim at a settled item and press E to take it.';
     if(target.type==='item')return this.pickup(target.id);
     if(target.type==='ladder')return this.startClimb();
     const b=target.box;if(!b)return 'Move closer.';
     if(b.kind==='L')return b.id===this.ladder.wallId?target.label:this.deploy(b.id);
     if(['G','S'].includes(b.kind)) {
-      if(this.held?.id!==b.requires)return `This passage needs ${ITEM_DEFS[b.requires].name}.`;
+      if(!this.has(b.requires))return `This passage needs ${ITEM_DEFS[b.requires].name}.`;
       if(b.kind==='S'){this.gates[b.id]=true;this.sim.setGate(b.id,true);return 'The seal opens. You keep the Magic Dot; the chamber stays accessible.';}
-      const item=this.held;item.state='seated';item.gateId=b.id;this.gates[b.id]=true;this.sim.setGate(b.id,true);
+      const item=this.items[b.requires];this.release(item,'seated');item.gateId=b.id;this.gates[b.id]=true;this.sim.setGate(b.id,true);
       this.reclaimedKeys=this.reclaimedKeys.filter(id=>id!==item.id);
       return `${b.title} opened. ${ITEM_DEFS[b.requires].name} stays in the opening; the passage stays clear.`;
     }
     if(b.id==='home-pedestal') {
       if(this.won)return 'The chalice is home. You can continue exploring.';
-      if(this.held?.id!=='chalice')return 'Carry the chalice here and press E to place it.';
-      this.held.state='returned';this.won=true;return 'The chalice is home! The kingdom is restored. Continue exploring or return to the menu.';
+      if(!this.has('chalice'))return 'Carry the chalice here and press E to place it.';
+      this.release(this.items.chalice,'returned');this.won=true;return 'The chalice is home! The kingdom is restored. Continue exploring or return to the menu.';
     }
     return b.kind==='F'?'The folding ladder only attaches to marked half walls.':b.title??'Stonework';
   }
@@ -294,11 +337,17 @@ export class Interactions {
     if(!s||!s.items||!s.gates||typeof s.won!=='boolean')return false;
     const gates=this.sim.geometry.boxes.filter(b=>b.dynamic);
     const reclaimed=s.reclaimedKeys??[];
-    if(!Array.isArray(reclaimed)||new Set(reclaimed).size!==reclaimed.length||reclaimed.some(id=>!gates.some(b=>b.kind==='G'&&b.requires===id&&s.gates[b.id])||!['held','loose'].includes(s.items[id]?.state)))return false;
+    if(!Array.isArray(reclaimed)||new Set(reclaimed).size!==reclaimed.length||reclaimed.some(id=>!gates.some(b=>b.kind==='G'&&b.requires===id&&s.gates[b.id])||!['held','packed','loose'].includes(s.items[id]?.state)))return false;
     if(Object.keys(s.items).sort().join()!==Object.keys(ITEM_DEFS).sort().join()||Object.keys(s.gates).sort().join()!==gates.map(b=>b.id).sort().join()||gates.some(b=>typeof s.gates[b.id]!=='boolean'))return false;
     let held=0;
+    const slots=new Set();
     for(const [id,item] of Object.entries(s.items)) {
-      if(!item||item.id!==id||!['bat','loose','held','deployed','seated','returned'].includes(item.state))return false;
+      if(!item||item.id!==id||!['bat','loose','held','packed','deployed','seated','returned'].includes(item.state))return false;
+      if(carried(item)){
+        const slot=item.slot===undefined&&item.state==='held'?1:item.slot;
+        if(!Number.isInteger(slot)||slot<1||slot>SLOT_COUNT||slots.has(slot))return false;
+        slots.add(slot);
+      }else if(item.slot!==undefined)return false;
       if(item.state==='held')held++;
       if(item.state==='loose'&&!this.validLoose(item.position,id,s.items,s.gates))return false;
       if(item.state!=='loose'&&item.position!==undefined)return false;
@@ -308,7 +357,7 @@ export class Interactions {
       if(item.state!=='seated'&&item.gateId!==undefined)return false;
       if(item.state==='returned'&&id!=='chalice')return false;
     }
-    return held<=1&&validRun(this.sim,s.run,s)&&gates.filter(b=>b.kind==='G').every(b=>s.gates[b.id]===(s.items[b.requires].state==='seated'||reclaimed.includes(b.requires)))&&s.won===(s.items.chalice.state==='returned');
+    return held===(slots.size?1:0)&&validRun(this.sim,s.run,s)&&gates.filter(b=>b.kind==='G').every(b=>s.gates[b.id]===(s.items[b.requires].state==='seated'||reclaimed.includes(b.requires)))&&s.won===(s.items.chalice.state==='returned');
   }
   restore(s) {if(!this.validSnapshot(s))return false;this.events=[];this.run=s.run?restoreCombat(copy(s.run)):null;this.items=copy(s.items);this.gates={...s.gates};this.won=s.won;this.reclaimedKeys=[...(s.reclaimedKeys??[])];this.magnet.clear();this.climb=null;this.preview=null;for(const [id,open] of Object.entries(this.gates))this.sim.setGate(id,open);return true;}
 }
