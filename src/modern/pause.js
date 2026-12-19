@@ -1,7 +1,7 @@
 import {CASTLES} from './wayfinding.js';
 import {DENS,hearts} from './encounters.js';
 import {STARS,completed,lanternReach} from './starlight.js';
-import {menuNeighbor} from './gamepad.js';
+import {focusNeighbor} from './gamepad.js';
 import dragonSheet from '../../documentation/Adventure-Art-Assets/Characters/dragon-reference.png';
 
 const $=id=>document.getElementById(id);
@@ -56,14 +56,14 @@ function starRoom(star){
 // Construct the art once. Only game state changes when a panel opens.
 // Quest seeds are player input and are always written as text in main.js.
 export function questPanel(){
-  for(const panel of [$('pause'),$('travel')]){
+  for(const panel of [$('pause'),$('travel'),$('tools')]){
     panel.addEventListener('keydown',event=>{
       if(event.altKey||event.ctrlKey||event.metaKey)return;
       const direction=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(event.key);
       if(direction<0)return;
       event.preventDefault();
-      const ids=Array.from(panel.querySelectorAll('button:enabled:not([hidden])'),button=>button.id);
-      $(menuNeighbor(ids,event.target.id,direction%2?1:-1,direction>=2)).focus();
+      const items=Array.from(panel.querySelectorAll('button:enabled:not([hidden])'));
+      focusNeighbor(panel,items,event.target,direction%2?1:-1,direction>=2);
     });
   }
   $('castle-jumps').innerHTML=gates.map(gateButton).join('');

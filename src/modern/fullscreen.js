@@ -19,7 +19,6 @@ export function fullscreen(){
       const key=document.createElement('kbd');key.textContent='F10';
       el.append(' ',key);
     }
-    document.getElementById('leave-screen').hidden=!full;
     note.hidden=true;
   }
   async function toggle(){

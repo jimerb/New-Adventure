@@ -110,6 +110,8 @@ export function controls(storage,press,onDisconnect){
       }
     }else if(mode==='classic'){
       if(tapped(9)||tapped(1))document.getElementById('classic-back').click();
+    }else if(mode==='tools'&&tapped(9)){
+      press('KeyG');
     }else if(tapped(9)){
       press('Escape');
     }else if(tapped(8)&&['play','pause','map','menu'].includes(mode)){

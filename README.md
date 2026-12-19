@@ -41,7 +41,9 @@ Castle direction signs are on by default. You can turn them off in **Settings �
 
 **Floor trail → Optional · lantern stars** leads to the Blue, Purple and Orange rooms underground. Walk near a floating star to collect it without using an item slot. Finding all three extends the lantern's reach from 13 to 22 metres.
 
-Choose **Dragon practice** on the title screen to face any dragon with the sword. Pause for a rematch or switch opponents. Practice leaves your saved quest alone.
+Choose **Dragon practice** on the title screen to face any dragon with the sword. Practice leaves your saved quest alone.
+
+Open **Give item** from Pause, the map or **G**. Select a picture to equip the original item. You can choose several before resuming. The gold border marks the item in your hand. With a full belt, a new item drops the one in your hand. Use the arrow keys and **Enter** or the D-pad and **A** to choose. **G** or the controller **Menu** button resumes play. **Esc** or **B** goes back.
 
 During a fight, hearts are yours and diamonds belong to the dragon. **Sidestep a bite** when the jaws open, or strike just before the snap to parry. **Jump a stomp** as the red bar fills, or back out of the ring. A missed attack leaves a green opening. Face the dragon and use **F**, **left click** or **RT** to deal double damage. You can also run past. Blue sparks mean the scales blocked your swing.
 
@@ -57,7 +59,7 @@ The bat warns before it takes a loose item. Press F to repel it, or follow the v
 
 If the browser declines mouse capture, moving the mouse still turns the view. Move to an edge to keep turning, then pull back to stop. Hold **Alt** to move the free pointer without turning. The arrow keys also work.
 
-Select **Full screen** from the title, Pause or Settings. Press **F10** again or pause and choose **Exit full screen**. Some embedded browsers restrict full screen, mouse capture or controllers. In that case open the [game in a desktop browser](http://127.0.0.1:5173/). A click or keypress may be needed to start browser audio.
+During play, the button beside **Pause** shows **Full screen** or **Exit full screen**. Press **F10** to switch between them. You can also toggle full screen from the title, Pause or Settings. Some embedded browsers restrict full screen, mouse capture or controllers. In that case open the [game in a desktop browser](http://127.0.0.1:5173/). A click or keypress may be needed to start browser audio.
 
 ## Saves and practice
 

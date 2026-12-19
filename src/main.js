@@ -9,6 +9,7 @@ import {mouseControls,mouseLook,rotateView,stickLook} from './modern/look.js';
 import {fullscreen} from './modern/fullscreen.js';
 import {DENS,hearts,dragonHealth,fighting,opening,canParry,inReach,STOMP_RADIUS,CONTACT} from './modern/encounters.js';
 import {questPanel} from './modern/pause.js';
+import {itemPicker} from './modern/item-picker.js';
 import mapData from '../documentation/deliverables/adventure-map.json';
 import { buildWorld, ENTRIES } from './modern/world.js';
 import { createSimulation, STEP } from './modern/simulation.js';
@@ -73,7 +74,6 @@ function show(panel) {
   else updateHand();
   if(panel==='pause'||panel==='travel'){
     const r=sim.game.run;
-    $('rematch').hidden=!training;
     $('run-info').textContent=r?(beforePractice?'Practice · ':'')+challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r):locationName();
     $('pause-reason').textContent=temporarySave?temporaryNote:'';
     progress(sim.game,panel);
@@ -171,7 +171,11 @@ function openMap(){
   document.querySelector('.atlas-controls').scrollTop=0;
   mapPage('local');
 }
-function closeMap(){if(mapReturn==='play'){play();return;}mode=mapReturn;show(mode);draw();}
+function closeMap(){
+  if(mapReturn==='play'){play();return;}
+  if(mapReturn==='menu'){toMenu();return;}
+  mode=mapReturn;show(mode);draw();
+}
 function openSettings() {
   settingsReturn=mode==='menu'?'menu':'pause';
   if(active)pause();
@@ -304,7 +308,7 @@ function updateAim(now) {
   const direction=view.direction();lookTarget=sim.game.target(view.camera.position,direction);
   updateHand();
   const g=sim.game,r=g.run,goal=r?objective(g):null;
-  setText('objective',training?'Dragon practice · Pause for a rematch':bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
+  setText('objective',training?'Dragon practice':bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
   const danger=$('danger');
   const i=g.won?-1:r?.dragons.findIndex(fighting)??-1;
   updateDuel(r,i);
@@ -387,7 +391,7 @@ function press(code){
   if(code==='Escape'){
     if(active)pause();
     else if(mode==='map')closeMap();
-    else if(mode==='tools'){mode='pause';show('pause');}
+    else if(mode==='tools')$('tools-back').click();
     else if(mode==='settings'&&$('control-layout').open)$('show-layout').click();
     else if(mode==='settings')$('settings-back').click();
     else if(mode==='setup')$('setup-back').click();
@@ -398,6 +402,7 @@ function press(code){
   }
   if(code==='KeyM'&&mode==='menu'){$('menu-map').click();return;}
   if(code==='KeyM'&&['play','pause','map'].includes(mode)){mode==='map'?closeMap():openMap();return;}
+  if(code==='KeyG'&&mode==='tools'){play();return;}
   if(code==='KeyG'&&['play','pause','map'].includes(mode)){openTools();return;}
   if(!active||mode==='tour'||sim.game.run?.caught)return;
   const slot=/^(?:Digit|Numpad)([1-4])$/.exec(code);
@@ -519,7 +524,7 @@ function openPractice(){
   $('fight').focus();
 }
 for(const option of $('difficulty').options)$('practice-mode').add(option.cloneNode(true));
-$('practice-button').onclick=$('rematch').onclick=openPractice;
+$('practice-button').onclick=openPractice;
 $('practice-back').onclick=toMenu;
 $('fight').onclick=()=>{
   beginPractice(checkpoint(),true);training=true;
@@ -547,19 +552,29 @@ for(const [id,castle] of Object.entries(CASTLES)){
     announce('Practice · '+castle.name+' entrance',false);
   };
 }
+let toolsReturn='pause';
+const picker=itemPicker(id=>{
+  const backup=checkpoint(),old=sim.game.held;
+  const result=sim.game.giveItem(id);
+  if(sim.game.held!==old){
+    beginPractice(backup,true);
+    draw(true);
+  }
+  return result;
+});
 function openTools(){
+  toolsReturn=mode==='map'?'map':'pause';
   if(active)pause();
   stopLoop();mode='tools';show('tools');
-  $('tool-result').textContent='Moves the original item into your hand.'+(sim.game.willSwap?' A new item replaces the selected one.':'')+(sim.game.run?' This starts practice. Your saved quest stays intact.':'');
+  picker.open(sim.game);
 }
 $('pause-tools').onclick=openTools;$('map-tools').onclick=openTools;
-for(const [id,definition] of Object.entries(ITEM_DEFS))$('give-item').add(new Option(definition.name,id));
-$('give').onclick=()=>{
-  const backup=checkpoint(),old=sim.game.held,result=sim.game.giveItem($('give-item').value);
-  if(sim.game.held!==old)beginPractice(backup);
-  save();draw(true);$('tool-result').textContent=result;
+$('tools-back').onclick=()=>{
+  mode=toolsReturn;
+  show(mode==='map'?'map-panel':'pause');
+  if(mode==='map')refreshMap();
+  $(mode+'-tools').focus();
 };
-$('tools-back').onclick=()=>{mode='pause';show('pause');};
 $('tools-resume').onclick=play;
 $('menu-map').onclick=openMap;$('pause-map').onclick=openMap;$('map-back').onclick=closeMap;
 $('settings-button').onclick=openSettings;$('pause-settings').onclick=openSettings;

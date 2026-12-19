@@ -57,9 +57,6 @@ select{display:block;width:100%;background:#25373d;border:1px solid #82918a;colo
 #compass-needle{transform-origin:32px 32px}
 #compass-heading{display:block;margin-top:4px;letter-spacing:1px}
 
-#tools .muted{margin:18px 0 0;font-size:12px}
-#tool-result{min-height:66px}
-
 #settings .panel{max-height:90vh;overflow:auto}
 
 :root{--gold:#f3d490;--soft:#d2c7af;--night:#10171c}
@@ -392,7 +389,7 @@ body:has(#play-help[hidden]) #wayfinding{bottom:16px}
   #play-help{gap:.55em .85em}
   #play-help i{display:none}
   .hud-menu{flex-direction:column;align-items:flex-end}
-  body:has(#leave-screen:not([hidden])) #compass{top:105px}
+  #compass{top:105px}
 }
 @media(min-width:746px) and (max-height:825px){
   #settings .panel{max-height:95vh}
@@ -428,7 +425,7 @@ body:has(#play-help[hidden]) #wayfinding{bottom:16px}
   .hand{justify-content:flex-start}
   #hud{padding:10px;grid-template-columns:1fr 1fr 112px}
   #pause-button{padding:7px 10px}
-  #compass{right:15px;top:54px}
+  #compass{right:15px;top:92px}
   #compass,#compass svg{width:46px;height:auto}
   #danger{top:145px}
   .controller-layout{font-size:12px}

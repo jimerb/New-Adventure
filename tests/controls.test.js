@@ -25,21 +25,35 @@ test('Xbox prompts and button events agree even with a remapped keyboard',()=>{
   assert.deepEqual(buttons.slice(0,4),[['Space','A'],['KeyQ','B'],['KeyE','X'],['KeyR','Y']]);
 });
 
-test('pause navigation reaches each castle with or without the rematch action',()=>{
+test('pause navigation reaches each castle from every action',()=>{
   const gates=['jump-yellow','jump-white','jump-black'];
-  for(const extra of [[],['rematch']]){
-    const actions=['resume','pause-map','pause-tools',...extra,'pause-settings','pause-fullscreen','main-menu'];
-    const items=[...actions,...gates];
-    for(const button of actions)assert.equal(menuNeighbor(items,button,1,true),gates[0]);
-    assert.equal(menuNeighbor(items,gates[0],-1,true),'resume');
-    for(const [i,gate] of gates.entries())assert.equal(menuNeighbor(items,gate,1,true),gates[i+1]??'resume');
-    for(const [i,id] of items.entries()){
-      const next=menuNeighbor(items,id,1,false);
-      assert.equal(next,items[(i+1)%items.length]);
-      assert.equal(menuNeighbor(items,next,-1,false),id);
-    }
+  const actions=['resume','pause-map','pause-tools','pause-settings','pause-fullscreen','main-menu'];
+  const items=[...actions,...gates];
+  for(const button of actions)assert.equal(menuNeighbor(items,button,1,true),gates[0]);
+  assert.equal(menuNeighbor(items,gates[0],-1,true),'resume');
+  for(const [i,gate] of gates.entries())assert.equal(menuNeighbor(items,gate,1,true),gates[i+1]??'resume');
+  for(const [i,id] of items.entries()){
+    const next=menuNeighbor(items,id,1,false);
+    assert.equal(next,items[(i+1)%items.length]);
+    assert.equal(menuNeighbor(items,next,-1,false),id);
   }
   assert.equal(menuNeighbor([...gates,'travel-back'],'jump-yellow',-1,true),'travel-back');
+});
+
+test('item picker moves vertically through both layouts and reaches both footer actions',()=>{
+  const ids=['ladder','sword','magnet','dot','yellow','white','black','chalice','tools-back','tools-resume'];
+  for(const columns of [2,4]){
+    const move=(id,delta)=>menuNeighbor(ids,id,delta,false,columns);
+    for(let i=0;i<8-columns;i++){
+      assert.equal(move(ids[i],1),ids[i+columns]);
+      assert.equal(move(ids[i+columns],-1),ids[i]);
+    }
+    assert.equal(move('ladder',-1),'tools-back');
+    assert.equal(move('tools-back',1),'ladder');
+    assert.equal(move('chalice',1),'tools-resume');
+    assert.equal(move('tools-resume',-1),'chalice');
+    assert.equal(menuNeighbor(ids,'tools-resume',1,true,columns),'ladder');
+  }
 });
 
 test('held controls do not repeat or leak between gameplay, pause and atlas',()=>{

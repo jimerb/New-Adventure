@@ -57,13 +57,30 @@ export function gamepadReader(){
 // The action list and the castle row are separate groups on Pause.
 // Keep every button reachable by stepping through, and let a right press
 // cross directly to the gates from any action.
-export function menuNeighbor(ids,current,delta,horizontal){
+export function menuNeighbor(ids,current,delta,horizontal,columns=1){
   const at=ids.indexOf(current),firstGate=ids.indexOf('jump-yellow');
+  const footer=ids.indexOf('tools-back');
+  if(footer>0&&!horizontal){
+    // Each footer button serves its half of the two- or four-column grid.
+    if(at>=footer){
+      const column=at===footer?0:columns-1;
+      return ids[(delta>0?0:footer-columns)+column];
+    }
+    const next=at+delta*columns;
+    if(next>=0&&next<footer)return ids[next];
+    return ids[footer+Number(at%columns>=columns/2)];
+  }
   if(horizontal&&firstGate>0&&ids.includes('resume')){
     if(at<firstGate&&delta>0)return ids[firstGate];
     if(at===firstGate&&delta<0)return 'resume';
   }
   return ids[(at+delta+ids.length)%ids.length];
+}
+
+export function focusNeighbor(panel,items,current,delta,horizontal){
+  const columns=panel.id==='tools'?Number(getComputedStyle(panel.querySelector('#give-item')).getPropertyValue('--columns')):1;
+  const next=menuNeighbor(items.map(item=>item.id),current.id,delta,horizontal,columns);
+  document.getElementById(next).focus({preventScroll:true});
 }
 
 // Up and down move between controls. Left and right edit the selected
@@ -102,9 +119,8 @@ export function menuNavigation(){
     else if(direction>=14&&range){
       delta>0?el.stepUp():el.stepDown();
       el.dispatchEvent(new Event('input',{bubbles:true}));
-    }else if(panel.id==='pause'||panel.id==='travel'){
-      const next=menuNeighbor(items.map(item=>item.id),el.id,delta,direction>=14);
-      focus(document.getElementById(next));
+    }else if(['pause','travel','tools'].includes(panel.id)){
+      focusNeighbor(panel,items,el,delta,direction>=14);
     }else focus(items[(index+delta+items.length)%items.length]);
   };
 }

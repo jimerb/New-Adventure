@@ -1,6 +1,6 @@
 /* The pause screen is a single framed spread. Size the artwork and type
    together so the whole spread fits, even in a short browser window. */
-#pause,#travel{
+#pause,#travel,#tools{
   background:radial-gradient(ellipse,#07101670,#03090dd4);
   backdrop-filter:blur(5px);padding:0;
   font-size:min(1.49vw,2.44vh,32px);
@@ -55,13 +55,13 @@
 #pause-hearts .empty{fill:#120f15;stroke:#cb8c85}
 .quest-body{display:grid;grid-template-columns:16em minmax(0,1fr);gap:2em;margin-top:1.5em}
 .quest-actions{display:grid;align-content:start;gap:.51em}
-.quest-actions button,#travel-back{
+.quest-actions button,#travel-back,.tools-footer button{
   display:flex;align-items:center;gap:.82em;
   padding:0 .95em;height:3.2em;font-size:1em;font-weight:500;letter-spacing:.005em;
   border-color:#aec3c526;background:linear-gradient(105deg,#30424a99,#20313a70);
   color:#f6eedf;
 }
-.quest-actions button:hover,#travel-back:hover{background:#36484b;border-color:var(--brass)}
+.quest-actions button:hover,#travel-back:hover,.tools-footer button:hover{background:#36484b;border-color:var(--brass)}
 .quest-actions svg{flex:none;width:1.25em;height:1.25em;fill:none;stroke:var(--brass);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #pause-fullscreen:before{display:none}
 .quest-panel kbd{
@@ -70,14 +70,14 @@
   font:600 .76em/1.2 'Segoe UI',sans-serif;color:#ebe5d7;
 }
 .using-pad #pause-fullscreen kbd{display:none}
-#resume{
+#resume,#tools-resume{
   background:linear-gradient(115deg,#e7b861,#ffe5a4 57%,#dca650);
   color:#2a2013;border-color:#ffe7aa;box-shadow:inset 0 0 0 .15em #996123,inset 0 0 0 .21em #fff1cb8a;
   font-weight:700;
 }
-#resume:hover{filter:brightness(1.1)}
+#resume:hover,#tools-resume:hover{filter:brightness(1.1)}
 #resume svg{stroke:none}
-#resume kbd{background:#ffeec959;border-color:#8258199e;color:#49310d;box-shadow:0 .1em #7a501f52}
+#resume kbd,#tools-resume kbd{background:#ffeec959;border-color:#8258199e;color:#49310d;box-shadow:0 .1em #7a501f52}
 #main-menu{background:none;border-color:transparent;color:#cec5b3}
 #main-menu:hover{color:#ffe2a2;border-color:var(--line)}
 .quest-status{display:grid;align-content:space-between;gap:1.2em;border-left:1px solid var(--line);padding-left:2em}
@@ -144,8 +144,47 @@
 #travel-back{height:2.6em}
 #travel .quest-label{font:1.8em Georgia,serif;text-transform:none;letter-spacing:0;color:#ffedc5}
 #menu-map kbd{margin-left:3px;padding-block:1px}
+#tools{font-size:min(1.49vw,2.28vh,32px)}
+.carry-count{margin-left:auto;display:grid;text-align:right;gap:.1em}
+#tools-count{font:1.65em Georgia,serif;color:#ffedc5}
+#give-item{
+  --columns:4;
+  display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  gap:.86em;margin:1.3em 0;
+}
+.item-tile{
+  --glow:#be87484a;
+  display:grid;justify-items:center;align-content:center;gap:.26em;
+  height:11.5em;padding:.3em;
+  background:radial-gradient(ellipse at 50% 32%,var(--glow),transparent 63%),linear-gradient(150deg,#26363e,#0c1720 84%);
+  border:1px solid #e6bd7752;
+  box-shadow:inset 0 0 1.2em #07101788,0 .25em .6em #0004;
+}
+#give-sword,#give-white-key{--glow:#98b9dd55}
+#give-magnet{--glow:#ba4c3e50}
+#give-black-key,#give-magic-dot{--glow:#afa5d56b}
+.item-art{height:6.7em;width:100%;filter:drop-shadow(0 .28em .25em #000a)}
+#give-ladder .item-art{width:4em;transform:rotate(14deg)}
+.item-tile span{font:1.26em/1.25 Georgia,serif;color:#fff0d2;text-shadow:0 1px 3px #0009}
+.item-tile small{font-weight:600;font-size:.8em;line-height:1.35;min-height:1.35em;color:#bfcaca}
+.item-tile[data-state=packed]{border-color:#79d4bba8}
+.item-tile[data-state=packed] small{color:#94e4cb}
+.item-tile[aria-pressed=true]{
+  border-color:#fad583;
+  background:radial-gradient(ellipse at 50% 35%,#eaba5766,transparent 67%),linear-gradient(150deg,#433b28,#1b1f20 78%);
+  box-shadow:inset 0 0 0 .14em #473826,inset 0 0 0 .2em #dba862a6,0 .18em .8em #0004;
+}
+.item-tile[aria-pressed=true] small{color:#ffda86}
+.item-tile[aria-pressed=true] small:before{content:"✦ ";color:#ffda86}
+.item-tile:is(:hover,:focus-visible){border-color:#ffde9e;filter:brightness(1.18)}
+.tools-footer{display:flex;align-items:center;gap:.85em;border-top:1px solid var(--line);padding-top:1.2em}
+.tools-footer button{min-width:9em}
+.tools-footer button svg{width:1.1em}
+#tool-result{flex:1;color:#e6d9c1}
+.controller-hint,.using-pad .keyboard-hint{display:none}
+.using-pad .controller-hint{display:inline-block}
 @media(max-aspect-ratio: 11/10){
-  #pause,#travel{font-size:min(3.4vw,1.91vh,24px)}
+  #pause,#travel,#tools{font-size:min(3.4vw,1.91vh,24px)}
   .quest-panel,#travel .quest-panel{width:28em;padding:1.45em 1.2em}
   .quest-crest{display:none}
   .quest-title h2{font-size:1.8em}
@@ -154,7 +193,6 @@
   .quest-body{grid-template-columns:1fr;gap:1em;margin-top:1em}
   .quest-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.48em}
   .quest-actions button{height:2.8em;padding:0 .6em;gap:.52em}
-  .quest-actions #rematch{grid-column:1/-1;grid-row:4;justify-content:center}
   .quest-status{border-left:none;padding-left:0;gap:1em}
   #castle-jumps,#dragon-roster{gap:.4em}
   #castle-jumps button{height:7.4em;padding:.6em .4em}
@@ -168,4 +206,12 @@
   #star-rooms li{gap:.2em}
   #travel .quest-label{font-size:1.45em}
   #travel-back{flex:none}
+  .carry-count{font-size:.86em}
+  #give-item{--columns:2;gap:.65em;margin:1em 0}
+  .item-tile{height:7.45em;gap:.05em}
+  .item-tile span{font-size:1.05em}
+  .item-art{height:4.2em}
+  .tools-footer{display:grid;grid-template-columns:1fr 1fr;gap:.6em;padding-top:.75em}
+  .tools-footer button{height:2.9em;min-width:0;gap:.45em;padding:0 .7em}
+  #tool-result{grid-column:1/-1;min-height:2.9em;display:flex;align-items:center}
 }

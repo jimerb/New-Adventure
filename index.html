@@ -30,7 +30,7 @@
     </div>
     <div class="hud-menu">
       <button id="pause-button" class="small">Pause <kbd data-key="Escape">Esc</kbd></button>
-      <button id="leave-screen" data-fullscreen hidden>Exit full screen</button>
+      <button id="leave-screen" data-fullscreen aria-keyshortcuts="F10">Full screen</button>
     </div>
   </header>
   <div id="crosshair" hidden aria-hidden="true">+</div>
@@ -38,7 +38,27 @@
   <div id="compass" hidden role="img" aria-label="Compass. North at top; red arrow shows heading.">
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#102028bb" stroke="#d9d2b77f"/><g fill="#f3eee0" font-size="9" font-family="sans-serif" text-anchor="middle"><text x="32" y="12">N</text><text x="55" y="35">E</text><text x="32" y="60">S</text><text x="9" y="35">W</text></g><g id="compass-needle"><path d="M32 17 26 32 38 32Z" fill="#ed5750"/><path d="M32 47 26 32 38 32Z" fill="#f3eee0"/><circle cx="32" cy="32" r="3" fill="#d6c49c"/></g></svg><span id="compass-heading" hidden>N</span>
   </div>
-  <section id="tools" class="overlay centered" hidden><div class="panel"><p class="eyebrow">TESTING TOOLS</p><h2>Give item</h2><label>Move an existing item here<select id="give-item"></select></label><p id="tool-result" role="status"></p><button id="give" class="primary">Give item</button><button id="tools-resume">Resume exploration</button><button id="tools-back">Back to pause</button><p class="muted"><span data-keyboard-only>Press <kbd data-key="KeyG">G</kbd> during play. </span>Used keys can be retrieved without closing their gates. Retrieving the returned chalice lets you test its return again.</p></div></section>
+  <section id="tools" class="overlay centered" aria-labelledby="tools-title" hidden>
+    <div class="quest-panel">
+      <header class="quest-header">
+        <svg class="quest-crest" viewBox="0 0 72 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M9 33V22q0-9 10-9h34q10 0 10 9v11zM11 33v22h50V33M10 49h52M9 27h54M18 33v22m-4-22v22M54 33v22m4-22v22M14 33V22q0-9 9-9m-4 20V22q0-9 9-9M58 33V22q0-9-9-9m4 20V22q0-9-9-9"/>
+          <path d="M29 28h14v12l-7 5-7-5z" fill="#122129"/><path d="m36 31 3 5-3 4-3-4zM4 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1zm53-8 1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor" stroke="none"/>
+        </svg>
+        <div class="quest-title"><h2 id="tools-title">Give item</h2><p>Practice only · Your saved quest stays intact.</p></div>
+        <div class="carry-count"><span class="quest-label">Carrying</span><strong id="tools-count"></strong></div>
+      </header>
+      <div id="give-item" role="group" aria-label="Choose an item to equip"></div>
+      <footer class="tools-footer">
+        <p id="tool-result" role="status"></p>
+        <button id="tools-back">Back <kbd class="keyboard-hint">Esc</kbd><kbd class="controller-hint">B</kbd></button>
+        <button id="tools-resume" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z" fill="currentColor"/></svg>
+          Resume <kbd data-key="KeyG">G</kbd><kbd class="controller-hint">Menu</kbd>
+        </button>
+      </footer>
+    </div>
+  </section>
   <div id="danger" hidden role="alert"></div>
   <div id="wayfinding">
     <div id="prompt" role="status"></div>
@@ -161,10 +181,6 @@
           <button id="pause-tools">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11V7q0-4 4-4h12q4 0 4 4v4zM3 11v10h18V11M7 3v8m10-8v8M7 11v10m10-10v10"/><path d="M10 10h4v5h-4z" fill="currentColor"/></svg>
             Give item <kbd data-key="KeyG">G</kbd>
-          </button>
-          <button id="rematch" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6"/></svg>
-            Dragon rematch
           </button>
           <button id="pause-settings">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5m3 0h12M2 12h12m3 0h5M2 18h6m3 0h11"/><circle cx="8.5" cy="6" r="2"/><circle cx="15.5" cy="12" r="2"/><circle cx="9.5" cy="18" r="2"/></svg>
