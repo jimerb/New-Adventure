@@ -39,7 +39,9 @@ Castle direction signs are on by default. You can turn them off in **Settings �
 
 **Floor trail → Current quest** guides you to the next objective. The Blue Maze walk, its ladder shortcut and the White Castle trails stay in place so you can pick them up along the way. Castle directions take priority on the map and leave the trail in the world alone. Clear the castle selection to see the floor trail again.
 
-**Floor trail → Optional · lantern stars** leads to the Blue, Purple and Orange rooms underground. Walk near a floating star to collect it without using an item slot. Finding all three extends the lantern's reach from 13 to 22 metres.
+**Settings → General → Only show the next few steps** limits the floor trail to eight dots. The map still shows the full route. Press **B** to toggle the trail.
+
+**Floor trail → Optional · lantern stars** leads to the Blue, Purple and Orange rooms underground. Walk near a floating star to collect it without using an item slot. Each star adds three metres of light, bringing the reach from 13 to 16, 19 and finally 22 metres.
 
 Choose **Dragon practice** on the title screen to face any dragon with the sword. Practice leaves your saved quest alone.
 
@@ -47,7 +49,15 @@ Open **Give item** from Pause, the map or **G**. Select a picture to equip the o
 
 During a fight, hearts are yours and diamonds belong to the dragon. **Sidestep a bite** when the jaws open, or strike just before the snap to parry. **Jump a stomp** as the red bar fills, or back out of the ring. A missed attack leaves a green opening. Face the dragon and use **F**, **left click** or **RT** to deal double damage. You can also run past. Blue sparks mean the scales blocked your swing.
 
-Listen for breathing nearby and a rising growl before the jaws snap. A double thump means you lost a heart. After six seconds out of combat you start to heal. Losing the last heart returns you to the Yellow forecourt with your selected item at your feet. Packed gear, open gates and damage to dragons persist. A slain dragon stays on the ground and you can walk over it.
+Listen for breathing nearby and a rising growl before the jaws snap. In the lower passages, a small ring in a puddle means a drip. Wider ripples warn of Grundle’s footsteps. A double thump means you lost a heart. A slain dragon stays on the ground and you can walk over it.
+
+**Settings → Gameplay → Health recovery** restores one heart every 20 seconds outside combat by default. Choose 0 for instant full health after combat or set 1–240 seconds per heart. The countdown beside your hearts stops while paused and restarts if you fight again. Losing the last heart still triggers capture.
+
+**Settings → Gameplay** lets you choose a temperament for each dragon. Yorgle guards the road, Grundle patrols the lower rooms and Rhindle hunts through Black Castle and into the blue maze after the gate opens. A hunter searches around corners near your last sighting. Locked gates stop pursuit. Take the stairs to break a chase. The challenge chosen at the start controls health and attack timing.
+
+**Chalice Hunt** starts on. Picking up the chalice makes guards patrol, patrols hunt and hunters search longer. Switching to the sword keeps the hunt going. Dropping the cup can draw a nearby dragon to the spot. Follow the glowing sun and torches home to Yellow Castle. Choose **All guards · Hunt off** for a quieter journey.
+
+Losing your last heart normally returns you to Yellow with the selected item at your feet. On Adventure and Brave, if the chalice is in your hand or on your belt, you recover nearby with your gear and six seconds of protection. Gentle keeps the return to Yellow. Open gates, deployed ladders and damage to dragons persist.
 
 The chalice rises in a golden sunburst for eight seconds before the results appear. **Esc** or **Menu** skips it. Choose **Watch the celebration again** to replay it without affecting your time. For a quick test, open **Map → Review entry → Chalice pedestal · Yellow Castle → Visit**, use **Give item** for the chalice, resume and press **E**.
 

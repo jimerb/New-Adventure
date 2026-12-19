@@ -1,5 +1,7 @@
 import {accessFor,GENERATOR,START} from './quests.js';
 import {collectStar,validStars} from './starlight.js';
+import {defaults,temperament,MAX_HEART_SECONDS} from './temperament.js';
+import {bottleneck,clearBody,intent,legalDragon,nearStairs,observe,roam,sanctuary,territory} from './roaming.js';
 
 export const DENS=[
   {name:'Yorgle',color:0xd69a29,x:146,y:0,z:247.5,range:12,speed:3,wind:1.12,size:1.03,health:4,pattern:['windup','rear']},
@@ -7,7 +9,7 @@ export const DENS=[
   {name:'Rhindle',color:0xb73b2a,x:90.5,y:0,z:127.5,range:14,speed:4.4,wind:.82,size:1.09,north:121,south:133.5,health:6,pattern:['windup','rear','windup','windup']},
 ];
 export const MODES={story:.73,adventure:1,brave:1.17};
-const dt=1/60,clamp=t=>Math.min(1,Math.max(0,t));
+const ticksPerSecond=60,dt=1/ticksPerSecond,clamp=t=>Math.min(1,Math.max(0,t));
 const range=(p,q)=>Math.hypot(q.x-p.x,q.z-p.z);
 const at=(p,h)=>({x:p.x,y:p.y+h,z:p.z});
 const spot=p=>p&&['x','y','z'].every(k=>Number.isFinite(p[k]));
@@ -22,7 +24,7 @@ export const hearts=mode=>mode==='story'?4:3;
 export const dragonHealth=(den,mode)=>den.health+(mode==='story'?-1:mode==='brave'?1:0);
 export const fighting=d=>!['patrol','search','slain'].includes(d.state);
 const states=['patrol','notice','pursue','windup','bite','rear','stomp','exposed','recover','recoil','circle','search','slain'];
-const playerStats=mode=>({health:hearts(mode),hurt:0,hitYaw:0,rest:0,swingSide:-1,connected:false});
+const playerStats=mode=>({health:hearts(mode),hurt:0,hitYaw:0,restTicks:0,swingSide:-1,connected:false});
 const dragonStats=(den,mode)=>({health:dragonHealth(den,mode),turn:0,guarded:false,flash:0,impact:'',shock:0});
 function dragon(den,i,mode){
   const {x,y,z}=den;
@@ -42,13 +44,18 @@ export function restoreCombat(r){
       if(d.state==='slain')d.health=0;
     });
   }
+  // Old saves stored seconds remaining on one of two different timers.
+  // Start a fresh interval on upgrade, keeping the player's current hearts.
+  if(r&&r.restTicks===undefined){r.restTicks=0;delete r.rest;}
   return r;
 }
 function validCombat(r){
   if(r.health===undefined)return r.dragons.every(d=>d.health===undefined);
   const health=(n,max,down)=>Number.isInteger(n)&&n>=0&&n<=max&&(n===0)===down;
   return health(r.health,hearts(r.mode),r.caught>0)&&Number.isFinite(r.hitYaw)&&Math.abs(r.hitYaw)<=Math.PI&&
-    Number.isFinite(r.hurt)&&r.hurt>=0&&r.hurt<=1&&Number.isFinite(r.rest)&&r.rest>=0&&r.rest<=6&&
+    Number.isFinite(r.hurt)&&r.hurt>=0&&r.hurt<=1&&
+    (r.restTicks===undefined?Number.isFinite(r.rest)&&r.rest>=0&&r.rest<=6:
+      r.rest===undefined&&Number.isInteger(r.restTicks)&&r.restTicks>=0&&r.restTicks<=MAX_HEART_SECONDS*ticksPerSecond)&&
     (r.swingSide===1||r.swingSide===-1)&&typeof r.connected==='boolean'&&r.dragons.every((d,i)=>
       health(d.health,dragonHealth(DENS[i],r.mode),d.state==='slain')&&Number.isSafeInteger(d.turn)&&d.turn>=0&&
       typeof d.guarded==='boolean'&&Number.isFinite(d.flash)&&d.flash>=0&&d.flash<=.48&&
@@ -63,9 +70,10 @@ export function validRun(sim,r,save){
   if(r.lastDrop!==undefined&&(!stealable(r.lastDrop)||!save.items[r.lastDrop]))return false;
   if(r.dropTime!==undefined&&(!Number.isFinite(r.dropTime)||r.dropTime<0||r.dropTime>12))return false;
   if(r.assisted!==undefined&&typeof r.assisted!=='boolean')return false;
-  if(!Array.isArray(r.dragons)||r.dragons.length!==DENS.length||!r.dragons.every((d,i)=>spot(d)&&d.y===DENS[i].y&&range(d,DENS[i])<=DENS[i].range+.1&&states.includes(d.state)
+  if(r.hunting!==undefined&&typeof r.hunting!=='boolean')return false;
+  if(!Array.isArray(r.dragons)||r.dragons.length!==DENS.length||!r.dragons.every((d,i)=>spot(d)&&d.y===DENS[i].y&&states.includes(d.state)
     &&[d.yaw,d.time,d.stride,d.duration].every(Number.isFinite)&&Math.abs(d.dir)===1&&d.time>=0&&d.time<=4&&d.duration>=0&&d.duration<=4
-    &&(d.state==='patrol'||d.duration>0&&d.time<=d.duration)&&canStand(sim,d,save.gates))||!validCombat(r))return false;
+    &&(d.state==='patrol'||d.duration>0&&d.time<=d.duration)&&legalDragon(sim,d,i,DENS[i],save.gates))||!validCombat(r))return false;
   const b=r.bat,cargo=Object.values(save.items).filter(i=>i.state==='bat');
   if(!b||!['rest','swoop','carry','leave'].includes(b.state)||!Number.isFinite(b.time)||b.time<0||b.time>60)return false;
   if(b.state==='carry'?(cargo.length!==1||cargo[0].id!==b.id):cargo.length)return false;
@@ -78,15 +86,15 @@ export function validRun(sim,r,save){
   }
   return true;
 }
-function canStand(sim,p,gates){
-  return sim.supportHeight(p.x,p.z,p.y+.1)===p.y&&sim.canOccupy(at(p,.03),1.12,2.65,gates);
-}
+export const roleFor=(game,i)=>temperament(game.gameplay??defaults,i,game.has('chalice')&&!game.won);
 // Leave a full snout plus a side step between a dragon and either end of
 // its hall. A 3 m doorway has room for a player or a warden, never both.
 const inHall=(p,den,margin=0)=>den.north===undefined||p.z>=den.north-margin&&p.z<=den.south+margin;
-function walk(sim,d,den,amount,yaw=d.yaw){
+function walk(sim,d,den,amount,yaw=d.yaw,returning=false){
   const next={x:d.x+Math.sin(yaw)*amount,y:d.y,z:d.z+Math.cos(yaw)*amount};
-  if(!inHall(next,den)||range(next,den)>den.range||!canStand(sim,next))return false;
+  const i=DENS.indexOf(den);
+  if(!territory(i,next,sim.game.gates)||nearStairs(sim,next,1.4)||!clearBody(sim,next))return false;
+  if(!returning&&!roleFor(sim.game,i)&&(!inHall(next,den)||range(next,den)>den.range))return false;
   Object.assign(d,next);d.stride+=amount*3.55;return true;
 }
 // Project inward movement onto the flank rather than pinning the player
@@ -119,6 +127,12 @@ export function passDragons(run,p,move){
     const dx=p.x-d.x,dz=p.z-d.z;
     // A second disc follows the extended snout. A single large circle would
     // block the escape lane beside the dragon in narrow passages.
+    if(intent(d).narrow){
+      // The player can squeeze along a wall or rush past during recovery.
+      if(run.grace||['recover','exposed','recoil','circle','search'].includes(d.state))continue;
+      slide(move,dx,dz,.97,.76);
+      continue;
+    }
     const neck=DENS[i].size*1.61;
     slide(move,dx-neck*Math.sin(d.yaw),dz-neck*Math.cos(d.yaw),1.23,assist);
     slide(move,dx,dz,1.58,assist);
@@ -175,20 +189,36 @@ function updateDragon(game,d,den,pace){
   d.time=Math.max(0,d.time-dt);
   d.flash=Math.max(0,d.flash-dt);d.shock=Math.max(0,d.shock-dt);
   if(d.state==='slain')return;
-  // Old saves can have a dragon camped in the gate itself.
-  if(!inHall(d,den))Object.assign(d,dragon(den,DENS.indexOf(den),r.mode));
-  const dist=range(p,d),near=Math.abs(p.y-d.y)<1.3&&dist<16;
-  const visible=near&&game.visible(at(d,1.3),at(p,1.1),17);
-  const active=visible&&inHall(p,den,3.35)&&!game.climb&&r.grace<=0;
+  const i=DENS.indexOf(den),role=roleFor(game,i),mind=intent(d);
+  const home=inHall(d,den)&&range(d,den)<=den.range;
+  const dist=range(p,d),sight=[16,18,22,25][role],near=Math.abs(p.y-d.y)<1.3&&dist<sight;
+  mind.narrow=near&&dist<6&&bottleneck(sim,d);
+  const barrier=sanctuary(sim,p)||game.climb||r.grace>0||Math.abs(p.y-d.y)>=1.3;
+  const bounds=role?territory(i,p,game.gates):home&&inHall(p,den,3.35)&&range(p,den)<den.range+14;
+  const active=near&&!barrier&&bounds&&!r.dragons.some(other=>other!==d&&fighting(other))&&
+    game.visible(at(d,1.3),at(p,1.1),sight+1);
+  if(barrier||(!bounds&&!mind.dropped)){
+    if(fighting(d)&&nearStairs(sim,p,4))game.emit('retreat','',d);
+    mind.until=0;
+  }
+  if(!active)mind.detour=null;
+  if(active){mind.dropped=false;mind.rethink=0;observe(d,p,r.elapsed,role);}
+  if(mind.until<=r.elapsed)mind.dropped=false;
   if(active&&slash(game,d,den,pace))return;
-  if(!active&&fighting(d))phase(d,'search',1.4);
+  if(!active&&fighting(d))phase(d,'search',role ? .4:1.4);
   if(d.state==='patrol'||d.state==='search'){
-    if(active&&dist<13&&(!d.time||d.state==='patrol')){
-      phase(d,'notice',.72/pace);d.yaw=face(d,p);
+    if(active&&dist<sight-3&&(!d.time||d.state==='patrol')){
+      phase(d,'notice',.72/pace);d.yaw=face(d,p);mind.destination=null;
       game.emit('roar','',d);return;
     }
     if(d.time>0)return;
     d.state='patrol';d.guarded=false;
+    if(role||!home||mind.until>r.elapsed){
+      if(near&&dist<3.25&&r.dragons.some(other=>other!==d&&fighting(other)))return;
+      const speed=mind.until>r.elapsed?den.speed*pace:role===0?2.6:[0,1.55,2.15,2.8][role];
+      roam(game,d,i,den,role,speed,amount=>walk(sim,d,den,amount,d.yaw,true));
+      return;
+    }
     const goal={x:den.x+den.range*.54*d.dir,z:den.z};
     if(near&&dist<3.25){d.time=.36;return;}
     d.yaw=face(d,goal);
@@ -208,10 +238,16 @@ function updateDragon(game,d,den,pace){
     d.state='pursue';
     // Lead in on a shallow arc. On a narrow stretch keep moving if the
     // outside shoulder meets masonry. Never cut through a corner.
-    const arc=d.dir*(d.turn ? .36 : .19)*clamp((dist-4)/3);
-    if(!walk(sim,d,den,dt*den.speed*pace,d.yaw+arc)&&!walk(sim,d,den,dt*den.speed*pace)){
-      phase(d,'search',1.35);
+    const arc=mind.narrow||bottleneck(sim,d)?0:d.dir*(d.turn ? .36 : .19)*clamp((dist-4)/3);
+    // A line of sight through a door can be too narrow for both shoulders.
+    // Commit to the path through the opening long enough to clear its jamb.
+    if(!mind.detour||r.elapsed>=mind.detourEnd){
+      mind.detour=null;
+      if(walk(sim,d,den,dt*den.speed*pace,d.yaw+arc)||walk(sim,d,den,dt*den.speed*pace))return;
+      if(!role){phase(d,'search',1.35);return;}
+      mind.detour={...mind.last};mind.detourEnd=r.elapsed+1;
     }
+    roam(game,d,i,den,role,den.speed*pace,amount=>walk(sim,d,den,amount),true);
     return;
   }
   if(d.state==='rear'){
@@ -261,12 +297,31 @@ export function attack(game){
   if(game.held?.id!=='sword')return game.emit('hint',game.has('sword')?'Select your sword in slot '+game.items.sword.slot+'.':'Find the sword, or dodge and run past.');
   r.thrust=SWING;r.swingSide*=-1;r.connected=false;game.emit('slash','');
 }
+export function localRecovery(game){
+  return game.run?.mode!=='story'&&game.has('chalice');
+}
+// Back up along the carrier's actual approach. Stay on this side of any
+// ladder wall, even after reloading in the middle of a capture.
+function retreat(game){
+  const {sim}=game,p=sim.position,model=accessFor(sim),region=model.region(p);
+  const okay=q=>q&&Math.abs(q.y-p.y)<1&&model.region(q)===region&&sim.canRestore(q);
+  const recent=[...sim.history].reverse().find(q=>okay(q)&&range(p,q)>=4.5);
+  if(recent)return recent;
+  return sim.nearbyRefuge(p)??sim.safePosition??{...p,yaw:sim.yaw,pitch:0};
+}
 function respawn(game){
   const {sim,run:r}=game;
+  const local=localRecovery(game),where=local?retreat(game):START;
   Object.assign(r,playerStats(r.mode));r.grace=6;r.thrust=0;
-  sim.teleport(START);
+  sim.teleport(where);
   for(const [i,d] of r.dragons.entries())if(d.state!=='slain'){
-    r.dragons[i]={...dragon(DENS[i],i,r.mode),health:d.health};
+    const next=dragon(DENS[i],i,r.mode);
+    // Don't reset the whole patrol when the carrier falls in another room.
+    if(local)Object.assign(next,{x:d.x,z:d.z,yaw:d.yaw,stride:d.stride});
+    r.dragons[i]={...next,health:d.health};
+  }
+  if(local){
+    game.emit('return','Back on your feet · You still have the chalice.');return;
   }
   const item=game.held,spot=item&&game.landingSpots(item.id)[0];
   if(spot){game.release(item,'loose');item.position=spot;}
@@ -328,6 +383,26 @@ function updateBat(game){
     game.emit('drop','The bat dropped the '+b.id.replace('-',' ')+'. Look for the violet glow.');
   }
 }
+// Count uninterrupted time out of combat. Changing the slider retains the
+// time already earned, even after saving and continuing a wounded run.
+function ticksToHeart(game){
+  return (game.gameplay?.heartSeconds??defaults.heartSeconds)*ticksPerSecond-game.run.restTicks;
+}
+export function recoveryLabel(game){
+  const seconds=Math.ceil(ticksToHeart(game)/ticksPerSecond);
+  return seconds>0?'Next heart in '+seconds+'s':'Healing on resume';
+}
+function recoverHealth(game){
+  const r=game.run,max=hearts(r.mode);
+  if(r.health===max||(!game.won&&r.dragons.some(fighting))){
+    r.restTicks=0;return;
+  }
+  r.restTicks++;
+  if(ticksToHeart(game)>0)return;
+  r.health=game.gameplay?.heartSeconds===0?max:r.health+1;
+  r.restTicks=0;
+  game.emit('mend','');
+}
 export function encounterStep(game){
   const r=game.run;if(!r)return false;
   if(r.caught>0){
@@ -337,17 +412,29 @@ export function encounterStep(game){
   if(r.dropTime)r.dropTime=Math.max(0,r.dropTime-dt);
   r.grace=Math.max(0,r.grace-dt);r.thrust=Math.max(0,r.thrust-dt);
   r.hurt=Math.max(0,r.hurt-dt);
+  const hunt=!game.won&&game.has('chalice')&&(game.gameplay??defaults).chaliceHunt;
+  if(hunt!==!!r.hunting){
+    r.hunting=hunt;
+    if(hunt){
+      const living=r.dragons.filter(d=>d.state!=='slain');
+      if(living.length){
+        const who=living.length===1?DENS[r.dragons.indexOf(living[0])].name+' has':'The dragons have';
+        game.emit('hunt','Chalice Hunt · '+who+' heard you.',living.at(-1));
+      }
+    }else if(!game.won&&game.items.chalice.state==='loose'){
+      const drop=game.items.chalice.position;
+      for(const d of r.dragons)if(d.state!=='slain'&&Math.abs(d.y-drop.y)<1&&range(d,drop)<20){
+        observe(d,drop,r.elapsed,1);intent(d).dropped=true;
+      }
+    }
+  }
   // Restoring the chalice lifts the curse. Leave the record intact and
   // the road clear for the optional trip back through Black Castle.
   for(let i=0;i<DENS.length;i++){
     if(!game.won||r.dragons[i].state==='slain')updateDragon(game,r.dragons[i],DENS[i],MODES[r.mode]);
     if(r.caught)return true;
   }
-  if(!game.won&&r.dragons.some(fighting))r.rest=6;
-  else if(r.health<hearts(r.mode)){
-    r.rest=Math.max(0,r.rest-dt);
-    if(!r.rest){r.health++;r.rest=1.5;game.emit('mend','');}
-  }
+  recoverHealth(game);
   if(!game.climb)updateBat(game);
   collectStar(game);
   if(game.gates['S-DOT']&&game.sim.position.x>255&&game.sim.position.z<262&&game.sim.position.y>-1&&!r.discovered){

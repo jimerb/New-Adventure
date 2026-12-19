@@ -26,6 +26,7 @@ function noiseMap(){
 const declarations=`
 varying vec3 vRock;
 uniform sampler2D rockNoise;
+uniform float breeze;
 float hash21(vec2 p) {
   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
   q+=dot(q,q.yzx+33.33);
@@ -60,6 +61,14 @@ float distFade=smoothstep(10.,38.,length(vViewPosition));
 float groove=mix(.30+.46*seam+.24*bevel,.88,distFade);
 diffuseColor.rgb*=tint*worn*groove;
 if(!top)diffuseColor.rgb*=mix(.58,1.,smoothstep(.0,.58,foot));
+if(vRock.y>-.05 && vRock.z>148. && vRock.z<260.){
+  vec2 drift=.021*vec2(sin(breeze),cos(breeze*.77));
+  float gaps=texture2D(rockNoise,vRock.xz*.11+drift+vRock.y*.037).r;
+  diffuseColor.rgb*=mix(vec3(.78,.84,.88),vec3(1.15,1.09,.97),smoothstep(.3,.66,gaps+.2*chalk.r));
+}else if(vRock.y<-.5 && vRock.z>270.){
+  float damp=(1.-smoothstep(-5.2,-3.75,vRock.y))*smoothstep(.3,.85,rust+.3*chalk.r);
+  diffuseColor.rgb*=mix(vec3(1.),vec3(.47,.63,.73),damp);
+}
 `;
 const relief=`
 vec3 dpdx=dFdx(-vViewPosition),dpdy=dFdy(-vViewPosition);
@@ -69,11 +78,12 @@ vec3 slope=sign(det)*(dFdx(heightField)*ax+dFdy(heightField)*ay);
 normal=normalize(abs(det)*normal-slope*(1.-distFade)*.72);
 `;
 export function quarry(){
-  const texture=noiseMap();
+  const texture=noiseMap(),breeze={value:0};
   function stone(color){
     const m=new T.MeshStandardMaterial({color,roughness:.89});
     m.onBeforeCompile=s=>{
       s.uniforms.rockNoise={value:texture};
+      s.uniforms.breeze=breeze;
       s.vertexShader='varying vec3 vRock;\n'+s.vertexShader.replace('#include <worldpos_vertex>',`#include <worldpos_vertex>
         vec4 wp=vec4(transformed,1.);
         #ifdef USE_INSTANCING
@@ -105,5 +115,5 @@ export function quarry(){
     }`
   }));
   sky.renderOrder=100;
-  return {stone,sky,texture};
+  return {stone,sky,texture,breeze};
 }

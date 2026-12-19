@@ -1,4 +1,5 @@
 import {DragonAudio,nearbyDragon} from './dragon-audio.js';
+import {springs,dripAge,wetStep} from './springs.js';
 
 // Static hosts don't need directory listing or a custom server. Fetch the
 // event index even when the optional track was absent at build time.
@@ -101,6 +102,20 @@ export class Soundscape {
   play(id,sim,source){
     if(!this.ctx)return;
     const run=sim?.game.run;
+    if(id==='retreat'){
+      const pan=panFrom(sim,source);
+      this.note(820,.39,.12,'noise',0,165,pan);
+      this.note(473,.43,.08,'noise',.16,90,pan);
+      return;
+    }
+    if(id==='hunt'||id==='gate-answer'){
+      // The nearby encounter has its own roar. Never cover a bite warning.
+      if(!run||!run.dragons.includes(source)||source.state==='slain'||
+        run.dragons.some(d=>['notice','windup','bite','rear','stomp'].includes(d.state)))return;
+      this.dragonAudio.play('roar',run.dragons.indexOf(source),panFrom(sim,source),.39,1.42,true);
+      this.breatheAt=sim.ticks/60+2.2;
+      return;
+    }
     if(['roar','warn','bite','miss'].includes(id)){
       const voice=run?.dragons.indexOf(source)??-1;
       const pan=panFrom(sim,source);
@@ -172,7 +187,7 @@ export class Soundscape {
     if(!this.ctx)return;
     const t=sim.ticks/60,under=sim.position.y<-2;
     if(this.lastRun!==sim.game.run){
-      this.lastRun=sim.game.run;this.breatheAt=t+.25;
+      this.lastRun=sim.game.run;this.breatheAt=t+.25;this.lastStep=null;this.waterTime=t;
     }
     if(t>=this.breatheAt){
       const near=nearbyDragon(sim);
@@ -207,13 +222,31 @@ export class Soundscape {
       this.note(under?299:570,.155,.27,'noise',0,135,this.foot*.17);
       this.note(108,.104,.069,'sine',0,53);
     }
-    if(!this.next||t>=this.next){
+    if(under){
+      const p=sim.position;
+      for(const pool of springs){
+        if(pool.still||dripAge(pool,t)>=Math.min(.15,t-(this.waterTime??t)))continue;
+        const gain=Math.max(0,1-Math.hypot(pool.x-p.x,pool.z-p.z)/14);
+        if(!gain)continue;
+        const pan=panFrom(sim,pool);
+        this.note(520,.16,.078*gain,'sine',0,1180,pan);
+        this.note(2400,.17,.19*gain,'noise',0,620,pan);
+        this.note(820,.23,.016*gain,'sine',.19,590,pan*.6);
+      }
+      const d=sim.game.run?.dragons[1];
+      if(d&&!sim.game.won&&d.state!=='slain'){
+        const step=wetStep(d),gain=Math.max(0,1-Math.hypot(d.x-p.x,d.z-p.z)/16);
+        if(this.lastStep!=null&&step!==this.lastStep&&gain){
+          this.note(145,.24,.16*gain,'noise',0,62,panFrom(sim,d));
+          this.note(94,.2,.056*gain,'sine',0,38,panFrom(sim,d));
+        }
+        this.lastStep=step;
+      }
+    }
+    this.waterTime=t;
+    if(!under&&(!this.next||t>=this.next)){
       this.next=t+5+Math.random()*6;
-      if(under){
-        const pan=Math.random()*1.24-.62;
-        this.note(580,.44,.043,'sine',0,1210,pan);
-        this.note(580,.53,.015,'sine',.24,1210,-pan);
-      }else if(sim.position.z<151){
+      if(sim.position.z<151){
         this.note(87.3,3,.068,'sine');this.note(130.8,3,.032,'triangle',.21);
       }else for(let i=0;i<3;i++)this.note(1750+Math.random()*340,.16,.023,'sine',.13*i,2680);
     }

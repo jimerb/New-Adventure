@@ -1,6 +1,6 @@
 import {CASTLES} from './wayfinding.js';
-import {DENS,hearts} from './encounters.js';
-import {STARS,completed,lanternReach} from './starlight.js';
+import {DENS,hearts,fighting,recoveryLabel} from './encounters.js';
+import {STARS,completed,lanternReach,reachFor} from './starlight.js';
 import {focusNeighbor} from './gamepad.js';
 import dragonSheet from '../../documentation/Adventure-Art-Assets/Characters/dragon-reference.png';
 
@@ -14,12 +14,12 @@ const portraits=[
   {box:'717 127 96 96',path:'M733 247L737 181 729 173 735 169 730 157 741 160 731 137Q742 129 751 151L764 143 765 150 779 150Q788 131 799 136L789 158 800 157 796 169 801 173 793 181 797 247Z'},
   {box:'420 436 350 350',path:'M372 752L420 657 404 658 437 611 417 626 465 576 443 585 501 548Q447 562 417 542Q451 511 498 498L549 503 550 492 584 499 623 490 690 504Q764 475 754 558L746 548 740 577 731 557 727 586 717 574 703 583 685 588 675 644 709 715Q702 741 671 751L621 703Q559 641 554 785H372Z'},
 ];
-function portrait(index){
+export function portrait(index,prefix='pose'){
   const {box,path}=portraits[index];
   return `<span class="dragon-seal" aria-hidden="true">
     <svg class="likeness" viewBox="${box}">
-      <clipPath id="pose-${index}"><path d="${path}"/></clipPath>
-      <image href="${dragonSheet}" width="1536" height="1024" clip-path="url(#pose-${index})"/>
+      <clipPath id="${prefix}-${index}"><path d="${path}"/></clipPath>
+      <image href="${dragonSheet}" width="1536" height="1024" clip-path="url(#${prefix}-${index})"/>
     </svg>
     <svg class="slain-mark" viewBox="0 0 100 100">
       <path d="M6 8l12 6-1-5 16 16 3-1 29 32 5 2 22 31-18-12 2 6-34-30-3 1-25-32 4 1zM2 88l23-27-5 3 32-31 1 2L88 5l-3 8 12-6-17 21-3-1-6 10-37 34-5 1-20 18 5-10z"/>
@@ -70,7 +70,8 @@ export function questPanel(){
   $('dragon-roster').innerHTML=DENS.map((den,i)=>
     `<li>${portrait(i)}<div>${den.name}<small></small></div></li>`).join('');
   $('star-rooms').innerHTML=STARS.map(starRoom).join('');
-  return function refresh({run,gates:locks},panel){
+  return function refresh(game,panel){
+    const {run,gates:locks}=game;
     $(panel+'-gates').append($('gate-strip'));
     $('jump-note').textContent='';
     for(const id of gates){
@@ -88,6 +89,9 @@ export function questPanel(){
     const max=hearts(run.mode);
     $('pause-hearts').setAttribute('aria-label',run.health+' of '+max+' hearts');
     $('pause-hearts').innerHTML=Array.from({length:max},(_,i)=>heart(i<run.health)).join('');
+    const recovery=$('pause-recovery');
+    recovery.hidden=run.health===max||run.caught>0;
+    if(!recovery.hidden)recovery.textContent=!game.won&&run.dragons.some(fighting)?'In combat':recoveryLabel(game);
     run.dragons.forEach((dragon,i)=>{
       const row=$('dragon-roster').children[i],slain=dragon.state==='slain';
       row.classList.toggle('slain',slain);
@@ -99,9 +103,9 @@ export function questPanel(){
       row.setAttribute('aria-label',label+(found?' star collected':' star missing'));
     });
     $('star-count').textContent=(run.stars?.length??0)+'/'+STARS.length;
-    const {normal,upgraded}=lanternReach;
+    const {upgraded}=lanternReach;
     $('star-help').textContent=completed(run)?
       `All stars found! Your lantern now reaches ${upgraded} metres.`:
-      `Walk near each star underground. All three extend your lantern’s reach from ${normal} to ${upgraded} metres.`;
+      `Your lantern reaches ${reachFor(run)} metres. Walk near each underground star to add 3 metres.`;
   };
 }

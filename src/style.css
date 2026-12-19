@@ -154,6 +154,7 @@ h1{font:normal clamp(55px,7.75vw,128px)/1 Georgia,serif;letter-spacing:-.055em;m
 #duel:is([data-phase=warning],[data-phase=opening]) .timing{display:block}
 #beat{display:block;height:100%;background:var(--tone);box-shadow:0 0 7px var(--tone)}
 #duel[data-phase=rest]{min-width:0;font-size:.9em;padding:.3em .7em}
+#duel[data-phase=rest] #warden{color:#a9ebce;font-variant-numeric:tabular-nums}
 #tactic:empty{display:none}
 @media(max-width:640px){
   #duel{min-width:100%;font-size:12px;padding-inline:.6em;text-align:center}

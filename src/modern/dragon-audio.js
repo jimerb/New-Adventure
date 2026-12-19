@@ -100,6 +100,7 @@ export class DragonAudio{
       buffer.copyToChannel(data,0);this.cache.set(key,buffer);
     }
     if(kind!=='breath')this.stop('breath');
+    if(kind==='roar'||kind==='warn')this.stop('roar');
     if(kind==='bite'||kind==='roar')this.stop('warn');
     const source=c.createBufferSource(),gain=c.createGain();
     source.buffer=buffer;

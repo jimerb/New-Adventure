@@ -166,7 +166,7 @@
       <header class="quest-header">
         <svg class="quest-crest" aria-hidden="true" viewBox="0 0 80 64"><use href="#kingdom-crest"/></svg>
         <div class="quest-title"><h2 id="pause-title">Adventure paused</h2><p id="run-info"></p></div>
-        <div id="pause-health"><span class="quest-label">Health</span><div id="pause-hearts" role="img"></div></div>
+        <div id="pause-health"><span class="quest-label">Health</span><div id="pause-hearts" role="img"></div><div id="pause-recovery" hidden></div></div>
       </header>
       <div class="quest-body">
         <nav class="quest-actions" aria-label="Pause menu">
@@ -231,6 +231,11 @@
         <h2>Settings</h2>
         <button id="settings-back" class="primary">Done</button>
       </div>
+    <div class="settings-tabs" role="tablist" aria-label="Settings">
+      <button id="general-tab" role="tab" aria-controls="general-options" aria-selected="true">General</button>
+      <button id="gameplay-tab" role="tab" aria-controls="gameplay-options" aria-selected="false" tabindex="-1">Gameplay</button>
+    </div>
+    <div id="general-options" role="tabpanel" aria-labelledby="general-tab">
     <details id="control-layout"><summary id="show-layout"><span>Xbox layout, mouse &amp; keyboard controls</span><span>Back to game settings</span></summary>
       <div class="settings-columns">
         <div class="way-settings">
@@ -307,6 +312,7 @@
       <div id="trail-settings">
         <label class="check"><input id="breadcrumbs" type="checkbox"> Breadcrumb trail <kbd data-key="KeyB">B</kbd></label>
         <label>Trail destination<select id="breadcrumb-destination"></select></label>
+        <label class="check"><input type="checkbox" id="shortTrail"> Only show the next few steps</label>
       </div>
     </div>
     <div class="play-settings">
@@ -321,6 +327,35 @@
       <label class="check"><input id="show-controls" type="checkbox"> Control reminders</label>
       <label class="check"><input id="motion" type="checkbox"> Equipment sway and victory motion</label>
     </div></div>
+    </div>
+    <div id="gameplay-options" role="tabpanel" aria-labelledby="gameplay-tab" hidden>
+      <div class="settings-columns">
+        <div class="way-settings">
+          <h3>Dragon temperaments</h3>
+          <div id="dragon-choices"></div>
+          <p class="muted">Guards stay near home. Patrols roam nearby rooms. Hunters follow you around corners.</p>
+        </div>
+        <div class="hunt-settings">
+          <h3>The journey home</h3>
+          <label class="check"><input type="checkbox" id="chalice-hunt"> Chalice Hunt</label>
+          <p class="muted">Carrying the chalice makes surviving dragons bolder, even with the cup on your belt.</p>
+          <h4>While carrying the chalice</h4>
+          <div id="hunt-preview" aria-live="polite"></div>
+          <p class="muted">Locked gates hold. Take the stairs to escape.</p>
+        </div>
+      </div>
+      <div class="recovery-setting">
+        <div>
+          <label for="heart-seconds"><span aria-hidden="true">♥</span> Health recovery</label>
+          <p class="muted" id="recovery-help">Time per heart outside combat. Fighting restarts the timer.</p>
+        </div>
+        <div>
+          <div class="recovery-scale"><span>Instant</span><output id="heart-seconds-value" for="heart-seconds"></output><span>240s</span></div>
+          <input type="range" id="heart-seconds" min="0" step="1" aria-describedby="recovery-help">
+        </div>
+      </div>
+      <div class="hunt-actions"><button id="all-guard">All guards · Hunt off</button><button id="reset-gameplay">Restore gameplay defaults</button></div>
+    </div>
       <p class="pad-help">D-pad ↑ ↓ to move · ← → to adjust · A to select · B to return</p>
     </div>
   </section>

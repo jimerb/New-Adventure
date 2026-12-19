@@ -6,7 +6,7 @@ import {decorate} from './scenery.js';
 import {ceremonyFrame,sunRite} from './celebration.js';
 import {relic,equipment} from './relics.js';
 import {cast} from './creatures.js';
-import {completed,lanternReach} from './starlight.js';
+import {reachFor,STARS} from './starlight.js';
 import { Breadcrumbs } from './breadcrumbs.js';
 import {makeSigns} from './signposts.js';
 
@@ -29,11 +29,12 @@ export class GameRenderer {
     this.camera=new THREE.PerspectiveCamera(settings.fov,1,0.06,400);
     this.trophyCamera=new THREE.PerspectiveCamera(46,1,.06,400);
     this.camera.rotation.order='YXZ'; this.scene.add(this.camera);
-    const {stone,sky,texture}=quarry();
+    const {stone,sky,texture,breeze}=quarry();
+    this.breeze=breeze;
     this.materials=Object.fromEntries(Object.entries(COLORS).map(([key,color])=>[key,stone(color)]));
     this.sky=sky;this.texture=texture;this.scene.add(sky);
     this.time=0;this.kit=equipment();
-    this.decorate=decorate(this.scene,geometry,this.materials);
+    this.decorate=decorate(this.scene,geometry,this.materials,texture);
     this.rite=sunRite(this.scene);
     this.ready=cast(this.scene).then(update=>{this.creatures=update;});
     this.boxGeometry=new THREE.BoxGeometry(1,1,1);
@@ -191,8 +192,10 @@ export class GameRenderer {
     if(this.camera.fov!==settings.fov){this.camera.fov=settings.fov;this.camera.updateProjectionMatrix();}
     const current=sim.position,previous=sim.previous??current;
     const underground=Math.max(0,Math.min(1,-current.y/4));
-    this.ambient.intensity=1.23*(1-underground)+.14*underground;
-    this.sun.intensity=2.9*(1-underground);
+    const carrying=Number(sim.game.has('chalice')&&!sim.game.won);
+    this.homeLight=snap?carrying:THREE.MathUtils.lerp(this.homeLight??0,carrying,1-Math.exp(-2*dt));
+    this.ambient.intensity=1.23*(1-underground)+.14*underground+this.homeLight*(.33-.21*underground);
+    this.sun.intensity=(2.9+.43*this.homeLight)*(1-underground);
     this.scene.fog.color.setHex(underground>.5?0x111918:0xa5b9bd);
     this.scene.fog.near=underground>.5?8:65;this.scene.fog.far=underground>.5?26:230;
     const p=snap?current:{x:THREE.MathUtils.lerp(previous.x,current.x,alpha),y:THREE.MathUtils.lerp(previous.y,current.y,alpha),z:THREE.MathUtils.lerp(previous.z,current.z,alpha)},eye=p.y+PLAYER.eye;
@@ -203,7 +206,8 @@ export class GameRenderer {
     this.time+=dt;
     this.sky.position.copy(this.camera.position);this.sky.visible=underground<.5;this.sky.material.uniforms.clock.value=this.time;
     const ceremony=celebrating&&victoryTime!=null?ceremonyFrame(victoryTime,settings.motion):null;
-    this.decorate(p,this.time,sim.game,ceremony);
+    this.breeze.value=settings.motion?this.time:0;
+    this.decorate(p,this.time,sim.game,ceremony,settings,this.homeLight);
     this.rite(victoryTime,ceremony,settings.motion);
     if(settings.castleSigns&&!this.signs){
       this.signs=makeSigns(sim);
@@ -214,18 +218,37 @@ export class GameRenderer {
       if(settings.castleSigns)this.signs.update(p);
     }
     // Keep the light count fixed so lantern toggles don't recompile shaders.
-    const starlit=completed(sim.game.run);
-    this.light.distance=starlit?lanternReach.upgraded:lanternReach.normal;
-    this.light.decay=starlit?1.33:1.6;
-    this.light.intensity=settings.lantern?(underground*(starlit?31:21)+3.6)*(1+.019*Math.sin(this.time*13)):0;
+    const stars=sim.game.run?.stars??[],level=stars.length/3;
+    if(this.lastRun===sim.game.run&&stars.length>this.starCount){
+      this.tint=new THREE.Color(STARS.find(s=>s.room===stars.at(-1)).color);
+      this.litAt=this.time;
+    }
+    if(this.lastRun!==sim.game.run)this.tint=null;
+    this.lastRun=sim.game.run;this.starCount=stars.length;
+    this.light.distance=reachFor(sim.game.run);
+    this.light.decay=1.6-.27*level;
+    this.light.color.setHex(0xffbe70);
+    if(this.tint)this.light.color.lerp(this.tint,Math.max(0,1-(this.time-this.litAt)/1.7));
+    const glow=this.homeLight*(settings.motion?5+.94*Math.sin(this.time*3):5);
+    this.light.intensity=glow+(settings.lantern?(underground*(21+level*10)+3.6)*(1+.019*Math.sin(this.time*13)):0);
     this.creatures?.(sim.game.run,this.time,p,dt,snap,sim.game.won);
     this.updateGame(sim,dt,snap);
     this.crumbMesh.material.emissiveIntensity=underground>.65?(settings.lantern ? .21:0):.85;
     this.breadcrumbs??=new Breadcrumbs(sim);this.breadcrumbs.update(settings);
-    if(this.crumbPoints!==this.breadcrumbs.points){
-      this.crumbPoints=this.breadcrumbs.points;this.crumbMesh.count=Math.min(2048,this.crumbPoints.length);
+    const path=this.breadcrumbs.points;
+    let first=0;
+    if(settings.shortTrail&&path.length){
+      let best=Infinity;
+      for(let i=0;i<path.length;i++){
+        const q=path[i],r=(q.x-p.x)**2+(q.z-p.z)**2+(q.y-p.y)**2;
+        if(r<best){best=r;first=i;}
+      }
+    }
+    const count=Math.min(settings.shortTrail?8:2048,path.length-first);
+    if(this.crumbPoints!==path||this.firstPoint!==first||this.crumbMesh.count!==count){
+      this.firstPoint=first;this.crumbPoints=path;this.crumbMesh.count=count;
       const matrix=new THREE.Matrix4();
-      for(let i=0;i<this.crumbMesh.count;i++){const p=this.crumbPoints[i];matrix.makeTranslation(p.x,p.y,p.z);this.crumbMesh.setMatrixAt(i,matrix);}
+      for(let i=0;i<count;i++){const q=path[first+i];matrix.makeTranslation(q.x,q.y,q.z);this.crumbMesh.setMatrixAt(i,matrix);}
       this.crumbMesh.instanceMatrix.needsUpdate=true;
     }
     this.kit.update(sim.game,settings,this.time,this.camera.aspect,dt,snap);

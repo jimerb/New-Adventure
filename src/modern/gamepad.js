@@ -115,7 +115,10 @@ export function menuNavigation(){
     if(direction==null||!fresh&&now<repeatAt)return;
     repeatAt=now+(fresh?400:130);
     const delta=direction%2===0?-1:1;
-    if(direction>=14&&select)changeOption(el,delta);
+    if(direction>=14&&el.getAttribute('role')==='tab'){
+      const tabs=Array.from(el.parentElement.querySelectorAll('[role="tab"]'));
+      tabs[(tabs.indexOf(el)+delta+tabs.length)%tabs.length].click();
+    }else if(direction>=14&&select)changeOption(el,delta);
     else if(direction>=14&&range){
       delta>0?el.stepUp():el.stepDown();
       el.dispatchEvent(new Event('input',{bubbles:true}));

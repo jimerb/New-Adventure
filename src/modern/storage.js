@@ -4,12 +4,15 @@ import {easternX} from './eastern-layout.js';
 import {compactPoint,roadPoint,ROAD_REVISION} from './surface-spacing.js';
 import {BREADCRUMB_TARGETS} from './breadcrumbs.js';
 import {BLUE_ROOMS} from './blue-layout.js';
+import {preferences} from './temperament.js';
 export const SETTINGS_KEY='adventure.modern.settings.v1';
 export const DEFAULT_SETTINGS={sensitivity:1,stickSpeed:105,fov:65,invert:false,lantern:true,castleSigns:true,multiCarry:true,breadcrumbs:false,breadcrumbDestination:'white'};
 export function readSettings(storage) {
   try {
     const s=JSON.parse(storage.getItem(SETTINGS_KEY));
     return {
+      gameplay:preferences(s?.gameplay),
+      shortTrail:s?.shortTrail===true,
       sensitivity:Math.max(.3,Math.min(2.5,Number(s?.sensitivity)||DEFAULT_SETTINGS.sensitivity)),
       stickSpeed:Number.isFinite(s?.stickSpeed)?Math.max(45,Math.min(240,s.stickSpeed)):DEFAULT_SETTINGS.stickSpeed,
       fov:Math.max(50,Math.min(85,Number(s?.fov)||65)),invert:s?.invert===true,lantern:s?.lantern!==false,
@@ -18,7 +21,7 @@ export function readSettings(storage) {
       breadcrumbs:s?.breadcrumbs===true,
       breadcrumbDestination:Object.hasOwn(BREADCRUMB_TARGETS,s?.breadcrumbDestination)?s.breadcrumbDestination:'white',
     };
-  } catch {return {...DEFAULT_SETTINGS};}
+  } catch {return {...DEFAULT_SETTINGS,gameplay:preferences(),shortTrail:false};}
 }
 export function readSave(storage,simulation) {
   try {

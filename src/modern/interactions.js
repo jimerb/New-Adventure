@@ -1,4 +1,4 @@
-import {newRun,validRun,restoreCombat,encounterStep,attack,scareBat,cancelBat} from './encounters.js';
+import {newRun,validRun,restoreCombat,encounterStep,attack,scareBat,cancelBat,roleFor} from './encounters.js';
 import {generate,accessFor,START as ENTRY} from './quests.js';
 import { layoutPosition } from './layout.js';
 import { MagnetPull } from './magnet.js';
@@ -321,6 +321,10 @@ export class Interactions {
     if(['G','S'].includes(b.kind)) {
       if(!this.has(b.requires))return `This passage needs ${ITEM_DEFS[b.requires].name}.`;
       if(b.kind==='S'){this.gates[b.id]=true;this.sim.setGate(b.id,true);return 'The seal opens. You keep the Magic Dot; the chamber stays accessible.';}
+      const rhindle=this.run?.dragons[2];
+      if(b.id==='G-B'&&!this.gates[b.id]&&!this.won&&rhindle?.state==='patrol'&&roleFor(this,2)){
+        this.emit('gate-answer','',rhindle);
+      }
       const item=this.items[b.requires];this.release(item,'seated');item.gateId=b.id;this.gates[b.id]=true;this.sim.setGate(b.id,true);
       this.reclaimedKeys=this.reclaimedKeys.filter(id=>id!==item.id);
       return `${b.title} opened. ${ITEM_DEFS[b.requires].name} stays in the opening; the passage stays clear.`;
@@ -328,7 +332,9 @@ export class Interactions {
     if(b.id==='home-pedestal') {
       if(this.won)return 'The chalice is home. You can continue exploring.';
       if(!this.has('chalice'))return 'Carry the chalice here and press E to place it.';
-      this.release(this.items.chalice,'returned');this.won=true;return 'The chalice is home! The kingdom is restored. Continue exploring or return to the menu.';
+      this.release(this.items.chalice,'returned');this.won=true;
+      if(this.run)this.run.hunting=false;
+      return 'The chalice is home! The kingdom is restored. Continue exploring or return to the menu.';
     }
     return b.kind==='F'?'The folding ladder only attaches to marked half walls.':b.title??'Stonework';
   }

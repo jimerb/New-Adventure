@@ -3,29 +3,29 @@ import {dice} from './quests.js';
 
 // The road has three landmarks. Inlaid symbols lie below the trail dots,
 // while overhead blocks leave room for the player, creatures and cargo.
-export function wayside(m,{put,box,gem,blade,disc,leaf,brass,jet,indigo}){
+export function wayside(m,{put,box,gem,disc,leaf,brass,jet,indigo,oakTree,inlay}){
   const rand=dice('lantern orchard');
   const red=new T.MeshStandardMaterial({color:0xa53424,roughness:.91});
-  const ivory=new T.MeshStandardMaterial({color:0xeddfb3,roughness:.84});
   const olive=new T.MeshStandardMaterial({color:0x466445,roughness:.9});
   for(const [x,z,stone,pattern] of [[130.5,247.5,indigo,'maze'],[171.5,247.5,red,'sun'],[208.5,247.5,olive,'star']]){
-    for(const [r,mat,y] of [[2.1,jet,.002],[2.04,brass,.004],[1.96,stone,.006],[1.73,jet,.008]]){
+    const gold=inlay(x);
+    for(const [r,mat,y] of [[2.1,jet,.002],[2.04,gold,.004],[1.96,stone,.006],[1.73,jet,.008]]){
       put(disc,mat,x,y,z,r,.002,r);
     }
     for(let j=0;j<16;j++){
       const a=j*Math.PI/8,dx=Math.sin(a),dz=Math.cos(a);
-      box(j%4?brass:ivory,x+dx*1.84,.009,z+dz*1.84,.07,.002,j%4 ? .09:.2,0,0,a);
+      box(j%4?brass:gold,x+dx*1.84,.009,z+dz*1.84,.07,.002,j%4 ? .09:.2,0,0,a);
       if(pattern==='sun'){
-        box(brass,x+dx*1.2,.011,z+dz*1.2,.12,.002,j%2 ? .44:.82,0,0,a);
+        box(gold,x+dx*1.2,.011,z+dz*1.2,.12,.002,j%2 ? .44:.82,0,0,a);
       }else if(pattern==='star'&&j%2===0){
-        box(ivory,x+dx*.9,.011,z+dz*.9,.12,.002,j%4 ? .61:1.3,0,0,a);
+        box(gold,x+dx*.9,.011,z+dz*.9,.12,.002,j%4 ? .61:1.3,0,0,a);
       }
     }
-    if(pattern==='sun')put(disc,brass,x,.011,z,.69,.003,.69);
-    else if(pattern==='star')box(ivory,x,.012,z,.87,.003,.87,0,0,Math.PI/4);
+    if(pattern==='sun')put(disc,gold,x,.011,z,.69,.003,.69);
+    else if(pattern==='star')box(gold,x,.012,z,.87,.003,.87,0,0,Math.PI/4);
     else for(let i=0;i<4;i++)for(const [u,v,w,d] of [[-.5,1,1.17,.13],[-1,.56,.13,.83],[-.53,.54,.13,.96]]){
       const a=i*Math.PI/2,c=Math.cos(a),s=Math.sin(a);
-      box(i%2?ivory:brass,x+c*u+s*v,.011,z-s*u+c*v,w,.002,d,0,0,a);
+      box(gold,x+c*u+s*v,.011,z-s*u+c*v,w,.002,d,0,0,a);
     }
   }
   // Spans divide the two long vistas without adding any new collision.
@@ -65,19 +65,10 @@ export function wayside(m,{put,box,gem,blade,disc,leaf,brass,jet,indigo}){
   // The canopies rise from unwalkable ground behind the walls. The tips
   // overlap the top edges, never a doorway, a pickup or a low crossing.
   const oak=[0x304c31,0x346334,0x488237,0x6b963e,0x95ad47];
-  const amber=[0x7f3d20,0xb95026,0xd87824,0xe39928,0xe8bd45];
-  const trees=[[159.8,237,8,oak],[184,237,8,amber],[152,239,7,oak],[119,238,9,oak],
-    [123,231,8.5,oak],[139,234,9,oak],[150,257,7,oak],[164,256,7,amber],
-    [187,256,8,oak],[201,237,8,oak],[220,235,10,amber],[216,259,8,oak],[137,254,8.6,oak]];
-  for(const [x,z,h,colors] of trees){
-    put(blade,leaf,x,h*.5,z,.73,h,.74,0,0,0,0x603a22);
-    for(let n=0;n<86;n++){
-      const a=n*2.4,r=Math.sqrt(rand()),dy=rand()*2.5-r*1.95,sz=(1.74-r*.94)*(.57+.6*rand());
-      const tint=colors[T.MathUtils.clamp(Math.floor(dy+1+rand()*2.2),0,4)];
-      put(gem,leaf,x+4.85*r*Math.cos(a),h+dy,z+4.51*r*Math.sin(a),
-        sz*1.36,sz*.93,sz*1.31,rand(),rand(),rand(),tint);
-    }
-  }
+  const trees=[[159.8,237,8],[183,238.5,8.6,true],[152,239,7],[119,238,9],
+    [123,231,8.5],[139,234,9],[150,257,7],[164,256,7],
+    [187,256,8],[201,237,8],[220,235,10],[216,259,8],[137,254,8.6]];
+  for(const [x,z,h,amber] of trees)oakTree(x,z,h,amber,true);
   const flowers=[0xffd460,0xffede0,0xed6754,0xb6a0ff];
   function flowerBed(x,z,dx,dz,n,w){
     for(let j=0;j<n;j++){

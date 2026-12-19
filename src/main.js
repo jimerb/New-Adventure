@@ -1,5 +1,7 @@
 import './style.css';
 import './pause.css';
+import './settings.css';
+import {settingsTabs} from './modern/settings.js';
 import {objective,zoneName,accessFor} from './modern/quests.js';
 import {recordFinish} from './modern/chronicle.js';
 import {Soundscape} from './modern/sound.js';
@@ -7,7 +9,7 @@ import {CEREMONY_SECONDS,ceremonyFrame} from './modern/celebration.js';
 import {controls} from './modern/controls.js';
 import {mouseControls,mouseLook,rotateView,stickLook} from './modern/look.js';
 import {fullscreen} from './modern/fullscreen.js';
-import {DENS,hearts,dragonHealth,fighting,opening,canParry,inReach,STOMP_RADIUS,CONTACT} from './modern/encounters.js';
+import {DENS,hearts,dragonHealth,fighting,opening,canParry,inReach,STOMP_RADIUS,CONTACT,localRecovery,recoveryLabel} from './modern/encounters.js';
 import {questPanel} from './modern/pause.js';
 import {itemPicker} from './modern/item-picker.js';
 import mapData from '../documentation/deliverables/adventure-map.json';
@@ -74,7 +76,8 @@ function show(panel) {
   else updateHand();
   if(panel==='pause'||panel==='travel'){
     const r=sim.game.run;
-    $('run-info').textContent=r?(beforePractice?'Practice · ':'')+challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r):locationName();
+    const hunt=r&&r.hunting&&!sim.game.won&&r.dragons.some(d=>d.state!=='slain');
+    $('run-info').textContent=r?(beforePractice?'Practice · ':'')+challenge[r.mode]+' · Seed '+r.seed+' · '+duration(r)+(hunt?' · Chalice Hunt':''):locationName();
     $('pause-reason').textContent=temporarySave?temporaryNote:'';
     progress(sim.game,panel);
     $(panel==='travel'?'jump-yellow':'resume').focus({preventScroll:true});
@@ -176,14 +179,13 @@ function closeMap(){
   if(mapReturn==='menu'){toMenu();return;}
   mode=mapReturn;show(mode);draw();
 }
+const openGeneral=settingsTabs(settings,persistSettings,()=>bindings.reset());
 function openSettings() {
   settingsReturn=mode==='menu'?'menu':'pause';
   if(active)pause();
   mode='settings';show('settings');
   carryHelp();
-  $('control-layout').open=false;
-  if(bindings.usingPad)$('show-layout').focus();
-  $('settings').querySelector('.panel').scrollTop=0;
+  openGeneral();
 }
 const approaches=Object.values(CASTLES).map(c=>({...c,box:geometry.boxes.find(b=>b.id===c.gate)}));
 function locationName(){
@@ -283,7 +285,7 @@ function updateDuel(r,i){
   setText('hearts','♥'.repeat(r.health)+'♡'.repeat(max-r.health));
   $('hearts').setAttribute('aria-label',r.health+' of '+max+' hearts');
   if(!active){
-    duel.dataset.phase='rest';setText('warden','Recovering');setText('tactic','');
+    duel.dataset.phase='rest';setText('warden',recoveryLabel(sim.game));setText('tactic','');
     $('scales').hidden=true;return;
   }
   const d=r.dragons[i],den=DENS[i],total=dragonHealth(den,r.mode);
@@ -313,7 +315,7 @@ function updateAim(now) {
   const i=g.won?-1:r?.dragons.findIndex(fighting)??-1;
   updateDuel(r,i);
   let warning='',stateName='';
-  if(r?.caught){stateName='caught';warning=training?'Caught! Ready for another try?':'Caught! Returning to Yellow…';}
+  if(r?.caught){stateName='caught';warning=training?'Caught! Ready for another try?':localRecovery(g)?'Caught! Recovering nearby…':'Caught! Returning to Yellow…';}
   else if(r?.bat.state==='swoop'||r?.bat.state==='carry'){
     stateName='bat';
     warning='Bat '+bearing(r.bat)+bindings.hint(r.bat.state==='swoop'?' · F to scare it away':' · Chase it for an early drop');
@@ -626,7 +628,7 @@ for(const [id,unit] of Object.entries({sensitivity:'×',stickSpeed:'°/s',fov:'�
 for(const [id,label] of Object.entries(BREADCRUMB_TARGETS))$('breadcrumb-destination').add(new Option(label,id));
 $('breadcrumb-destination').value=settings.breadcrumbDestination;$('breadcrumb-destination').onchange=()=>{settings.breadcrumbDestination=$('breadcrumb-destination').value;persistSettings();};
 bindings=controls(storage,press,()=>pause('Controller disconnected. Reconnect and press a button, or resume with the keyboard and mouse.'));
-for(const id of ['invert','lantern','breadcrumbs','motion','castleSigns']){$(id).checked=settings[id];$(id).onchange=()=>{settings[id]=$(id).checked;persistSettings();};}
+for(const id of ['invert','lantern','breadcrumbs','motion','castleSigns','shortTrail']){$(id).checked=settings[id];$(id).onchange=()=>{settings[id]=$(id).checked;persistSettings();};}
 for(const [id,v] of Object.entries(MAP_VIEWS))$('map-view').add(new Option(v.title,id));
 for(const [id,c] of Object.entries(CASTLES))$('walk-to').add(new Option(c.name,id));
 $('walk-to').onchange=()=>mapPage('local');
@@ -728,6 +730,7 @@ async function boot() {
   try {
     sim=await createSimulation(geometry);view=new GameRenderer(canvas,geometry,settings);
     sim.game.multiCarry=settings.multiCarry;
+    sim.game.gameplay=settings.gameplay;
     const prior=readSave(checkpoints,sim);if(prior)restoreSave(sim,prior);
     accessFor(sim);await view.ready;draw(true);refreshContinue();
     for(const r of geometry.rooms) {

@@ -52,7 +52,7 @@ test('save roundtrip preserves camera and footing; corrupt saves are rejected',w
   tick(sim,60,{forward:true});sim.yaw=.3;sim.pitch=-.2;assert.ok(savePosition(storage,sim));const saved=readSave(storage,sim);assert.ok(saved);near(saved.player.z,sim.position.z);
   sim.teleport(saved.player);near(sim.yaw,.3);near(sim.pitch,-.2);
   for(const raw of ['bad json','null',JSON.stringify({version:geometry.version,player:{x:9999,y:0,z:0,yaw:0,pitch:0}}),JSON.stringify({...saved,version:'future'}),JSON.stringify({...saved,player:{...saved.player,x:163.5}})]){data.set(SAVE_KEY,raw);assert.equal(readSave(storage,sim),null);}
-  assert.deepEqual(readSettings({getItem(){throw new Error('unavailable');}}),{sensitivity:1,stickSpeed:105,fov:65,invert:false,lantern:true,castleSigns:true,multiCarry:true,breadcrumbs:false,breadcrumbDestination:'white'});
+  assert.deepEqual(readSettings({getItem(){throw new Error('unavailable');}}),{sensitivity:1,stickSpeed:105,fov:65,invert:false,lantern:true,castleSigns:true,multiCarry:true,breadcrumbs:false,breadcrumbDestination:'white',shortTrail:false,gameplay:{yorgle:0,grundle:1,rhindle:2,chaliceHunt:true,heartSeconds:20}});
 }));
 test('stair jump is stopped by a solid ceiling',async()=>{
   const sim=await createSimulation({version:'ceiling-test',boxes:[{id:'floor',x:195,z:240,w:20,d:20,y:-.3,height:.3},{id:'ceiling',x:195,z:240,w:20,d:20,y:2.1,height:.3}]});

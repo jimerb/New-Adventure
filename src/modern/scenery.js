@@ -2,6 +2,9 @@ import * as T from 'three';
 import {dice} from './quests.js';
 import {STARS} from './starlight.js';
 import {wayside} from './wayside.js';
+import {catacombs} from './catacombs.js';
+import {grove} from './grove.js';
+import {homecoming} from './homecoming.js';
 
 function inscription(scene,text,width,height,x,y,z,rot=0,plaque=false){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=Math.round(1024*height/width);
@@ -36,7 +39,7 @@ function inscription(scene,text,width,height,x,y,z,rot=0,plaque=false){
   const plane=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshStandardMaterial({map:t,metalness:plaque ? .34:.09,roughness:.47,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.22}));
   plane.position.set(x,y,z);plane.rotation.y=rot;scene.add(plane);
 }
-export function decorate(scene,world,m){
+export function decorate(scene,world,m,texture){
   const rand=dice('Thornwood'),groups=new Map(),lamps=[];
   const brass=new T.MeshStandardMaterial({color:0xe8aa47,metalness:.48,roughness:.36});
   const jet=new T.MeshStandardMaterial({color:0x211d22,metalness:.5,roughness:.46});
@@ -45,11 +48,12 @@ export function decorate(scene,world,m){
   const cube=new T.BoxGeometry(),gem=new T.IcosahedronGeometry(1,0),disc=new T.CylinderGeometry(1,1,1,24),blade=new T.ConeGeometry(1,1,3);
   const obj=new T.Object3D();
   function put(geo,mat,x,y,z,w,h,d,rz=0,rx=0,ry=0,tint=0xffffff){
-    const key=geo.id+'-'+mat.id+(mat===leaf?'-'+Math.floor(x/40)+'-'+Math.floor(z/40):'');
+    const key=geo.id+'-'+mat.id+(mat===leaf||mat===trees.leaves?'-'+Math.floor(x/40)+'-'+Math.floor(z/40):'');
     if(!groups.has(key))groups.set(key,{geo,mat,parts:[]});
     obj.position.set(x,y,z);obj.rotation.set(rx,ry,rz);obj.scale.set(w,h,d);obj.updateMatrix();
     groups.get(key).parts.push([obj.matrix.clone(),new T.Color(tint)]);
   }
+  const trees=grove(put,leaf);
   const box=(mat,...args)=>put(cube,mat,...args);
   const dot=(mat,x,y,z,r)=>put(gem,mat,x,y,z,r,r,r);
   function torch(x,y,z,lum=15){
@@ -157,7 +161,7 @@ export function decorate(scene,world,m){
     }
     put(disc,brass,163,.67,z,.37,.26,.37);
     put(gem,ice,163,.29,z,.29,.54,.29);
-    lamps.push({x:163,y:-.26,z,lum:24,color:0xace3ff});
+    lamps.push({x:163,y:-.26,z,lum:30,color:0xace3ff});
   }
   // Diamond pennants echo the white key. Group the lights in pairs so a
   // player entering the hall can identify the next opening immediately.
@@ -208,7 +212,10 @@ export function decorate(scene,world,m){
   // The northern route passes through three different spaces on one line.
   // Cross-beams and changing standards make each threshold visible at speed.
   const indigo=new T.MeshStandardMaterial({color:0x254b78,roughness:1});
-  wayside(m,{put,box,gem,blade,disc,leaf,brass,jet,indigo});
+  const welcome=homecoming(scene,lamps,brass);
+  wayside(m,{put,box,gem,disc,leaf,brass,jet,indigo,oakTree:trees.oakTree,inlay:welcome.inlay});
+  trees.pine(83,152);
+  for(const [z,n] of [[177,4],[177.5,8],[178,6],[183.5,5],[184,8]])trees.vine(91.92,z,-Math.PI/2,n);
   for(const [x,z,rise,r,stone] of [[130.5,237,2.56,2.69,m.blue],[130.5,214,2.56,2.69,m.blue],
     [90,194,2.32,2.16,m.blue],[90,169,2.32,2.16,m.blue],[90.5,111,2.14,1.68,m.black]]){
     arch(x,rise,z,r,stone);
@@ -323,6 +330,13 @@ export function decorate(scene,world,m){
     const glass=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.78,roughness:.32});
     const lamp={x,y:y+1.6,z,color,lum:9};lamps.push(lamp);
     const centre=z-sign*3.5;
+    if(room==='ORANGE'){
+      const mineral=new T.MeshStandardMaterial({color:0xec7524,emissive:0xff6a16,emissiveIntensity:.68});
+      for(const side of [-1,1])for(let j=0;j<32;j++){
+        const a=x+side*(3.3+j*.081),h=y+.26+.04*j+.14*Math.sin(j*.63);
+        put(gem,j%3?mineral:glass,a,h,387.96,.052,.19,.094,-side*(.32+.86*rand()),0,0);
+      }
+    }
     for(const k of [-1,1]){
       for(const j of [-1,0,1]){
         box(jet,x+k*10,y+3.12,centre+j*6,.37,.18,5.99);
@@ -399,11 +413,7 @@ export function decorate(scene,world,m){
           put(blade,leaf,a,h*.44,c,.044,h,.042,rand()-.5,rand()-.5,0,grass[Math.floor(rand()*5)]);
           if(rand()<.048)put(gem,leaf,a,h*.8,c,.044,.042,.039,0,0,0,rand()<.5?0xf1d66d:0xb1a2ef);
         }
-        if(rand()<.11)for(let j=0,n=rand()*15+3;j<n;j++){
-          const a=x+dx*.075+dz*(rand()-.5)*.67,c=z+dz*.075+dx*(rand()-.5)*.67;
-          // Keep ivy above the lettering on wall-mounted direction signs.
-          put(gem,leaf,a,3.76-j*.07,c,.18,.209,.14,rand(),0,0,grass[Math.floor(rand()*3)]);
-        }
+        if(rand()<.09)trees.vine(x+dx*.08,z+dz*.08,Math.atan2(dx,dz),2+Math.floor(rand()*4));
       }
     }
   }
@@ -412,19 +422,16 @@ export function decorate(scene,world,m){
     let clear=true;
     for(let a=-4;a<=4;a+=2)for(let b=-4;b<=4;b+=2)if(world.floorCells.has(Math.floor(x+a)+','+Math.floor(z+b)))clear=false;
     if(!clear)continue;
-    const h=4+rand()*6;
-    put(blade,leaf,x,h*.5,z,.8,h,.75,0,0,0,0x4b3727);
-    for(let j=0;j<10;j++){
-      const a=rand()*6.28,r=rand()*3;
-      put(gem,leaf,x+Math.sin(a)*r,h+1.7-r*.72,z+Math.cos(a)*r,1.2+rand()*1.8,1+rand()*1.4,1.7+rand()*1.3,rand(),rand(),rand(),[0x41633c,0x64853e,0x325b3b,0x7d9548][j%4]);
-    }
+    if(Math.hypot(x-183,z-238.5)>7)trees.oakTree(x,z,4+rand()*6);
   }
   for(const {geo,mat,parts} of groups.values()){
     const mesh=new T.InstancedMesh(geo,mat,parts.length);
-    parts.forEach(([transform,color],i)=>{mesh.setMatrixAt(i,transform);if(mat===leaf)mesh.setColorAt(i,color);});
+    parts.forEach(([transform,color],i)=>{mesh.setMatrixAt(i,transform);if(mat===leaf||mat===trees.leaves)mesh.setColorAt(i,color);});
     mesh.castShadow=mat!==lit&&mat!==ember;mesh.receiveShadow=true;mesh.computeBoundingSphere();scene.add(mesh);
   }
+  for(const x of [151,164,176])lamps.push({x,y:-2.36,z:355.9,color:0x72c9ee,lum:8});
   const lights=Array.from({length:4},()=>{const light=new T.PointLight(0xffad54,0,12,1.65);scene.add(light);return light;});
+  const pools=catacombs(scene,lights,texture);
   const specks=Float32Array.from({length:630},()=>rand()*28-14);
   const cloud=new T.BufferGeometry();cloud.setAttribute('position',new T.BufferAttribute(specks,3));
   const dust=new T.Points(cloud,new T.PointsMaterial({color:0xffda8c,transparent:true,opacity:.66,size:.028,depthWrite:false}));
@@ -440,12 +447,14 @@ export function decorate(scene,world,m){
   const halo=new T.Mesh(new T.CylinderGeometry(.93,.29,2.74,48,1,true),
     new T.MeshBasicMaterial({color:0xffce78,transparent:true,opacity:.062,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));
   halo.position.set(171.5,2.74,196.5);scene.add(halo);
-  return (p,t,game,ceremony)=>{
+  return (p,t,game,ceremony,settings,homeLight)=>{
+    trees.wind.value=settings.motion?t:0;
+    welcome.update(p,t,homeLight,settings.motion);
     for(const update of stars)update(p,t,game.run);
     comet.visible=!game.gates['S-DOT'];
     halo.visible=game.won&&Math.hypot(p.x-altar.x,p.z-altar.z)<35;
     const {light=0,flare=0,lift=0}=ceremony??{};
-    altar.lum=game.won?38-12*light+4*flare:23;
+    altar.lum=game.won?38-12*light+4*flare:23+15*homeLight*(1-T.MathUtils.smoothstep(p.z,197,211));
     halo.position.y=2.74+lift;
     halo.material.opacity=.062+.035*light+.065*flare;
     halo.scale.x=halo.scale.z=1+.15*light+.36*flare;
@@ -457,7 +466,7 @@ export function decorate(scene,world,m){
         embers.setXYZ(count++,171.5+Math.sin(angle)*r,1.29+progress*2.71,196.5+Math.cos(angle)*r);
       }
     }
-    const sorted=lamps.filter(a=>Math.abs(a.y-p.y-2)<3.4);
+    const sorted=lamps.filter(a=>a.lum>0&&Math.abs(a.y-p.y-2)<3.4);
     const dist=a=>Math.hypot(a.x-p.x,a.z-p.z);
     sorted.sort((a,b)=>dist(a)-dist(b));
     lights.forEach((l,i)=>{
@@ -469,6 +478,7 @@ export function decorate(scene,world,m){
         embers.setXYZ(count++,a.x+Math.cos(j*2.2+t*3.1)*w,a.y+h*.64,a.z-.27+w*Math.sin(j+t*2));
       }
     });
+    pools(p,game.sim,settings);
     fire.setDrawRange(0,count);embers.needsUpdate=true;sparks.visible=count>0;
     dust.position.set(Math.round(p.x/16)*16+Math.cos(t*.12),p.y+Math.sin(t*.5),Math.round(p.z/16)*16);
   };

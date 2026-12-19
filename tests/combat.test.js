@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildWorld} from '../src/modern/world.js';
 import {createSimulation} from '../src/modern/simulation.js';
-import {DENS,MODES,hearts,inReach,dragonHealth,canParry} from '../src/modern/encounters.js';
+import {DENS,MODES,hearts,inReach,dragonHealth,canParry,recoveryLabel} from '../src/modern/encounters.js';
+import {preferences} from '../src/modern/temperament.js';
 import {savePosition,readSave,restoreSave} from '../src/modern/storage.js';
 import {START} from '../src/modern/quests.js';
 
@@ -64,9 +65,52 @@ test('no recovery under attack, safe retreat restores hearts and missing a slash
   walk(60);assert.equal(g.run.health,2);
   s.yaw=-Math.PI/2;walk(240,{forward:true,run:true});
   assert.ok(!g.run.caught);assert.equal(g.run.health,2);
-  s.teleport(START);walk(400);assert.equal(g.run.health,3);
+  s.teleport(START);
+  // Yorgle can still be pursuing for a few steps as we reach the forecourt.
+  until(()=>g.run.restTicks===1);
+  walk(1198);assert.equal(g.run.health,2);
+  walk(1);assert.equal(g.run.health,3);
   assert.equal(g.events.filter(e=>e.sound==='mend').length,1);
   g.strike();walk(36);assert.equal(g.run.health,3);
+}));
+
+test('each missing heart takes 20 seconds by default, including the third on Gentle',battle(({s,g,start,walk,until,reload})=>{
+  start(0,'story');until(()=>g.run.health===1,1500);
+  assert.equal(g.run.restTicks,0);
+  s.teleport(START);
+  for(let i=1;i<=3;i++){
+    assert.equal(recoveryLabel(g),'Next heart in 20s');
+    walk(900);
+    if(i===1)reload();
+    assert.equal(recoveryLabel(g),'Next heart in 5s');
+    walk(299);assert.equal(g.run.health,i);
+    walk(1);assert.equal(g.run.health,i+1);
+  }
+  assert.equal(g.run.captures,0);
+}));
+
+test('combat interrupts recovery, slider changes preserve safe time and zero heals only after combat',battle(({s,g,start,walk,until})=>{
+  const d=start();g.gameplay=preferences({heartSeconds:240});
+  until(()=>g.run.health===2);s.teleport(START);walk(180);
+  assert.equal(recoveryLabel(g),'Next heart in 237s');
+  g.gameplay.heartSeconds=5;
+  assert.equal(recoveryLabel(g),'Next heart in 2s');
+  s.teleport({x:d.x+3,y:d.y+.03,z:d.z,yaw:Math.PI/2});
+  walk(1);assert.equal(g.run.restTicks,0);
+  g.gameplay.heartSeconds=0;until(()=>g.run.health===1,900);
+  walk(8);assert.equal(g.run.health,1);
+  s.teleport(START);walk(1);assert.equal(g.run.health,3);
+  assert.equal(g.events.filter(e=>e.sound==='mend').length,1);
+}));
+
+test('240 seconds per heart survives save and reload, old countdown saves upgrade safely',battle(({s,g,start,walk,reload})=>{
+  start();s.teleport(START);g.gameplay=preferences({heartSeconds:240});
+  const old=g.snapshot();delete old.run.restTicks;old.run.rest=1.4;old.run.health=2;
+  assert.ok(g.restore(old));assert.equal(g.run.health,2);
+  assert.equal(recoveryLabel(g),'Next heart in 240s');
+  walk(3000);reload();assert.equal(recoveryLabel(g),'Next heart in 190s');
+  walk(11399);assert.equal(g.run.health,2);
+  walk(1);assert.equal(g.run.health,3);
 }));
 
 test('a stomp is a single ground impact, avoided by jumping or leaving the radius',battle(({s,g,start,until,walk})=>{
@@ -134,13 +178,13 @@ test('every guardian can be beaten by footwork on every challenge and stays pass
 test('legacy checkpoints retain defeated dragons, invalid health or combat timers never load',battle(({g,start})=>{
   start();
   const old=g.snapshot();
-  for(const key of ['health','rest','hurt','hitYaw','connected','swingSide'])delete old.run[key];
+  for(const key of ['health','restTicks','hurt','hitYaw','connected','swingSide'])delete old.run[key];
   for(const d of old.run.dragons)for(const key of ['health','flash','guarded','impact','turn','shock'])delete d[key];
   Object.assign(old.run.dragons[0],{state:'slain',duration:1.25,time:0});
   assert.ok(g.restore(old));assert.equal(g.run.health,3);assert.equal(g.run.dragons[0].health,0);
   assert.equal(g.run.dragons[1].health,5);assert.ok(g.validSnapshot(g.snapshot()));
   assert.equal(old.run.health,undefined);
-  for(const invalid of [{health:-1},{health:1.2},{health:4},{health:0},{hurt:8},{rest:'6'},{hitYaw:NaN},{connected:2}]){
+  for(const invalid of [{health:-1},{health:1.2},{health:4},{health:0},{hurt:8},{rest:'6'},{restTicks:-1},{restTicks:14401},{restTicks:.1},{hitYaw:NaN},{connected:2}]){
     const snap=g.snapshot();Object.assign(snap.run,invalid);
     assert.equal(g.validSnapshot(snap),false);
   }

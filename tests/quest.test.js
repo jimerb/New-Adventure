@@ -256,8 +256,9 @@ test('sword requires direction and timing, capture restores safe footing and kee
   assert.ok(restoreSave(s,saved));tick(s,110);
   assert.ok(g.gates['G-Y']);assert.equal(g.run.dragons[0].health,3);assert.equal(g.run.captures,1);
   assert.equal(g.run.health,3);
-  assert.ok(Math.abs(s.position.x-START.x)<.05);assert.equal(g.items.chalice.state,'loose');
-  assert.match(g.pickup('chalice'),/Carrying/);
+  assert.ok(Math.hypot(s.position.x-166,s.position.z-354.5)<4);
+  assert.ok(s.position.y<-5&&s.grounded&&g.run.grace>0);
+  assert.equal(g.held.id,'chalice');
 }));
 test('sidestep during windup avoids a bite, and stone shields both parties',run((s,g)=>{
   g.newAdventure(2);s.teleport({x:149,y:.03,z:247.5,yaw:Math.PI/2});g.run.grace=0;

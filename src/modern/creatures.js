@@ -128,7 +128,10 @@ export async function cast(scene){
       const side=(p.x-d.x)*Math.cos(d.yaw)-(p.z-d.z)*Math.sin(d.yaw);
       const tuck=fallen?0:liveNeck(room,side,den.size);
       breath(t,heat);
-      scales.emissiveIntensity=flash*.45;
+      // The wet scales pick up the cool light of the lower passage.
+      if(i===1)scales.emissive.setHex(flash?0xffbe78:0x469591);
+      const sheen=i===1&&!fallen ? .044+.036*heat:0;
+      scales.emissiveIntensity=flash?flash*.45:sheen;
       mouth.emissiveIntensity=heat*heat*.94;
       const fade=smoothstep(death,.06,.51);
       eyes.emissiveIntensity=(1-fade)*(.55+heat*1.6+rear);

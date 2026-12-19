@@ -6,6 +6,7 @@ export const STARS=[
   {room:'ORANGE',label:'Orange room',x:258,y:-5.2,z:381.5,color:0xffad5b,sign:1},
 ];
 export const lanternReach={normal:13,upgraded:22};
+export const reachFor=run=>lanternReach.normal+3*(run?.stars?.length??0);
 export const completed=run=>run?.stars?.length===STARS.length;
 export const remaining=run=>STARS.filter(star=>!run?.stars?.includes(star.room));
 export function validStars(stars){
@@ -23,5 +24,5 @@ export function collectStar(game){
   (run.stars??=[]).push(star.room);
   const next=remaining(run).map(a=>a.label);
   if(!next.length)game.emit('starlight','All three stars! Your lantern now shines farther underground.');
-  else game.emit('star','Lantern star '+run.stars.length+' of 3 · Next, explore the '+next.join(' and ')+'.');
+  else game.emit('star','Lantern star '+run.stars.length+' of 3 · Light reaches '+reachFor(run)+' metres.');
 }

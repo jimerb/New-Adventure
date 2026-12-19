@@ -1,0 +1,50 @@
+#settings .panel{
+  width:min(910px,96vw);padding:clamp(16px,3vh,30px) clamp(20px,3vw,36px);
+  background:radial-gradient(ellipse at top left,#223338,transparent 70%),linear-gradient(135deg,#16252d,#0c151d);
+  border:1px solid #ddb45f;outline:1px solid #806c41;outline-offset:-7px;
+  scrollbar-width:thin;scrollbar-color:#917748 #13212a
+}
+#settings .settings-title h2{font:clamp(28px,4vh,40px) Georgia,serif}
+.settings-tabs{display:flex;gap:6px;border-bottom:1px solid #e0bf7257;margin:10px 0 16px}
+#settings .settings-tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 22px;color:#bbc9c9}
+#settings .settings-tabs button[aria-selected=true]{border-color:#efc365;background:linear-gradient(transparent,#d49e3926);color:#ffe0a0;font-weight:650}
+#settings .settings-tabs button:hover{background-color:#ffffff0e}
+#settings .panel .settings-columns{margin:0}
+#settings #carry-help{margin-bottom:16px}
+#settings #dragon-choices label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font:21px Georgia,serif;color:#ffefcd;margin:0;padding:16px 0;border-bottom:1px solid #efd08826}
+#dragon-choices{margin:8px 0 14px}
+#dragon-choices .dragon-seal{width:48px;display:block;border-color:#e1c278}
+#dragon-choices label:nth-child(2) .likeness{filter:hue-rotate(65deg)}
+#dragon-choices label:nth-child(3) .likeness{filter:hue-rotate(-38deg) saturate(1.55)}
+#settings #dragon-choices select{margin:0;width:115px;font:16px 'Segoe UI',sans-serif}
+#settings .hunt-settings .check{font-size:17px;color:#ffe9bd;margin:20px 0 8px}
+#settings input[type=checkbox]{accent-color:#edc572}
+#gameplay-options h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#efc365;margin:19px 0 10px}
+#settings .muted{margin:0;color:#b1c2c5;font-size:14px;line-height:1.5}
+#hunt-preview{background:#08141b99;border-left:2px solid #d7ad5b;padding:11px 15px;line-height:1.75;color:#f4ebd5;font-size:15px;margin:0 0 10px}
+.recovery-setting{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 36px;border-top:1px solid #e0bf7257;margin-top:15px;padding-top:14px}
+#settings .panel .recovery-setting label{font:20px Georgia,serif;color:#ecd599;margin:0 0 4px}
+.recovery-setting label span{color:#ff8674;margin-right:4px}
+.recovery-scale{display:flex;align-items:baseline;justify-content:space-between;color:#b1c2c5;font-size:13px}
+.recovery-scale output{color:#ffefcd;font-size:16px;font-variant-numeric:tabular-nums}
+#settings #heart-seconds{margin:9px 0 0;cursor:pointer}
+.hunt-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid #e0bf7257;margin-top:15px;padding-top:14px}
+#settings .hunt-actions button{font-size:15px;color:#f5e7c2}
+#settings:has(#control-layout[open]) .pad-help{display:none}
+@media(min-width:761px) and (max-height:840px){
+  #settings .panel{max-height:97vh;padding:15px 26px}
+  .settings-tabs{margin:2px 0 10px}
+  #settings #control-layout{margin:5px 0 10px;padding:6px 0}
+  #settings .panel .play-settings label{margin:7px 0}
+  #settings .panel input[type=range]{margin-top:6px}
+  #settings .panel select{padding:7px}
+}
+@media(max-width:800px){
+  .recovery-setting{grid-template-columns:1fr}
+  #settings .settings-columns{grid-template-columns:1fr;gap:18px}
+  #settings .way-settings{padding:0;border:none}
+  #settings #dragon-choices label{font-size:17px;gap:8px}
+  #dragon-choices .dragon-seal{width:32px}
+  #settings #dragon-choices select{width:94px;font-size:14px;padding:6px}
+  #settings .settings-tabs button{padding:8px 14px}
+}
