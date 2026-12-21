@@ -7,6 +7,8 @@ const circuits=[
   [[176.5,349.5],[152.5,355.5],[162.5,374.5],[163.5,351.5],[163.5,331.5]],
   [[90.5,162.5],[90.5,206.5],[97.5,223.5],[90.5,162.5],[90.5,127.5],[80.5,127.5],[100.5,127.5]]
 ];
+// The narrow arch east of Yellow separates two dragon-sized road networks.
+const eastRoad=[[185.5,247.5],[206.5,247.5],[220.5,247.5],[198.5,247.5]];
 const cache=new WeakMap(),memory=new WeakMap();
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function nearStairs(sim,p,pad=0){
@@ -29,7 +31,8 @@ function network(sim,i,den,gates){
   // Only visit the connected part of this den's floor. Opening a remote
   // gate mustn't rebuild the entire kingdom in the middle of a chase.
   if(!cache.has(sim))cache.set(sim,new Map());
-  const maps=cache.get(sim),gate=['G-Y','G-W','G-B'][i],id=i+':'+Boolean(gates[gate]);
+  const east=i===0&&den.x>181;
+  const maps=cache.get(sim),gate=['G-Y','G-W','G-B'][i],id=(east?'east':i)+':'+Boolean(gates[gate]);
   if(maps.has(id))return maps.get(id);
   const floor=sim.geometry.floorLayers[den.y<0?1:0];
   const key=p=>Math.floor(p.x)+','+Math.floor(p.z);
@@ -48,7 +51,7 @@ function network(sim,i,den,gates){
     const links=[visit(x+1,z),visit(x-1,z),visit(x,z+1),visit(x,z-1)];
     edges.set(k,links.filter(Boolean).map(to=>({to})));
   }
-  const stops=circuits[i].map(([x,z])=>nodes.get(key({x,z}))).filter(Boolean);
+  const stops=(east?eastRoad:circuits[i]).map(([x,z])=>nodes.get(key({x,z}))).filter(Boolean);
   const area={nodes,edges,key,stops};
   maps.set(id,area);
   return area;

@@ -75,7 +75,7 @@ export function catacombs(scene,lights,noise){
     return (p,t,run,lantern,motion)=>{
       group.visible=p.y<-1.8&&Math.hypot(p.x-x,p.z-z)<23;
       if(!group.visible)return;
-      const age=dripAge(pool,t),d=run?.dragons[1];
+      const age=dripAge(pool,t),d=run?.dragons.find(dragon=>dragon.y<-2);
       if(run!==lastRun){lastRun=run;lastFoot=-1;impact=-3;}
       if(d&&d.state!=='slain'&&wetStep(d)!==lastFoot){
         if(lastFoot>=0&&Math.hypot(x-d.x,z-d.z)<7)impact=t;

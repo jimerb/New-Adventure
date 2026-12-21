@@ -1,10 +1,15 @@
 import {trailGraph,findRoutes} from './navigation.js';
 import {objective} from './quests.js';
-export const BREADCRUMB_TARGETS={quest:'Current quest',stars:'Optional · lantern stars',sword:'Find the sword',ladder:'Find the ladder',magnet:'Find the magnet',blue:'Black Castle · blue maze walk', 'blue-ladder':'Blue maze · ladder shortcut',white:'White castle entrance',maze:'White castle labyrinth',yellow:'Yellow castle entrance',surface:'Nearest surface exit'};
+const adaptiveTargets={
+  quest:'Current quest',stars:'Optional · lantern stars',
+  'black-key':'Unlock Black Castle','white-key':'Unlock White Castle','yellow-key':'Unlock Yellow Castle',
+  sword:'Find the sword',ladder:'Find the ladder',magnet:'Find the magnet',
+};
+export const BREADCRUMB_TARGETS={...adaptiveTargets,blue:'Black Castle · blue maze walk', 'blue-ladder':'Blue maze · ladder shortcut',white:'White castle entrance',maze:'White castle labyrinth',yellow:'Yellow castle entrance',surface:'Nearest surface exit'};
 export class Breadcrumbs {
   constructor(sim){this.sim=sim;this.signature='';this.routeKey='';this.points=[];this.status='';}
   configure(destination) {
-    const s=this.sim,adaptive=['quest','stars','sword','ladder','magnet'].includes(destination);
+    const s=this.sim,adaptive=Object.hasOwn(adaptiveTargets,destination);
     const goal=adaptive?objective(s.game,destination):null;
     const ladder=destination==='blue-ladder'||(adaptive?s.game.ladder.wallId:false);
     const geometry=JSON.stringify([s.game.gates,ladder]);
@@ -75,7 +80,7 @@ export class Breadcrumbs {
   }
   guidance(destination) {
     if(this.sim.game.climb)return 'W to climb · S to reverse';
-    if(!this.points.length||!['quest','stars','sword','magnet','ladder'].includes(destination))return this.status;
+    if(!this.points.length||!Object.hasOwn(adaptiveTargets,destination))return this.status;
     const s=this.sim,p=s.position;
     const q=this.points.find(a=>Math.hypot(a.x-p.x,a.z-p.z)>=1.6)??this.points.at(-1);
     const label=destination==='quest'?'Trail':this.label;

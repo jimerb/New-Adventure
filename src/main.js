@@ -2,7 +2,7 @@ import './style.css';
 import './pause.css';
 import './settings.css';
 import {settingsTabs} from './modern/settings.js';
-import {objective,zoneName,accessFor} from './modern/quests.js';
+import {objective,zoneName,accessFor,randomSeed} from './modern/quests.js';
 import {recordFinish} from './modern/chronicle.js';
 import {Soundscape} from './modern/sound.js';
 import {CEREMONY_SECONDS,ceremonyFrame} from './modern/celebration.js';
@@ -138,6 +138,10 @@ function currentMap(){
   if(floorOf(p))return p.z<200?'crossing':p.z<342&&p.x<185?'white':'south';
   return p.z<156?'black':p.z<235&&p.x<151?'blueMaze':'blue';
 }
+function currentObjective(){
+  const dest=settings.breadcrumbDestination;
+  return objective(sim.game,settings.breadcrumbs&&dest.endsWith('-key')?dest:'quest');
+}
 function refreshMap(){
   const p=sim.position,c=$('overhead'),target=$('walk-to').value;
   c.usingPad=bindings.usingPad;
@@ -147,7 +151,7 @@ function refreshMap(){
   $('atlas-trail').value=settings.breadcrumbs?settings.breadcrumbDestination:'off';
   $('map-place').textContent=c.walk.stair?'Stairs · '+c.walk.stair.id:locationName();
   const facing=compassHeading(sim.yaw).direction;
-  const detail=target?'To '+CASTLES[target].name:sim.game.run?bindings.hint(objective(sim.game)?.label??'Kingdom restored'):'X '+p.x.toFixed(1)+' · Z '+p.z.toFixed(1)+' m';
+  const detail=target?'To '+CASTLES[target].name:sim.game.run?bindings.hint(currentObjective()?.label??'Kingdom restored'):'X '+p.x.toFixed(1)+' · Z '+p.z.toFixed(1)+' m';
   const floor=c.walk.stair?'Stairway':floorOf(p)?'Underground':'Surface';
   $('coordinates').textContent=floor+' · Facing '+facing+'   /   '+detail;
   const route=c.route,arrived=route&&route.metres<2;
@@ -309,7 +313,7 @@ function updateAim(now) {
   if(!$('breadcrumb-status').hidden)setText('breadcrumb-status',bindings.hint(view.breadcrumbs.guidance(settings.breadcrumbDestination)));
   const direction=view.direction();lookTarget=sim.game.target(view.camera.position,direction);
   updateHand();
-  const g=sim.game,r=g.run,goal=r?objective(g):null;
+  const g=sim.game,r=g.run,goal=r?currentObjective():null;
   setText('objective',training?'Dragon practice':bindings.hint(r?(goal?.label??'Kingdom restored'):(g.won?'The chalice is home':'Return the chalice to Yellow')));
   const danger=$('danger');
   const i=g.won?-1:r?.dragons.findIndex(fighting)??-1;
@@ -476,9 +480,9 @@ window.addEventListener('pagehide',()=>{if(sim)save();stopLoop();});
 canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();pause('Graphics context lost. Reload to resume from saved safe footing.');});
 canvas.addEventListener('webglcontextrestored',()=>{draw();});
 $('new-game').onclick=()=>{
-  mode='setup';show('setup');$('seed').value='';
+  mode='setup';show('setup');$('seed').value=randomSeed();
   setText('carry-rule',settings.multiCarry?'Carry four items. Switch with '+(bindings.usingPad?'D-pad left or right.':'1–4 or the mouse wheel.'):'Carry one item. Each pickup drops your previous item nearby.');
-  $('setup-note').textContent=readSave(checkpoints,sim)?'Starting replaces your current save. Use the same seed to replay the layout.':!storage?temporaryNote:'Use the same seed to replay a layout. Your progress saves in this browser.';
+  $('setup-note').textContent=readSave(checkpoints,sim)?'Starting replaces your current save. Keep this random seed or enter your own.':!storage?temporaryNote:'Each seed changes the quest, dragons and bat. Enter a previous seed to replay it.';
   $('begin').focus();
 };
 let replaying=false;
@@ -487,15 +491,16 @@ $('replay').onclick=()=>{
   if(!r)return;
   stopLoop();audio.hush();$('new-game').click();replaying=true;
   $('seed').value=r.seed;$('difficulty').value=r.mode;
-  $('setup-note').textContent='Use this layout again or change the seed. Starting replaces your completed journey.';
+  $('setup-note').textContent='Replay this journey or change the seed. Starting replaces your completed journey.';
 };
 $('setup-back').onclick=()=>{
   mode=replaying?'victory':'menu';replaying=false;show(mode);draw(true);
   if(mode==='victory')$('explore').focus();
 };
 $('begin').onclick=()=>{
-  const seed=$('seed').value.trim()||String(crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000);
-  try{sim.game.newAdventure(seed,$('difficulty').value);}
+  const seed=$('seed').value.trim()||randomSeed(),previous=sim.game.run;
+  const version=replaying&&previous?.seed===seed?previous.version:undefined;
+  try{sim.game.newAdventure(seed,$('difficulty').value,version);}
   catch(error){$('setup-note').textContent=error.message;return;}
   beforePractice=null;replaying=false;started=true;$('walk-to').value='';settings.breadcrumbDestination='quest';settings.breadcrumbs=$('guide').checked;
   $('breadcrumbs').checked=settings.breadcrumbs;$('breadcrumb-destination').value='quest';

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildWorld} from '../src/modern/world.js';
 import {createSimulation} from '../src/modern/simulation.js';
-import {accessFor,generate,solvable,objective,START} from '../src/modern/quests.js';
+import {accessFor,generate,solvable,objective,START,GENERATOR,LEGACY} from '../src/modern/quests.js';
+import {batProfile,blackWarden,newRun,validRun} from '../src/modern/encounters.js';
 import {Breadcrumbs} from '../src/modern/breadcrumbs.js';
 import {navigationGraph,trailGraph} from '../src/modern/navigation.js';
 import {readSave,restoreSave,savePosition} from '../src/modern/storage.js';
@@ -18,15 +19,90 @@ const aim=(s,p)=>{
   return s.game.target({...from,y:from.y+1.65},{x:-Math.sin(s.yaw)*Math.cos(s.pitch),y:Math.sin(s.pitch),z:-Math.cos(s.yaw)*Math.cos(s.pitch)});
 };
 test('1,000 live placements have reversible lock paths, varied order and fixed Dot',run((s,g,m)=>{
-  const goals=new Set(),first=new Set();
+  const goals=new Set(),first=new Set(),swords=new Set(),bats=new Set(),rhindle=new Set();
+  let vaultedKey=false;
   for(let seed=0;seed<1000;seed++){
     const items=generate(s,seed);
     assert.ok(solvable(m,items));goals.add(m.region(items.chalice.position));
-    first.add(Object.keys(items).find(id=>id.endsWith('-key')&&m.walkable(items[id].position)));
+    const keys=Object.keys(items).filter(id=>id.endsWith('-key'));
+    first.add(keys.filter(id=>m.walkable(items[id].position)).sort().join(','));
+    vaultedKey||=keys.some(id=>m.locks.get(m.region(items[id].position))?.inside);
+    swords.add(m.pool.find(t=>t.p.x===items.sword.position.x&&t.p.z===items.sword.position.z&&t.p.y===items.sword.position.y).room);
+    const r=newRun(String(seed),'adventure');
+    assert.ok(validRun(s,r,{items,gates:{}}));
+    assert.equal(m.locks.get(m.region(r.dragons[blackWarden(r)]))?.id,'G-B');
+    assert.equal(r.dragons.filter(d=>m.region(d)===m.home).length,2);
+    bats.add(batProfile(r).territory);rhindle.add(r.dragons[2].z);
+    if(r.version===GENERATOR)for(const d of r.dragons)for(const {position:p} of Object.values(items)){
+      assert.ok(Math.hypot(d.x-p.x,d.y-p.y,d.z-p.z)>3.5);
+    }
     assert.deepEqual(items,generate(s,String(seed)));
   }
-  assert.equal(goals.size,5);assert.equal(first.size,3);
+  assert.equal(goals.size,7);assert.equal(first.size,7);assert.ok(vaultedKey);
+  assert.equal(bats.size,3);assert.equal(rhindle.size,3);
+  for(const room of ['road','approach','PURPLE','ORANGE','EAST','GREEN'])assert.ok(swords.has(room),room);
   assert.ok(m.pool.some(t=>t.id.startsWith('P-')));
+}));
+test('blank journeys roll a replayable seed and old checkpoints retain their generator',run((s,g)=>{
+  for(const value of [undefined,'','  ']){
+    g.newAdventure(value);
+    const start=g.snapshot(),seed=g.run.seed;
+    assert.match(seed,/^[1-9]\d{5}$/);assert.equal(g.run.version,GENERATOR);
+    tick(s,60);g.newAdventure(' '+seed+' ');
+    assert.deepEqual(g.snapshot(),start);
+  }
+  g.newAdventure('moon','brave',LEGACY);const old=g.snapshot();
+  g.newAdventure('moon','brave');assert.notDeepEqual(g.items,old.items);
+  assert.ok(g.restore(old));assert.deepEqual(g.snapshot(),old);
+}));
+test('castle trails allow any open start and follow a vault dependency before returning to the quest',run((s,g)=>{
+  g.newAdventure(2);
+  const trail=new Breadcrumbs(s);
+  for(const key of ['black-key','white-key','yellow-key']){
+    trail.update({breadcrumbs:true,breadcrumbDestination:key});
+    assert.equal(objective(g,key).id,key);assert.ok(trail.points.length);
+  }
+  g.newAdventure(6);
+  assert.equal(objective(g,'white-key').id,'black-key');
+  const open=(key,id)=>{
+    g.giveItem(key);assert.equal(objective(g,key).id,id);
+    g.use({box:s.geometry.boxes.find(b=>b.id===id)});
+  };
+  open('black-key','G-B');
+  assert.equal(objective(g,'white-key').id,'ladder');
+  g.giveItem('ladder');assert.equal(objective(g,'white-key').id,'L-05');
+  open('white-key','G-W');
+  assert.deepEqual(objective(g,'white-key'),objective(g));
+}));
+test('a shuffled Black Castle patrol respects the gate and answers it after reload',run((s,g,m)=>{
+  g.newAdventure(3);const i=blackWarden(g.run);
+  assert.notEqual(i,2);
+  tick(s,1500);assert.ok(g.restore(g.snapshot()));
+  const d=g.run.dragons[i];
+  assert.equal(m.locks.get(m.region(d)).id,'G-B');
+  const invalid=g.snapshot();Object.assign(invalid.run.dragons[i],{x:90.5,z:162.5});
+  assert.equal(g.validSnapshot(invalid),false);
+  g.giveItem('black-key');g.use({box:s.geometry.boxes.find(b=>b.id==='G-B')});
+  assert.ok(g.events.some(e=>e.sound==='gate-answer'&&e.source===d));
+  tick(s,1200);assert.equal(m.region(d),m.home);assert.ok(g.validSnapshot(g.snapshot()));
+}));
+test('the bat honors its territory, warning and cooldown through a checkpoint',run((s,g)=>{
+  for(const seed of [3,6,0]){
+    g.newAdventure(seed);
+    const habits=batProfile(g.run);
+    assert.equal(g.run.bat.time,habits.first);
+    for(const p of [{x:174,y:0,z:247.5},{x:258,y:-5.2,z:379}]){
+      s.teleport({...p,x:p.x-4,y:p.y+.03});
+      g.items.sword.position=p;g.run.grace=0;g.run.bat.time=0;
+      tick(s,1);
+      if(habits.territory!=='both'&&habits.territory!==(p.y<0?'lower':'surface')){
+        assert.equal(g.run.bat.state,'rest');continue;
+      }
+      assert.equal(g.run.bat.state,'swoop');assert.equal(g.run.bat.duration,habits.warning);
+      assert.ok(g.restore(g.snapshot()));assert.deepEqual(batProfile(g.run),habits);
+      g.strike();assert.equal(g.run.bat.time,23*habits.rest);
+    }
+  }
 }));
 test('reject circular keys, self-locked doors, unreachable ladder, secret and invalid floor',run((s,g,m)=>{
   const a=generate(s,1),bad=changes=>{
@@ -102,7 +178,7 @@ test('victory freezes the record and removes active encounters even after a relo
 }));
 test('a pursuit cannot wedge a dragon into either narrow castle door',run((s,g)=>{
   for(const [i,x,z,y] of [[1,163.5,341.5,-5.2],[2,90.5,117.5,0]]){
-    g.newAdventure(147);
+    g.newAdventure(1);
     const d=g.run.dragons[i];
     s.teleport({x,y:y+.03,z:z+5,yaw:0});
     g.run.grace=0;tick(s,60);
@@ -261,7 +337,7 @@ test('sword requires direction and timing, capture restores safe footing and kee
   assert.equal(g.held.id,'chalice');
 }));
 test('sidestep during windup avoids a bite, and stone shields both parties',run((s,g)=>{
-  g.newAdventure(2);s.teleport({x:149,y:.03,z:247.5,yaw:Math.PI/2});g.run.grace=0;
+  g.newAdventure(1);s.teleport({x:149,y:.03,z:247.5,yaw:Math.PI/2});g.run.grace=0;
   tick(s,50);assert.equal(g.run.dragons[0].state,'windup');
   tick(s,23,{right:true,run:true});tick(s,100);assert.equal(g.run.captures,0);
   assert.ok(g.events.some(e=>e.sound==='miss'));
@@ -280,16 +356,21 @@ test('bat warns, can be repelled and delivers each kind of cargo, even after rel
 }));
 test('walk seeded quests from spawn to victory using only the trail, movement and aimed use',run((s,g)=>{
   const dist=(p,q)=>Math.hypot(p.x-q.x,p.z-q.z);
-  const walk=(p,canSkip)=>{
+  const walk=(p,next)=>{
     for(let t=0;t<240&&dist(s.position,p)>.12;t++){
-      if(canSkip&&g.run.dragons.some(d=>Math.abs(d.y-p.y)<1&&dist(p,d)<3.16))return;
+      // A dragon can cover a corner. Only skip past it if the next step
+      // is in sight, or the walker will run straight into the adjoining wall.
+      if(next&&g.run.dragons.some(d=>Math.abs(d.y-p.y)<1&&dist(p,d)<3.16)
+        &&g.visible({...s.position,y:s.position.y+1},{...next,y:next.y+1},8))return;
       s.yaw=Math.atan2(s.position.x-p.x,s.position.z-p.z);
       if(g.run.bat.state==='swoop')g.strike();
       s.step({forward:true,run:true});
     }
     assert.ok(dist(s.position,p)<.2,JSON.stringify([g.run.seed,s.position,p,g.events.slice(-3)]));
   };
-  for(const seed of [0,1,4,5,7]){
+  // Include three free keys, a vaulted key, Yellow's hall, two separate
+  // vaults on one quest and the far eastern Purple room.
+  for(const seed of [0,1,4,5,7,2,6,11,14,109]){
     g.newAdventure(seed,'story');const trail=new Breadcrumbs(s);
     for(let turn=0;turn<24&&(seed===1||seed===4?!g.run.discovered:!g.won);turn++){
       const goal=objective(g);
@@ -309,7 +390,7 @@ test('walk seeded quests from spawn to victory using only the trail, movement an
           continue;
         }
         if(i>=route.length-2&&dist(s.position,goal.point)<1.7)break;
-        walk(p,i<route.length-2);
+        walk(p,i<route.length-2&&route[i+1]);
       }
       tick(s,3);
       if(goal.id==='plaque'){

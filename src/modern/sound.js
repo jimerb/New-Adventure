@@ -233,7 +233,7 @@ export class Soundscape {
         this.note(2400,.17,.19*gain,'noise',0,620,pan);
         this.note(820,.23,.016*gain,'sine',.19,590,pan*.6);
       }
-      const d=sim.game.run?.dragons[1];
+      const d=sim.game.run?.dragons.find(dragon=>dragon.y<-2);
       if(d&&!sim.game.won&&d.state!=='slain'){
         const step=wetStep(d),gain=Math.max(0,1-Math.hypot(d.x-p.x,d.z-p.z)/16);
         if(this.lastStep!=null&&step!==this.lastStep&&gain){

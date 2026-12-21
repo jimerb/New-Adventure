@@ -1,13 +1,14 @@
-import {accessFor,GENERATOR,START} from './quests.js';
+import {accessFor,dice,dragonPosts,generatorFor,GENERATOR,LEGACY,START} from './quests.js';
 import {collectStar,validStars} from './starlight.js';
 import {defaults,temperament,MAX_HEART_SECONDS} from './temperament.js';
 import {bottleneck,clearBody,intent,legalDragon,nearStairs,observe,roam,sanctuary,territory} from './roaming.js';
 
-export const DENS=[
-  {name:'Yorgle',color:0xd69a29,x:146,y:0,z:247.5,range:12,speed:3,wind:1.12,size:1.03,health:4,pattern:['windup','rear']},
-  {name:'Grundle',color:0x52894f,x:163.5,y:-5.2,z:354.5,range:16,speed:3.65,wind:.94,size:.96,north:347.5,south:360.5,health:5,pattern:['windup','rear','rear']},
-  {name:'Rhindle',color:0xb73b2a,x:90.5,y:0,z:127.5,range:14,speed:4.4,wind:.82,size:1.09,north:121,south:133.5,health:6,pattern:['windup','rear','windup','windup']},
+const dragons=[
+  {name:'Yorgle',color:0xd69a29,speed:3,wind:1.12,size:1.03,health:4,pattern:['windup','rear']},
+  {name:'Grundle',color:0x52894f,speed:3.65,wind:.94,size:.96,health:5,pattern:['windup','rear','rear']},
+  {name:'Rhindle',color:0xb73b2a,speed:4.4,wind:.82,size:1.09,health:6,pattern:['windup','rear','windup','windup']},
 ];
+export const DENS=dragonPosts('1').map(post=>({...dragons[post.i],...post}));
 export const MODES={story:.73,adventure:1,brave:1.17};
 const ticksPerSecond=60,dt=1/ticksPerSecond,clamp=t=>Math.min(1,Math.max(0,t));
 const range=(p,q)=>Math.hypot(q.x-p.x,q.z-p.z);
@@ -26,13 +27,27 @@ export const fighting=d=>!['patrol','search','slain'].includes(d.state);
 const states=['patrol','notice','pursue','windup','bite','rear','stomp','exposed','recover','recoil','circle','search','slain'];
 const playerStats=mode=>({health:hearts(mode),hurt:0,hitYaw:0,restTicks:0,swingSide:-1,connected:false});
 const dragonStats=(den,mode)=>({health:dragonHealth(den,mode),turn:0,guarded:false,flash:0,impact:'',shock:0});
-function dragon(den,i,mode){
-  const {x,y,z}=den;
-  return {x,y,z,yaw:i===0?Math.PI/2:0,state:'patrol',time:0,duration:0,stride:0,dir:1,...dragonStats(den,mode)};
+// Keep combat stats, voices and temperament attached to the named dragon.
+// Doors, patrol routes and guard limits belong to its assigned post.
+const plans=new WeakMap();
+function densFor(run){
+  if(plans.has(run))return plans.get(run);
+  const dens=dragonPosts(run.seed,run.version).map(post=>({...dragons[post.i],...post}));
+  plans.set(run,dens);return dens;
 }
-export function newRun(seed,mode){
-  return {version:GENERATOR,seed,mode,elapsed:0,captures:0,grace:3,caught:0,thrust:0,...playerStats(mode),dragons:DENS.map((den,i)=>dragon(den,i,mode)),
-    bat:{state:'rest',time:14},thefts:0,discovered:false,stars:[]};
+export function blackWarden(run){
+  return densFor(run).findIndex(den=>den.post===2);
+}
+function dragon(den,mode){
+  const {x,y,z}=den;
+  return {x,y,z,yaw:den.post===0?Math.PI/2:0,state:'patrol',time:0,duration:0,stride:0,dir:1,...dragonStats(den,mode)};
+}
+export function newRun(seed,mode,version=generatorFor(seed)){
+  const run={version,seed,mode,elapsed:0,captures:0,grace:3,caught:0,thrust:0,...playerStats(mode),
+    thefts:0,discovered:false,stars:[]};
+  run.dragons=densFor(run).map(den=>dragon(den,mode));
+  rest(run,batProfile(run).first);
+  return run;
 }
 // Upgrade a copy of an old checkpoint. A defeated warden must stay defeated.
 export function restoreCombat(r){
@@ -64,16 +79,17 @@ function validCombat(r){
 export function validRun(sim,r,save){
   if(!r)return Object.values(save.items).every(i=>i.state!=='bat');
   if(!validStars(r.stars))return false;
-  if(r.version!==GENERATOR||typeof r.seed!=='string'||!r.seed.length||r.seed.length>40||!Object.hasOwn(MODES,r.mode))return false;
+  if(![GENERATOR,LEGACY].includes(r.version)||typeof r.seed!=='string'||!r.seed.length||r.seed.length>40||!Object.hasOwn(MODES,r.mode))return false;
   if(![r.elapsed,r.grace,r.caught,r.thrust,r.thefts,r.captures].every(n=>Number.isFinite(n)&&n>=0)||r.thrust>.6||r.caught>2||r.grace>10||typeof r.discovered!=='boolean')return false;
   if(!Number.isSafeInteger(r.thefts)||!Number.isSafeInteger(r.captures)||r.discovered&&!save.gates['S-DOT'])return false;
   if(r.lastDrop!==undefined&&(!stealable(r.lastDrop)||!save.items[r.lastDrop]))return false;
   if(r.dropTime!==undefined&&(!Number.isFinite(r.dropTime)||r.dropTime<0||r.dropTime>12))return false;
   if(r.assisted!==undefined&&typeof r.assisted!=='boolean')return false;
   if(r.hunting!==undefined&&typeof r.hunting!=='boolean')return false;
-  if(!Array.isArray(r.dragons)||r.dragons.length!==DENS.length||!r.dragons.every((d,i)=>spot(d)&&d.y===DENS[i].y&&states.includes(d.state)
+  const dens=densFor(r);
+  if(!Array.isArray(r.dragons)||r.dragons.length!==DENS.length||!r.dragons.every((d,i)=>spot(d)&&d.y===dens[i].y&&states.includes(d.state)
     &&[d.yaw,d.time,d.stride,d.duration].every(Number.isFinite)&&Math.abs(d.dir)===1&&d.time>=0&&d.time<=4&&d.duration>=0&&d.duration<=4
-    &&(d.state==='patrol'||d.duration>0&&d.time<=d.duration)&&legalDragon(sim,d,i,DENS[i],save.gates))||!validCombat(r))return false;
+    &&(d.state==='patrol'||d.duration>0&&d.time<=d.duration)&&legalDragon(sim,d,dens[i].post,dens[i],save.gates))||!validCombat(r))return false;
   const b=r.bat,cargo=Object.values(save.items).filter(i=>i.state==='bat');
   if(!b||!['rest','swoop','carry','leave'].includes(b.state)||!Number.isFinite(b.time)||b.time<0||b.time>60)return false;
   if(b.state==='carry'?(cargo.length!==1||cargo[0].id!==b.id):cargo.length)return false;
@@ -92,9 +108,8 @@ export const roleFor=(game,i)=>temperament(game.gameplay??defaults,i,game.has('c
 const inHall=(p,den,margin=0)=>den.north===undefined||p.z>=den.north-margin&&p.z<=den.south+margin;
 function walk(sim,d,den,amount,yaw=d.yaw,returning=false){
   const next={x:d.x+Math.sin(yaw)*amount,y:d.y,z:d.z+Math.cos(yaw)*amount};
-  const i=DENS.indexOf(den);
-  if(!territory(i,next,sim.game.gates)||nearStairs(sim,next,1.4)||!clearBody(sim,next))return false;
-  if(!returning&&!roleFor(sim.game,i)&&(!inHall(next,den)||range(next,den)>den.range))return false;
+  if(!territory(den.post,next,sim.game.gates)||nearStairs(sim,next,1.4)||!clearBody(sim,next))return false;
+  if(!returning&&!roleFor(sim.game,den.i)&&(!inHall(next,den)||range(next,den)>den.range))return false;
   Object.assign(d,next);d.stride+=amount*3.55;return true;
 }
 // Project inward movement onto the flank rather than pinning the player
@@ -189,12 +204,12 @@ function updateDragon(game,d,den,pace){
   d.time=Math.max(0,d.time-dt);
   d.flash=Math.max(0,d.flash-dt);d.shock=Math.max(0,d.shock-dt);
   if(d.state==='slain')return;
-  const i=DENS.indexOf(den),role=roleFor(game,i),mind=intent(d);
+  const role=roleFor(game,den.i),mind=intent(d);
   const home=inHall(d,den)&&range(d,den)<=den.range;
   const dist=range(p,d),sight=[16,18,22,25][role],near=Math.abs(p.y-d.y)<1.3&&dist<sight;
   mind.narrow=near&&dist<6&&bottleneck(sim,d);
   const barrier=sanctuary(sim,p)||game.climb||r.grace>0||Math.abs(p.y-d.y)>=1.3;
-  const bounds=role?territory(i,p,game.gates):home&&inHall(p,den,3.35)&&range(p,den)<den.range+14;
+  const bounds=role?territory(den.post,p,game.gates):home&&inHall(p,den,3.35)&&range(p,den)<den.range+14;
   const active=near&&!barrier&&bounds&&!r.dragons.some(other=>other!==d&&fighting(other))&&
     game.visible(at(d,1.3),at(p,1.1),sight+1);
   if(barrier||(!bounds&&!mind.dropped)){
@@ -216,7 +231,7 @@ function updateDragon(game,d,den,pace){
     if(role||!home||mind.until>r.elapsed){
       if(near&&dist<3.25&&r.dragons.some(other=>other!==d&&fighting(other)))return;
       const speed=mind.until>r.elapsed?den.speed*pace:role===0?2.6:[0,1.55,2.15,2.8][role];
-      roam(game,d,i,den,role,speed,amount=>walk(sim,d,den,amount,d.yaw,true));
+      roam(game,d,den.post,den,role,speed,amount=>walk(sim,d,den,amount,d.yaw,true));
       return;
     }
     const goal={x:den.x+den.range*.54*d.dir,z:den.z};
@@ -247,7 +262,7 @@ function updateDragon(game,d,den,pace){
       if(!role){phase(d,'search',1.35);return;}
       mind.detour={...mind.last};mind.detourEnd=r.elapsed+1;
     }
-    roam(game,d,i,den,role,den.speed*pace,amount=>walk(sim,d,den,amount),true);
+    roam(game,d,den.post,den,role,den.speed*pace,amount=>walk(sim,d,den,amount),true);
     return;
   }
   if(d.state==='rear'){
@@ -315,7 +330,7 @@ function respawn(game){
   Object.assign(r,playerStats(r.mode));r.grace=6;r.thrust=0;
   sim.teleport(where);
   for(const [i,d] of r.dragons.entries())if(d.state!=='slain'){
-    const next=dragon(DENS[i],i,r.mode);
+    const next=dragon(densFor(r)[i],r.mode);
     // Don't reset the whole patrol when the carrier falls in another room.
     if(local)Object.assign(next,{x:d.x,z:d.z,yaw:d.yaw,stride:d.stride});
     r.dragons[i]={...next,health:d.health};
@@ -330,23 +345,39 @@ function respawn(game){
 const stealable=id=>['sword','magnet','ladder','chalice','yellow-key','black-key','white-key'].includes(id);
 const safe=(g,id,p)=>accessFor(g.sim).walkable(p)&&g.validLoose(p,id)&&
   accessFor(g.sim).feet.every(q=>Math.abs(q.y-p.y)>1||range(q,p)>1.25);
+// Only the current flight/timer needs saving. Replay the same habits after
+// loading without consuming the treasure or dragon random streams.
+const habits=new WeakMap();
+export function batProfile(run){
+  if(habits.has(run))return habits.get(run);
+  const rng=dice('bat:'+run.seed);
+  const profile=run.version===LEGACY?
+    {territory:'both',first:14,rest:1,reach:10,warning:2.6,angle:0,flight:7.5}:
+    {territory:['surface','lower','both'][Math.floor(rng()*3)],
+      first:6+Math.floor(rng()*17),rest:.55+rng()*.75,reach:7+rng()*4,
+      warning:1.85+rng()*1.55,angle:Math.floor(rng()*12),flight:4.5+rng()*3};
+  habits.set(run,profile);return profile;
+}
 function rest(r,time=36){r.bat={state:'rest',time};}
+function cooldown(r,time){rest(r,time*batProfile(r).rest);}
 export function cancelBat(game,id){
-  if(game.run?.bat.id===id)rest(game.run);
+  if(game.run?.bat.id===id)cooldown(game.run,36);
 }
 function chooseFlight(game){
   const {sim,run:r}=game,p=sim.position;
+  const profile=batProfile(r);
+  if(profile.territory!=='both'&&profile.territory!==(p.y<-2?'lower':'surface'))return rest(r,1.3);
   const options=Object.values(game.items).filter(i=>i.state==='loose'&&stealable(i.id)&&!game.reclaimedKeys.includes(i.id)
-    &&i.id!==game.magnet.flight?.id&&Math.abs(p.y-i.position.y)<.3&&range(p,i.position)<10&&range(p,i.position)>2.8
-    &&safe(game,i.id,i.position)&&game.visible(at(p,1.35),at(i.position,.55),11));
+    &&i.id!==game.magnet.flight?.id&&Math.abs(p.y-i.position.y)<.3&&range(p,i.position)<profile.reach&&range(p,i.position)>2.8
+    &&safe(game,i.id,i.position)&&game.visible(at(p,1.35),at(i.position,.55),12));
   for(const i of options){
     const start={...i.position};
     for(let n=0;n<12;n++){
-      const a=(n+r.thefts*3)*Math.PI/6;
-      const end={x:start.x+7.5*Math.sin(a),y:start.y,z:start.z+7.5*Math.cos(a)};
+      const a=(n+profile.angle+r.thefts*3)*Math.PI/6;
+      const end={x:start.x+profile.flight*Math.sin(a),y:start.y,z:start.z+profile.flight*Math.cos(a)};
       if(!safe(game,i.id,end)||range(end,p)>13||game.magnet.blocks(at(start,.03),at(end,.03),false,.47,2.65))continue;
       if(!game.visible(at(p,1.55),at(end,2.15),14))continue;
-      r.bat={...at(end,2.15),state:'swoop',start,end,id:i.id,time:2.6,duration:2.6};
+      r.bat={...at(end,2.15),state:'swoop',start,end,id:i.id,time:profile.warning,duration:profile.warning};
       game.emit('bat','Bat incoming! Grab the '+i.id.replace('-',' ')+' or press F to scare it away.');return;
     }
   }
@@ -355,7 +386,7 @@ function chooseFlight(game){
 export function scareBat(game){
   const b=game.run?.bat,p=game.sim.position;
   if(!b||b.state!=='swoop'||range(p,b)>14||!game.visible(at(p,1.55),b,15))return false;
-  rest(game.run,23);game.emit('chime','The bat fled empty-handed.');return true;
+  cooldown(game.run,23);game.emit('chime','The bat fled empty-handed.');return true;
 }
 function updateBat(game){
   const {run:r,sim}=game,b=r.bat;
@@ -364,9 +395,9 @@ function updateBat(game){
     if(!b.time&&!r.grace&&!game.won&&!r.dragons.some(d=>!['patrol','slain'].includes(d.state)))chooseFlight(game);
     return;
   }
-  if(b.state==='leave'){b.y+=dt*1.8;if(!b.time)rest(r,r.mode==='brave'?26:45);return;}
+  if(b.state==='leave'){b.y+=dt*1.8;if(!b.time)cooldown(r,r.mode==='brave'?26:45);return;}
   const item=game.items[b.id],inbound=b.state==='swoop';
-  if(inbound&&(item.state!=='loose'||item.id===game.magnet.flight?.id||range(b.start,item.position)>.01||!safe(game,b.id,b.end)))return rest(r,22);
+  if(inbound&&(item.state!=='loose'||item.id===game.magnet.flight?.id||range(b.start,item.position)>.01||!safe(game,b.id,b.end)))return cooldown(r,22);
   const u=clamp(b.time/b.duration),t=inbound?u:1-u;
   b.x=b.start.x+(b.end.x-b.start.x)*t;b.z=b.start.z+(b.end.z-b.start.z)*t;
   b.y=b.start.y+.57+Math.min(1,t*5)*(inbound?1.58:1.25)+Math.sin(t*Math.PI)*.22;
@@ -431,7 +462,7 @@ export function encounterStep(game){
   // Restoring the chalice lifts the curse. Leave the record intact and
   // the road clear for the optional trip back through Black Castle.
   for(let i=0;i<DENS.length;i++){
-    if(!game.won||r.dragons[i].state==='slain')updateDragon(game,r.dragons[i],DENS[i],MODES[r.mode]);
+    if(!game.won||r.dragons[i].state==='slain')updateDragon(game,r.dragons[i],densFor(r)[i],MODES[r.mode]);
     if(r.caught)return true;
   }
   recoverHealth(game);

@@ -1,5 +1,5 @@
-import {newRun,validRun,restoreCombat,encounterStep,attack,scareBat,cancelBat,roleFor} from './encounters.js';
-import {generate,accessFor,START as ENTRY} from './quests.js';
+import {newRun,validRun,restoreCombat,encounterStep,attack,scareBat,cancelBat,roleFor,blackWarden} from './encounters.js';
+import {generate,accessFor,randomSeed,generatorFor,START as ENTRY} from './quests.js';
 import { layoutPosition } from './layout.js';
 import { MagnetPull } from './magnet.js';
 import {compactPoint,roadPoint,ROAD_REVISION} from './surface-spacing.js';
@@ -31,10 +31,12 @@ export class Interactions {
   constructor(sim) { this.sim=sim;this.magnet=new MagnetPull(this);this.reset(); }
   emit(sound,text,source){this.events.push({sound,text,source});}
   strike(){if(!scareBat(this))attack(this);}
-  newAdventure(seed,mode='adventure'){
-    seed=String(seed).trim().slice(0,40)||'1';
-    const items=generate(this.sim,seed);
-    this.reset();this.items=items;this.run=newRun(seed,mode);
+  newAdventure(seed,mode='adventure',version){
+    seed=String(seed??'').trim().slice(0,40)||randomSeed();
+    version??=generatorFor(seed);
+    const items=generate(this.sim,seed,version),run=newRun(seed,mode,version);
+    if(!validRun(this.sim,run,{items,gates:{}}))throw Error('No safe encounter layout for this seed.');
+    this.reset();this.items=items;this.run=run;
     this.sim.teleport(ENTRY);
   }
   // Stable fixture for the developer entries and the original review tour.
@@ -321,9 +323,9 @@ export class Interactions {
     if(['G','S'].includes(b.kind)) {
       if(!this.has(b.requires))return `This passage needs ${ITEM_DEFS[b.requires].name}.`;
       if(b.kind==='S'){this.gates[b.id]=true;this.sim.setGate(b.id,true);return 'The seal opens. You keep the Magic Dot; the chamber stays accessible.';}
-      const rhindle=this.run?.dragons[2];
-      if(b.id==='G-B'&&!this.gates[b.id]&&!this.won&&rhindle?.state==='patrol'&&roleFor(this,2)){
-        this.emit('gate-answer','',rhindle);
+      if(b.id==='G-B'&&!this.gates[b.id]&&!this.won&&this.run){
+        const i=blackWarden(this.run),warden=this.run.dragons[i];
+        if(warden.state==='patrol'&&roleFor(this,i))this.emit('gate-answer','',warden);
       }
       const item=this.items[b.requires];this.release(item,'seated');item.gateId=b.id;this.gates[b.id]=true;this.sim.setGate(b.id,true);
       this.reclaimedKeys=this.reclaimedKeys.filter(id=>id!==item.id);
